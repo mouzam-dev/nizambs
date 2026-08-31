@@ -2,7 +2,7 @@
 # App names are globally unique on Fly — change `app` if this one is taken.
 
 app = 'nizambs'
-primary_region = 'bom'   # Mumbai — closest region to Hyderabad
+primary_region = 'sin'   # Singapore — nearest available region (Fly deprecated bom/Mumbai)
 
 [build]
 
