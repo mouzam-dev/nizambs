@@ -6,13 +6,13 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { Button } from '@/components/ui';
 import { deploymentModels, whyNbs } from '@/lib/content';
-import { productCategories, products } from '@/lib/products';
+import { ProductCountWord, productCategories, products } from '@/lib/products';
 import { Check } from '@/components/Icon';
 
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'Thirteen ready-to-deploy business platforms: CRM, HRMS, POS + Inventory, Warehouse, Fleet, Construction ERP, Building & Tenant, School ERP, Hospital, Restaurant, Multi-Vendor Delivery, LMS and Matrimonial.',
+    'Ready-to-deploy business platforms from Nizam Business Solutions: CRM, HRMS, POS + Inventory, Warehouse, Fleet, Performance and Tender Management, Construction ERP, Building & Tenant, School ERP, Hospital, HIS, Dental Lab, Restaurant, Multi-Vendor Delivery, LMS and Matrimonial.',
 };
 
 export default function ProductsPage() {
@@ -22,7 +22,7 @@ export default function ProductsPage() {
         eyebrow="Product range"
         title={
           <>
-            Thirteen platforms, <span className="text-gradient">ready to deploy</span>.
+            {ProductCountWord} platforms, <span className="text-gradient">ready to deploy</span>.
           </>
         }
         lead="Each product is a working system on day one, not a blank framework. We configure it to your process, migrate your existing data, train your team and then support it — on our cloud, in your server room, or a hybrid of both."

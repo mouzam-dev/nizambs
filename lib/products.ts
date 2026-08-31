@@ -101,6 +101,34 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: 'performance-management',
+    name: 'Performance Management',
+    category: 'Business Operations',
+    icon: 'performance',
+    tagline:
+      'Goals, feedback and appraisals that close the loop — instead of a review spreadsheet nobody updates.',
+    features: [
+      'Goals and KPIs cascaded from company to team to individual',
+      'Continuous feedback, check-ins and one-to-one notes',
+      'Appraisal cycles with self, manager and peer review',
+      'Ratings, calibration and increment or promotion workflows',
+    ],
+  },
+  {
+    slug: 'tender-management',
+    name: 'Tender Management',
+    category: 'Business Operations',
+    icon: 'tender',
+    tagline:
+      'Every tender from notice to award, with the documents, deposits and deadlines in one place.',
+    features: [
+      'Tender registry with eligibility checks and bid/no-bid decisions',
+      'Document checklists, EMD and bank guarantee tracking',
+      'Costing, bid preparation and internal approval workflow',
+      'Submission deadlines, outcomes and win/loss analysis',
+    ],
+  },
+  {
     slug: 'construction-erp',
     name: 'Construction ERP',
     category: 'Industry Platforms',
@@ -167,6 +195,34 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: 'dental-lab-management',
+    name: 'Complete Dental Lab Management',
+    category: 'Industry Platforms',
+    icon: 'dental',
+    tagline:
+      'Every case from impression to delivery — tracked across technicians, stages and due dates.',
+    features: [
+      'Case entry with prescriptions, clinic and doctor records',
+      'Stage-wise workflow across technicians and departments',
+      'Due-date scheduling, tray tracking and delivery dispatch',
+      'Material consumption, invoicing and outstanding statements',
+    ],
+  },
+  {
+    slug: 'his-management',
+    name: 'HIS Management',
+    category: 'Industry Platforms',
+    icon: 'his',
+    tagline:
+      'The information backbone across facilities — one patient record, unified orders and reporting.',
+    features: [
+      'Unified patient master index across departments and units',
+      'Clinical orders, results routing and department workflows',
+      'Role-based access, audit trails and consent records',
+      'Occupancy, revenue and clinical outcome analytics',
+    ],
+  },
+  {
     slug: 'multi-vendor-delivery',
     name: 'Multi-Vendor Delivery Platform',
     category: 'Digital Platforms',
@@ -209,3 +265,22 @@ export const products: Product[] = [
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/**
+ * The catalogue size is quoted all over the site. Derive it here so adding a
+ * product can never leave a stale "13 platforms" behind.
+ */
+export const productCount = products.length;
+
+const NUMBER_WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+  'seventeen', 'eighteen', 'nineteen', 'twenty',
+];
+
+/** Lower-case word form, e.g. "seventeen". Falls back to digits past twenty. */
+export const productCountWord = NUMBER_WORDS[productCount] ?? String(productCount);
+
+/** Capitalised word form for use at the start of a heading or sentence. */
+export const ProductCountWord =
+  productCountWord.charAt(0).toUpperCase() + productCountWord.slice(1);

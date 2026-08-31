@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '@/lib/site';
 import { serviceFamilies, services } from '@/lib/services';
-import { productCategories, products } from '@/lib/products';
+import { ProductCountWord, productCategories, products } from '@/lib/products';
 import { Icon, ArrowRight } from './Icon';
 import { LogoMark } from './Logo';
 
@@ -208,7 +208,7 @@ export function Header() {
                           <div className="col-span-3">
                             <p className="eyebrow">Product Range</p>
                             <p className="mt-4 font-display text-xl leading-snug font-semibold text-ink-900">
-                              Thirteen platforms, ready to deploy.
+                              {ProductCountWord} platforms, ready to deploy.
                             </p>
                             <p className="mt-3 text-sm leading-relaxed text-ink-500">
                               Each one is a working system on day one, not a blank framework —

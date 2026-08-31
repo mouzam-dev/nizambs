@@ -1,13 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { productCategories, products } from '@/lib/products';
+import { productCategories, productCount, products } from '@/lib/products';
 import { ProductCard } from './Cards';
 
 const filters = [
   {
     key: 'All',
-    label: 'All 13 platforms',
+    label: `All ${productCount} platforms`,
     blurb: 'Every platform is a working system on day one — configured to your process, not a blank framework.',
   },
   ...productCategories,

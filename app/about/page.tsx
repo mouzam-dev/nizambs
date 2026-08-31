@@ -7,14 +7,14 @@ import { Reveal } from '@/components/Reveal';
 import { LogoFull } from '@/components/Logo';
 import { ArrowRight, Check, Icon } from '@/components/Icon';
 import { site, stats, mission, pillars } from '@/lib/site';
-import { whyNbs, process, engagementModels, deploymentModels } from '@/lib/content';
+import { aboutUs, endToEnd, whyNbs, process, engagementModels, deploymentModels } from '@/lib/content';
 import { services } from '@/lib/services';
-import { products } from '@/lib/products';
+import { productCount, products } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Nizam Business Solutions is a Hyderabad-based technology company running IT for growing businesses and building the software they run on — 13 platforms and 6 service families under one accountable team.',
+    'Nizam Business Solutions is a Hyderabad-based technology company running IT for growing businesses and building the software they run on — a full product range and 6 service families under one accountable team.',
 };
 
 export default function AboutPage() {
@@ -28,7 +28,7 @@ export default function AboutPage() {
             <span className="text-gradient">growing</span>.
           </>
         }
-        lead="Nizam Business Solutions is a Hyderabad-based technology company. We do two things, and we do them for the same customer: we run your IT — support, cloud, networks and security — and we give you the business software to run everything else."
+        lead="Nizam Business Solutions is a Hyderabad-based software development company delivering end-to-end solutions. We build the business software you run on — custom or from our ready-to-deploy range — and we run the IT underneath it: support, cloud, networks and security."
         breadcrumb={[{ label: 'About' }]}
       />
 
@@ -49,21 +49,14 @@ export default function AboutPage() {
             </div>
 
             <div className="space-y-5 lg:col-span-7">
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                Most growing companies are held together by spreadsheets, WhatsApp groups and one
-                person who remembers how everything works. Enterprise software would fix it, but it
-                is priced and scoped for enterprises.
-              </p>
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                We built our product range to close exactly that gap: thirteen platforms across
-                sales, people, stock, property, education, healthcare, hospitality and consumer
-                marketplaces — each one deployable in weeks, configurable to how you already work,
-                and supported by the same team that installed it.
-              </p>
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                Whether you need a single module, a full ERP rollout or an IT department you do not
-                have to hire, you deal with one partner and one point of accountability.
-              </p>
+              {aboutUs.map((para) => (
+                <p
+                  key={para.slice(0, 32)}
+                  className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]"
+                >
+                  {para}
+                </p>
+              ))}
 
               <div className="grid gap-4 pt-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-canvas/60 p-6">
@@ -84,8 +77,33 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Pillars */}
+      {/* End-to-end */}
       <Section className="bg-canvas">
+        <Container>
+          <SectionHeading
+            eyebrow="End-to-end delivery"
+            title="What “end to end” actually means here."
+            lead="Not a hand-off at every stage boundary. One team owns the problem from the first workshop to the support ticket you raise two years later."
+          />
+
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {endToEnd.map((step, i) => (
+              <Reveal key={step.title} delay={(i % 4) * 60}>
+                <div className="h-full bg-white p-7 transition-colors duration-300 hover:bg-brand-50/40">
+                  <span className="font-display text-sm font-bold text-brand-300">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-4 text-base leading-snug font-semibold">{step.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-500">{step.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Pillars */}
+      <Section className="bg-white">
         <Container>
           <SectionHeading
             eyebrow={site.motto}
@@ -108,7 +126,7 @@ export default function AboutPage() {
       </Section>
 
       {/* What we deliver */}
-      <Section className="bg-white">
+      <Section className="bg-canvas">
         <Container>
           <SectionHeading
             eyebrow="What we deliver"
@@ -153,7 +171,7 @@ export default function AboutPage() {
                   <h3 className="font-display text-xl font-semibold text-white">
                     We give you the software
                   </h3>
-                  <span className="text-xs text-white/40">13 platforms</span>
+                  <span className="text-xs text-white/40">{productCount} platforms</span>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {products.map((p) => (
@@ -190,7 +208,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Why us */}
-      <Section className="bg-canvas">
+      <Section className="bg-white">
         <Container>
           <SectionHeading
             eyebrow="Why Nizam Business Solutions"
@@ -214,7 +232,7 @@ export default function AboutPage() {
       </Section>
 
       {/* How we work */}
-      <Section id="how-we-work" className="scroll-mt-24 bg-white">
+      <Section id="how-we-work" className="scroll-mt-24 bg-canvas">
         <Container>
           <SectionHeading
             eyebrow="How we work"
@@ -238,7 +256,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Engagement */}
-      <Section id="engage" className="scroll-mt-24 bg-canvas">
+      <Section id="engage" className="scroll-mt-24 bg-white">
         <Container>
           <SectionHeading
             eyebrow="Ways to engage us"

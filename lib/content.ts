@@ -1,3 +1,50 @@
+/**
+ * About Us. Positions NBS as a software development company delivering
+ * end-to-end solutions, on top of the profile's own framing.
+ */
+export const aboutUs = [
+  'Nizam Business Solutions is a software development company based in Hyderabad. We build business software end to end — discovery, design, development, data migration, deployment, training and the support that follows — and we run the infrastructure it sits on, so a single team stays answerable for the whole thing.',
+  'Most growing companies are held together by spreadsheets, WhatsApp groups and one person who remembers how everything works. Enterprise software would fix it, but it is priced and scoped for enterprises.',
+  'We built our product range to close exactly that gap: ready-to-deploy platforms across sales, people, stock, property, education, healthcare, hospitality and consumer marketplaces — each one configurable to how you already work, deployable in weeks, and supported by the same team that installed it. When nothing on the shelf fits, we build it from scratch, and you own it.',
+  'Whether you need a single module, a full ERP rollout, a custom system or an IT department you do not have to hire, you deal with one partner and one point of accountability.',
+];
+
+/** What "end to end" concretely covers — used on the About page. */
+export const endToEnd = [
+  {
+    title: 'Discovery and process mapping',
+    body: 'We sit with the people doing the work and document how it actually happens today, not how the manual says it does.',
+  },
+  {
+    title: 'Solution architecture and UI/UX',
+    body: 'Screens, data model and integration design agreed and prototyped before anyone writes production code.',
+  },
+  {
+    title: 'Development, web and mobile',
+    body: 'Custom builds or configuration of an existing NBS platform — whichever gets you working software sooner.',
+  },
+  {
+    title: 'Data migration',
+    body: 'Your existing records cleaned, mapped and reconciled, so go-live day starts with real history rather than an empty database.',
+  },
+  {
+    title: 'Integration',
+    body: 'Connected to the accounting, payment, messaging and hardware systems you already run, instead of becoming another island.',
+  },
+  {
+    title: 'Hosting, security and backups',
+    body: 'On our managed cloud, your own servers, or a hybrid — with the patching, monitoring and tested recovery that goes with it.',
+  },
+  {
+    title: 'Training and handover',
+    body: 'Your team trained on their real workflows, with documentation they can use after we leave the room.',
+  },
+  {
+    title: 'Support and enhancement',
+    body: 'Ongoing fixes, updates and new features under an agreed response SLA. The system keeps pace with the business.',
+  },
+];
+
 /** Why clients choose NBS — taken from the company profile. */
 export const whyNbs = [
   {

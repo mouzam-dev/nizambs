@@ -4,4 +4,5 @@ export type IconKey =
   // product platforms
   | 'crm' | 'hrms' | 'pos' | 'warehouse' | 'fleet'
   | 'construction' | 'building' | 'school' | 'hospital' | 'restaurant'
-  | 'delivery' | 'lms' | 'matrimony';
+  | 'delivery' | 'lms' | 'matrimony'
+  | 'dental' | 'his' | 'performance' | 'tender';

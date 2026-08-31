@@ -1,3 +1,5 @@
+import { productCount } from './products';
+
 export const site = {
   name: 'NBS',
   legalName: 'Nizam Business Solutions',
@@ -26,7 +28,7 @@ export const nav = [
 
 /** Headline figures straight from the company profile. */
 export const stats = [
-  { value: '13', label: 'Ready-to-deploy product platforms' },
+  { value: String(productCount), label: 'Ready-to-deploy product platforms' },
   { value: '6', label: 'IT service families under one roof' },
   { value: '3', label: 'Deployment models — cloud, on-premise or hybrid' },
   { value: '1', label: 'Partner accountable for all of it' },

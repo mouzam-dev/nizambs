@@ -8,8 +8,8 @@ import { Reveal } from '@/components/Reveal';
 import { Icon, ArrowRight, Check } from '@/components/Icon';
 import { stats, pillars, mission, site } from '@/lib/site';
 import { services } from '@/lib/services';
-import { products } from '@/lib/products';
-import { whyNbs, process, engagementModels, buyingModels, deploymentModels, faqs } from '@/lib/content';
+import { ProductCountWord, productCount, products } from '@/lib/products';
+import { aboutUs, whyNbs, process, engagementModels, buyingModels, deploymentModels, faqs } from '@/lib/content';
 
 export default function HomePage() {
   return (
@@ -38,7 +38,7 @@ export default function HomePage() {
                   Hyderabad
                 </span>
                 <span className="text-sm text-ink-600">
-                  IT services + 13 ready-to-deploy business platforms
+                  Software development, IT services and {productCount} ready-to-deploy platforms
                 </span>
               </div>
 
@@ -65,7 +65,7 @@ export default function HomePage() {
               >
                 <Button href="/contact">Book a free consultation</Button>
                 <Button href="/products" variant="secondary">
-                  See the 13 platforms
+                  See the {productCount} platforms
                 </Button>
               </div>
 
@@ -118,7 +118,7 @@ export default function HomePage() {
                         <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-accent-400 uppercase">
                           We give you the software
                         </span>
-                        <span className="text-xs text-white/40">13 platforms</span>
+                        <span className="text-xs text-white/40">{productCount} platforms</span>
                       </div>
                       <div className="mt-5 flex flex-wrap gap-1.5">
                         {products.map((p) => (
@@ -170,30 +170,23 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Who we are"
-                title="Enterprise systems, without the enterprise price tag."
+                eyebrow="About us"
+                title="A software development company that sees the work through."
               />
               <Button href="/about" variant="secondary" className="mt-8">
-                About {site.name}
+                More about {site.name}
               </Button>
             </div>
 
             <div className="space-y-5 lg:col-span-7">
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                Most growing companies are held together by spreadsheets, WhatsApp groups and one
-                person who remembers how everything works. Enterprise software would fix it, but it
-                is priced and scoped for enterprises.
-              </p>
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                We built our product range to close exactly that gap: thirteen platforms across
-                sales, people, stock, property, education, healthcare, hospitality and consumer
-                marketplaces — each one deployable in weeks, configurable to how you already work,
-                and supported by the same team that installed it.
-              </p>
-              <p className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]">
-                Whether you need a single module, a full ERP rollout or an IT department you do not
-                have to hire, you deal with one partner and one point of accountability.
-              </p>
+              {aboutUs.map((para) => (
+                <p
+                  key={para.slice(0, 32)}
+                  className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]"
+                >
+                  {para}
+                </p>
+              ))}
 
               <div className="grid gap-4 pt-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-white p-6">
@@ -277,7 +270,7 @@ export default function HomePage() {
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Product range"
-              title="Thirteen platforms, ready to deploy."
+              title={`${ProductCountWord} platforms, ready to deploy.`}
               lead="Each product is a working system on day one, not a blank framework. We configure it to your process, migrate your existing data, train your team and then support it — on our cloud, in your server room, or a hybrid of both."
             />
             <Link

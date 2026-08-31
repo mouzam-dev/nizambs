@@ -89,7 +89,7 @@ export const services: Service[] = [
     summary:
       'Custom builds and platform implementations — web portals, mobile apps, e-commerce, ERP and CRM — supported long after go-live.',
     overview: [
-      'Every one of our thirteen platforms began as a custom build for a real client. When your process does not fit an existing product, our software team builds it — and you own it.',
+      'Every platform in our range began as a custom build for a real client. When your process does not fit an existing product, our software team builds it — and you own it.',
       'We design, build and then stay: application support, enhancement and maintenance retainers mean the system keeps pace with the business instead of ageing quietly.',
     ],
     capabilities: [
