@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '@/lib/site';
 import { serviceFamilies, services } from '@/lib/services';
 import { productCategories, products } from '@/lib/products';
@@ -16,6 +16,30 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState<MenuKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // A mega panel sits below the header's padding, so travelling from the nav
+  // link to the panel briefly leaves both. Close on a short delay instead of
+  // immediately, and cancel it the moment the pointer lands anywhere valid.
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openMenu = (label: MenuKey) => {
+    cancelClose();
+    setMenu(label);
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setMenu(null), 220);
+  };
+
+  useEffect(() => cancelClose, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -83,8 +107,20 @@ export function Header() {
               hasMenu(item.label) ? (
                 <div
                   key={item.href}
-                  onMouseEnter={() => setMenu(item.label as MenuKey)}
-                  onMouseLeave={() => setMenu(null)}
+                  // The link ends 19px above the header's edge, where the panel
+                  // starts. pb-5/-mb-5 stretches the hover box across that dead
+                  // zone; the negative margin keeps layout unchanged.
+                  // No `relative` here: the panel positions against the header
+                  // so it can span the full viewport width.
+                  className="pb-5 -mb-5"
+                  onMouseEnter={() => openMenu(item.label as MenuKey)}
+                  onMouseLeave={scheduleClose}
+                  onFocus={() => openMenu(item.label as MenuKey)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setMenu(null);
+                    }
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -109,6 +145,8 @@ export function Header() {
                   </Link>
 
                   <div
+                    onMouseEnter={cancelClose}
+                    onMouseLeave={scheduleClose}
                     className={`absolute inset-x-0 top-full origin-top transition-all duration-300 ${
                       menu === item.label
                         ? 'pointer-events-auto translate-y-0 opacity-100'
