@@ -1,0 +1,6 @@
+# Normalise to LF in the repo; the Linux CI runners and Docker build expect it.
+* text=auto eol=lf
+
+*.jpg binary
+*.png binary
+*.pdf binary

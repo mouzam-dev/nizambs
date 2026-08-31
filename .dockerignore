@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.claude
+*.log
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+fly.toml
+README.md
+.env*.local
+
+# source material, not needed in the image (the logo lives in public/)
+Nizam-Business-Solutions-Company-Profile.pdf
+NBS LOGO.jpg

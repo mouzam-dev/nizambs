@@ -1,0 +1,36 @@
+# Fly.io config for the Nizam Business Solutions website.
+# App names are globally unique on Fly — change `app` if this one is taken.
+
+app = 'nizambs'
+primary_region = 'bom'   # Mumbai — closest region to Hyderabad
+
+[build]
+
+[env]
+  PORT = '3000'
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  # 1 keeps a machine warm so first-time visitors never wait on a cold start.
+  # Set to 0 to scale to zero and pay less, at the cost of ~1s on the first hit.
+  min_machines_running = 1
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    timeout = '5s'
+    path = '/'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'
