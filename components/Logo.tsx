@@ -33,6 +33,23 @@ export function LogoMark({ className = 'h-9' }: { className?: string }) {
   );
 }
 
+/**
+ * Horizontal lockup (monogram + wordmark, transparent background), used in the
+ * header. Sized by height with width auto, since the art is a fixed 3:1.
+ */
+export function LogoLockup({ className = 'h-12' }: { className?: string }) {
+  return (
+    <Image
+      src="/nbs-logo-wordmark.png"
+      alt="Nizam Business Solutions"
+      width={2172}
+      height={724}
+      priority
+      className={`w-auto ${className}`}
+    />
+  );
+}
+
 export function LogoFull({ className = 'w-48' }: { className?: string }) {
   // The width lives on the wrapper: an <img> carrying both a width utility and
   // preflight's `max-width:100%` collapses inside a shrink-to-fit parent.

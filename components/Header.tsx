@@ -7,7 +7,7 @@ import { nav, site } from '@/lib/site';
 import { serviceFamilies, services } from '@/lib/services';
 import { ProductCountWord, productCategories, products } from '@/lib/products';
 import { Icon, ArrowRight } from './Icon';
-import { LogoMark } from './Logo';
+import { LogoLockup } from './Logo';
 
 type MenuKey = 'Services' | 'Products' | null;
 
@@ -89,17 +89,10 @@ export function Header() {
       </a>
 
       <div className="container-nbs">
-        <div className="flex h-18 items-center justify-between gap-6 py-3">
-          <Link href="/" className="flex items-center gap-3" aria-label={`${site.legalName} home`}>
-            <LogoMark className="h-8 md:h-9" />
-            <span className="hidden leading-none sm:block">
-              <span className="block font-display text-[0.95rem] font-bold tracking-tight text-ink-900">
-                Nizam Business Solutions
-              </span>
-              <span className="mt-1 block text-[0.62rem] font-medium tracking-[0.18em] text-ink-400 uppercase">
-                Technology · Innovation · Growth
-              </span>
-            </span>
+        <div className="flex h-22 items-center justify-between gap-6 py-3">
+          <Link href="/" className="flex items-center" aria-label={`${site.legalName} home`}>
+            {/* The lockup carries the wordmark, so no adjacent text is needed. */}
+            <LogoLockup className="h-11 md:h-14" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -107,12 +100,12 @@ export function Header() {
               hasMenu(item.label) ? (
                 <div
                   key={item.href}
-                  // The link ends 19px above the header's edge, where the panel
-                  // starts. pb-5/-mb-5 stretches the hover box across that dead
+                  // The link ends ~27px above the header's edge, where the panel
+                  // starts. pb-8/-mb-8 stretches the hover box across that dead
                   // zone; the negative margin keeps layout unchanged.
                   // No `relative` here: the panel positions against the header
                   // so it can span the full viewport width.
-                  className="pb-5 -mb-5"
+                  className="pb-8 -mb-8"
                   onMouseEnter={() => openMenu(item.label as MenuKey)}
                   onMouseLeave={scheduleClose}
                   onFocus={() => openMenu(item.label as MenuKey)}
@@ -311,7 +304,7 @@ export function Header() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto border-t border-line bg-white transition-all duration-300 lg:hidden ${
+        className={`fixed inset-x-0 top-22 bottom-0 z-40 overflow-y-auto border-t border-line bg-white transition-all duration-300 lg:hidden ${
           mobileOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'
         }`}
       >
