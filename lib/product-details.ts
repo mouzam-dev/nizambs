@@ -9,6 +9,9 @@ export type ProductDetail = {
   overview: string[];
   audience: { role: string; goal: string }[];
   modules: { label: string; items: string[] }[];
+  scope: { inScope: string[]; outOfScope: string[] };
+  compliance: { req: string; market: string }[];
+  roadmap: { release: string; content: string }[];
 };
 
 export const productDetails: Record<string, ProductDetail> = {
@@ -74,6 +77,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Restaurant partner app + web dashboard',
+        'Rider app',
+        'Admin portal',
+        'White-label ordering web page per restaurant',
+      ],
+      outOfScope: [
+        'Grocery/quick-commerce (covered by product #2)',
+        'Cloud-kitchen management',
+        'Restaurant POS (integrate with #81 instead)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each customer order and each commission invoice', market: 'KSA' },
+      { req: 'Calorie & allergen display on menus (SFDA)', market: 'KSA' },
+      { req: 'Balady licence check for restaurants', market: 'KSA' },
+      { req: 'TGA rules for delivery app licensing; rider work via freelancer platform / Ajeer', market: 'KSA' },
+      { req: 'FSSAI licence number displayed per restaurant', market: 'India' },
+      { req: 'GST Sec 9(5): platform collects/pays 5% GST on restaurant services; TCS rules', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, seller info', market: 'India' },
+      { req: 'PDPL / DPDP consent & data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: delivery & pickup, payments, tracking, partner & rider apps, admin' },
+      { release: 'v2.0', content: 'Scheduled orders, Plus membership, loyalty, chat, dine-in QR, white-label link, offers engine' },
+      { release: 'v3.0', content: 'Group ordering, AI search, POS integrations, multi-aggregator order hub, ads platform' },
     ],
   },
   'quick-grocery-delivery-10-min': {
@@ -151,6 +183,40 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Picker/packer app',
+        'Delivery-partner app',
+        'Dark-store manager web',
+        'Admin portal',
+        'Supplier/inbound module for dark stores',
+      ],
+      outOfScope: [
+        'Food delivery (product #1)',
+        'Pharmacy and prescription medicines',
+        'Alcohol',
+        'B2B wholesale (a separate product)',
+        'Restaurant kitchens',
+      ],
+    },
+    compliance: [
+      { req: 'GST on goods by HSN, e-invoice (IRN) for B2B, TCS if marketplace model is used for franchise stores', market: 'India' },
+      { req: 'FSSAI licence/registration for each dark store; FSSAI mark and expiry labelling', market: 'India' },
+      { req: 'Legal Metrology (Packaged Commodities) Rules: MRP, net quantity, manufacturer details displayed', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer, country of origin', market: 'India' },
+      { req: 'CCPA Guidelines on Dark Patterns 2023 (no drip pricing, no false urgency)', market: 'India' },
+      { req: 'Gig and platform workers: Code on Social Security 2020 and state gig-worker acts (Rajasthan, Karnataka, others) — aggregator contribution and welfare fee', market: 'India' },
+      { req: 'Shops & Establishments licence per dark store; Motor Vehicle Aggregator rules for delivery partner vehicles', market: 'India' },
+      { req: 'RBI rules: card tokenisation, UPI AutoPay mandate AFA for ≥ ₹15,000', market: 'India' },
+      { req: 'DPDP Act 2023 consent, purpose limitation, data residency in India', market: 'India' },
+      { req: 'TRAI DLT template registration for SMS', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: express + slot delivery, dark-store picking, inventory, payments, tracking, rider app, admin; pilot in 2 cities' },
+      { release: 'v2.0', content: 'Plus membership, loyalty, recurring baskets, voice search, forecasting, chat, franchise onboarding' },
+      { release: 'v3.0', content: 'Ads platform, shared family basket, eco delivery, additional cities, ONDC buyer-network listing' },
+    ],
   },
   'bakery-and-sweets-shop': {
     overview: [
@@ -216,6 +282,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Bakery partner app + web dashboard',
+        'Rider app (own-fleet or platform riders)',
+        'Admin portal',
+        'White-label storefront per shop',
+      ],
+      outOfScope: [
+        'Restaurants (product #1)',
+        'Grocery (product #2)',
+        'Flower-only delivery',
+        'Wedding catering management',
+        'Shop POS (integrate with #81)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and per commission invoice', market: 'KSA' },
+      { req: 'SFDA allergen & ingredient display; Balady shop licence', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoice, return policy disclosure', market: 'KSA' },
+      { req: 'FSSAI licence number per shop; veg/non-veg mark', market: 'India' },
+      { req: 'GST on bakery/confectionery by HSN; GST e-invoice/IRN where applicable', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: seller details, grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency; consent for WhatsApp marketing', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: shops, custom cake builder, pre-order, payments with deposit, tracking, rider app, admin' },
+      { release: 'v2.0', content: 'Photo cakes, gifting, occasion reminders, chat, festival bundles, white-label store, loyalty' },
+      { release: 'v3.0', content: 'Corporate bulk quotes, KOT/label printing, multi-branch own fleets, POS integration' },
+    ],
   },
   'water-can-bottle-delivery': {
     overview: [
@@ -280,6 +376,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Supplier (plant) web + app',
+        'Delivery-driver app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Water tanker (bulk) booking (separate product)',
+        'RO purifier rental management beyond service booking',
+        'Bottling-plant ERP',
+        'B2B wholesale to retailers',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and platform-fee invoice', market: 'KSA' },
+      { req: 'SFDA bottled/packaged water standards, supplier licences; Balady permits', market: 'KSA' },
+      { req: 'E-Commerce Law disclosure and Arabic invoices', market: 'KSA' },
+      { req: 'BIS (IS 14543) certification and FSSAI licence for packaged drinking water suppliers', market: 'India' },
+      { req: 'GST on packaged drinking water; e-invoice (IRN) for B2B accounts', market: 'India' },
+      { req: 'RBI: UPI AutoPay mandate with AFA above ₹15,000; card tokenisation', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: seller details, grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'One-time + subscription orders, supplier portal, route plan, driver app, can ledger, payments, admin' },
+      { release: 'v2.0', content: 'Wallet/postpaid, business accounts, smart reminders, dispenser services, loyalty' },
+      { release: 'v3.0', content: 'Society bulk plans, IoT dispenser telemetry (optional), supplier SaaS add-ons, ONDC listing (India)' },
+    ],
   },
   'meal-subscription-tiffin': {
     overview: [
@@ -343,6 +468,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Kitchen web + app',
+        'Rider app',
+        'Admin portal',
+        'Corporate/hostel plan module',
+      ],
+      outOfScope: [
+        'One-off restaurant orders (product #1)',
+        'Grocery (product #2)',
+        'Clinical dietetics/medical nutrition therapy',
+        'Kitchen ERP',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each charge and platform-fee invoice', market: 'KSA' },
+      { req: 'SFDA/Balady licensing, allergen and calorie display', market: 'KSA' },
+      { req: 'E-Commerce Law: subscription terms disclosure, cancellation policy', market: 'KSA' },
+      { req: 'FSSAI licence/registration with number shown on kitchen page', market: 'India' },
+      { req: 'GST (5% restaurant service) and e-invoice where applicable; GST TCS (Sec 52) if platform collects', market: 'India' },
+      { req: 'RBI e-mandate/UPI AutoPay rules (AFA above ₹15,000; pre-debit notification 24 h)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules; grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, health data handling (diet/allergy)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Kitchen onboarding, plans, calendar, skip/pause with wallet credit, payments/auto-renew, daily dispatch, rider app, admin' },
+      { release: 'v2.0', content: 'Daily menu choice, trials, nutrition, tiffin box tracking, loyalty, WhatsApp reminders' },
+      { release: 'v3.0', content: 'Corporate/hostel plans, goal-based plans with nutritionists, AI meal recommendations, kitchen Pro features' },
+    ],
   },
   'dates-and-coffee-store': {
     overview: [
@@ -395,6 +550,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app and web storefront (SSR)',
+        'Seller portal',
+        'Corporate quote portal',
+        'Admin portal',
+        'Logistics integration with carriers',
+      ],
+      outOfScope: [
+        'Hot beverage/food delivery (products #1/#3)',
+        'Wholesale B2B trading',
+        'Farm ERP',
+        'Physical retail POS (integrate with #81)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and per commission invoice', market: 'KSA' },
+      { req: 'SFDA food labelling (Arabic labels, production/expiry dates, ingredients, net weight)', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, return/refund policy, seller identification; Maroof registration option', market: 'KSA' },
+      { req: 'Ministry of Commerce commercial registration; Balady/municipal licence for sellers', market: 'KSA' },
+      { req: 'Customs/export requirements for date shipments abroad (for diaspora shipping)', market: 'KSA' },
+      { req: 'PDPL consent, data residency in KSA; SAMA-regulated gateways', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue, seller portal, checkout with local payments, carrier labels, ZATCA invoices, admin' },
+      { release: 'v2.0', content: 'Gift-box builder, multi-recipient orders, coffee subscriptions, corporate portal, loyalty, provenance QR' },
+      { release: 'v3.0', content: 'International shipping, AI gift advisor, ads platform, wholesale/B2B extensions' },
     ],
   },
   'butcher-meat-delivery': {
@@ -461,6 +645,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Butcher/processor partner app + web',
+        'Delivery-partner app',
+        'Admin portal',
+        'Eid sacrifice booking module',
+      ],
+      outOfScope: [
+        'Live-bird sales',
+        'Grocery (product #2)',
+        'Restaurants (product #1)',
+        'Wholesale B2B meat trade',
+        'Abattoir ERP',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each order and commission invoice', market: 'KSA' },
+      { req: 'SFDA licensing and halal conformity (slaughter facilities, halal certificates); Balady permits', market: 'KSA' },
+      { req: 'MEWA/municipal rules for livestock and slaughter for Adahi bookings', market: 'KSA' },
+      { req: 'FSSAI licence; Meat Food Products Order requirements; local municipal slaughterhouse licences', market: 'India' },
+      { req: 'GST by HSN (fresh meat exempt; packaged/frozen taxed); GST e-invoice/IRN as applicable', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: seller info, grievance officer, MRP/net-weight display', market: 'India' },
+      { req: 'Legal Metrology: net quantity and weighing instrument verification', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue with cuts, weight-based billing, partner app, slots, payments, rider app, halal and batch info, admin' },
+      { release: 'v2.0', content: 'Subscriptions, cold-chain proof, Eid booking, loyalty, recipes, temperature logs' },
+      { release: 'v3.0', content: 'IoT temperature sensors, Bluetooth scale integration at scale, AI demand forecasts per butcher, B2B (restaurants)' },
+    ],
   },
   'fruit-and-vegetable-delivery': {
     overview: [
@@ -525,6 +740,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Hub/supplier app and procurement web',
+        'Delivery-partner app',
+        'Admin portal',
+        'B2B ordering portal (v3)',
+      ],
+      outOfScope: [
+        'Retail grocery (product #2)',
+        'Meat/fish (product #7)',
+        'Farm ERP and crop planning',
+        'Wholesale trading exchange',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order; VAT treatment per product list', market: 'KSA' },
+      { req: 'SFDA food safety, labelling and pesticide-residue limits; Balady licence for hubs', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, return/refund policy', market: 'KSA' },
+      { req: 'FSSAI licence for hubs and packers; FSS labelling for packed items', market: 'India' },
+      { req: 'GST by HSN (exempt for fresh produce; taxable for processed/cut); e-invoice where applicable', market: 'India' },
+      { req: 'Legal Metrology: weights and measures, verified scales', market: 'India' },
+      { req: 'APMC / mandi regulations when sourcing from APMC markets', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules; grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Daily list, weight-based billing, morning slots, hub app with procurement, rider app, payments, admin' },
+      { release: 'v2.0', content: 'Standing baskets, curated baskets, voice/WhatsApp ordering, loyalty, crate returns' },
+      { release: 'v3.0', content: 'B2B portal with credit, recipe-to-cart, forecasting, farmer app features' },
+    ],
   },
   'home-chef-marketplace': {
     overview: [
@@ -587,6 +833,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Chef app + web dashboard',
+        'Rider/courier app (platform riders or chef self-delivery)',
+        'Admin portal',
+        'Compliance and audit tools',
+      ],
+      outOfScope: [
+        'Restaurant ordering (product #1)',
+        'Packaged food e-commerce (product #6/#3)',
+        'Cloud-kitchen operations management',
+        'Catering ERP',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order (platform) and commission invoices', market: 'KSA' },
+      { req: 'Productive families / home-kitchen licensing via municipality (Balady) and SFDA food rules; Maroof/commercial registration where required; health card', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, return policy, seller identity', market: 'KSA' },
+      { req: 'TGA/Ministry rules for delivery workers; rider work via approved freelancer arrangements', market: 'KSA' },
+      { req: 'FSSAI registration/licence per chef (Petty Food Business registration or licence by turnover); FSSAI number displayed', market: 'India' },
+      { req: 'GST: chef exemption below threshold; platform TCS (Sec 52) and GST on commission; Sec 9(5) for restaurant services where applicable', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: seller details, grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Chef onboarding and compliance, daily menu, ordering/payments, delivery and pickup, reviews, payouts, admin' },
+      { release: 'v2.0', content: 'Pre-order/events, chef chat, subscriptions, labels, loyalty, chef Pro plan' },
+      { release: 'v3.0', content: 'Chef training, team accounts, gifting, fraud analytics, additional cities' },
+    ],
   },
   'food-truck-locator': {
     overview: [
@@ -639,6 +915,34 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Truck-owner app',
+        'Event organiser tools',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Home delivery of food (products #1/#9)',
+        'Restaurant POS',
+        'Permit issuance (we only verify)',
+        'Truck rental/leasing marketplace',
+      ],
+    },
+    compliance: [
+      { req: 'Balady (MOMAH) food-truck licensing and permitted locations; display permit status', market: 'KSA' },
+      { req: 'SFDA food-safety requirements, health cards for food handlers', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for listing fees and pre-orders', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, return/cancellation policy', market: 'KSA' },
+      { req: 'PDPL: consent for location use (owners and users), data residency in KSA', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'SAMA-regulated payment gateways', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Live map, listings, schedules, follow/alerts, owner app, reviews, admin and permit verification' },
+      { release: 'v2.0', content: 'Pre-order and payments, queue/wait time, events, loyalty' },
+      { release: 'v3.0', content: 'Private-event truck hire, organiser vendor fees, AI recommendations' },
     ],
   },
   'milk-and-dairy-subscription': {
@@ -694,6 +998,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Dairy operations web + delivery-boy app',
+        'Admin portal',
+        'Society (bulk) onboarding',
+      ],
+      outOfScope: [
+        'Retail grocery (product #2)',
+        'Fruit & vegetables (product #8)',
+        'Dairy-farm ERP and milk procurement from farmers',
+        'Cold-storage management',
+      ],
+    },
+    compliance: [
+      { req: 'FSSAI licence for dairy partners; FSSAI number displayed; FSS (Packaging & Labelling) rules', market: 'India' },
+      { req: 'GST: nil/5%/12% by HSN per item (configurable); GST e-invoice/IRN where applicable', market: 'India' },
+      { req: 'RBI e-mandate (UPI AutoPay / card standing instructions): pre-debit notification, AFA thresholds, cancellation', market: 'India' },
+      { req: 'RBI PPI norms: wallet restricted to closed-system for own goods (no cash-out); otherwise partner with PPI issuer', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer', market: 'India' },
+      { req: 'Legal Metrology: net quantity declarations', market: 'India' },
+      { req: 'DPDP Act 2023 consent, data principal rights, data residency in India', market: 'India' },
+      { req: 'TRAI DLT registration for SMS templates; WhatsApp Business policy', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue, subscription calendar, pause/skip, wallet with UPI AutoPay, route sheets, delivery app, admin, GST invoices' },
+      { release: 'v2.0', content: 'Bottle returns, price-lock, society mode, referral/loyalty, ratings, dairy switch' },
+      { release: 'v3.0', content: 'Family sharing, voice/WhatsApp assistance, dairy SaaS Pro, brand promotions' },
+    ],
   },
   'expense-tracker': {
     overview: [
@@ -731,6 +1064,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'One mobile app (iOS/Android) + PWA',
+        'Local encrypted database',
+        'Optional cloud sync/backup',
+        'Light admin console (remote config',
+        'Premium and feedback tooling)',
+      ],
+      outOfScope: [
+        'Payments or money movement',
+        'Lending/credit products',
+        'Investment advice or trading',
+        'Accounting for businesses (see #81 POS & Billing)',
+        'Tax filing',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: consent, data minimisation, deletion rights; data residency for any cloud data in KSA', market: 'KSA' },
+      { req: 'SAMA Open Banking Framework: connect only through licensed account information providers', market: 'KSA' },
+      { req: 'Apple/Google billing policy: in-app purchase for premium; local payment methods not used for digital goods', market: 'KSA/IN' },
+      { req: 'ZATCA: receipt VAT fields captured for user records only (no e-invoicing obligation)', market: 'KSA' },
+      { req: 'DPDP Act 2023: notice, consent (consent manager supported), data principal rights, India data residency', market: 'India' },
+      { req: 'RBI Account Aggregator framework: access only via licensed AA ecosystem and an authorised FIU partner', market: 'India' },
+      { req: 'Google Play SMS and Call Log permission policy: use only permitted functionality or alternatives (notification access, manual share/import)', market: 'India/KSA' },
+      { req: 'Not a regulated financial service: no advice, no fund handling; disclaimers shown', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Local ledger, accounts, categories, budgets, charts, reminders, imports, backup, export, app lock, premium paywall, light admin' },
+      { release: 'v2.0', content: 'Alert parsing (Android), receipt OCR, voice entry, multi-currency, goals, Zakat/Ramadan, shared household, cloud sync, subscription detector' },
+      { release: 'v3.0', content: 'Account Aggregator / open-banking connections, AI insights, widgets, B2B2C' },
     ],
   },
   'bill-split-and-group-expenses': {
@@ -770,6 +1134,34 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (iOS/Android) + PWA',
+        'Local-first storage with cloud sync',
+        'Light admin portal',
+      ],
+      outOfScope: [
+        'Holding or moving customer funds (no wallet',
+        'No PA/PSP licence)',
+        'Personal budgeting (that is #012)',
+        'Bank account aggregation',
+        'Lending between users',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL consent, data-subject rights, in-Kingdom hosting option for KSA users', market: 'KSA' },
+      { req: 'DPDP Act 2023 consent notice, grievance officer, children\'s data restrictions', market: 'India' },
+      { req: 'Not a payment service: no PA/PSP/SAMA licence needed because funds are not held or intermediated; legal opinion to be kept on file', market: 'Both' },
+      { req: 'UPI deep-link usage per NPCI intent specs; no scraping of UPI apps', market: 'India' },
+      { req: 'TRAI DLT templates for SMS reminders; WhatsApp Business template approval', market: 'India' },
+      { req: 'SAMA/CST rules on SMS sender IDs (Unifonic/Taqnyat registered sender)', market: 'KSA' },
+      { req: 'App Store / Google Play billing policies for Plus; account-deletion requirement', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Guest/local mode, groups, equal/exact/percent/shares splits, balances, simplify debts, multi-currency, UPI/KSA settle-up, sync, Plus billing, admin basics' },
+      { release: 'v2.0', content: 'Itemised split + receipt OCR, recurring, reminders (push/WhatsApp), multi-payer, charts, export, roles, app lock' },
+      { release: 'v3.0', content: 'Voice entry, widgets, comments, Group Pro, share-as-image, partner offers' },
     ],
   },
   'digital-khata-shop-ledger': {
@@ -825,6 +1217,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Shopkeeper mobile app (Android first',
+        'IOS)',
+        'Web dashboard for owner/accountant',
+        'Customer portal (web link)',
+        'Light admin',
+      ],
+      outOfScope: [
+        'Lending/credit products',
+        'Payment aggregation (collections use the shop\'s own UPI ID)',
+        'Full GST billing & inventory (integrate with #015 / #081)',
+        'Payroll',
+      ],
+    },
+    compliance: [
+      { req: 'DPDP Act 2023: notice and consent for customer contact data (shopkeeper as data fiduciary for end-customers, the platform as processor), grievance officer, erasure', market: 'India' },
+      { req: 'TRAI DLT registration of sender ID, header and content templates for SMS', market: 'India' },
+      { req: 'WhatsApp Business API template approval and opt-in rules', market: 'India' },
+      { req: 'Not a lender/PA: no RBI licence required; no lending features. Digital Lending Directions apply to partner offers (LSP disclosure)', market: 'India' },
+      { req: 'UPI link specs per NPCI; shop\'s own VPA used', market: 'India' },
+      { req: 'GST invoice for subscription fees; GST e-invoice only if turnover threshold crossed', market: 'India' },
+      { req: 'Consumer protection: transparent pricing, easy cancellation of Pro (UPI AutoPay mandate rules)', market: 'India' },
+      { req: 'RBI e-mandate rules for recurring Pro billing', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Customers, gave/got entries, balances, statements, reminders with UPI link, backup/sync, reports, customer link, Pro billing' },
+      { release: 'v2.0', content: 'Supplier ledger polish, cash book, voice entry, interest rules, staff roles, web dashboard, imports, exports, disputes' },
+      { release: 'v3.0', content: 'Multi-shop, festival campaigns, consolidated customer view, partner offers, #015 invoice integration' },
+    ],
   },
   'invoice-and-quote-generator': {
     overview: [
@@ -870,6 +1292,34 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Web app (primary)',
+        'Mobile companion (iOS/Android)',
+        'Client portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Full double-entry accounting and bank reconciliation (export to Tally/Zoho Books/Qoyod instead)',
+        'Payroll (#CM-HR tools)',
+        'Inventory-heavy retail POS (use #081)',
+        'Lending/invoice financing',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA E-Invoicing Regulation Phase 2 (Integration): UBL 2.1 XML, hash chain (PIH), QR TLV, CSID, clearance/reporting, XML retention', market: 'KSA' },
+      { req: 'VAT 15% rules, zero-rated exports, Arabic invoice content requirements', market: 'KSA' },
+      { req: 'GST invoice rules (Rule 46), e-invoice IRN/QR via IRP (NIC/GSTN APIs), e-way bill link where applicable', market: 'India' },
+      { req: 'Section 194-series TDS display; 195 WHT on foreign remittances', market: 'India' },
+      { req: 'PDPL consent and hosting preference; DPDP Act 2023 consent & grievance officer', market: 'Both' },
+      { req: 'Electronic signature acceptance (Saudi Electronic Transactions Law; India IT Act 2000 Sec 3A/10A) for quote acceptance', market: 'Both' },
+      { req: 'Data retention: invoices ≥ 6 years (KSA) / 8 years (India)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Customers, items, quotes, invoices with ZATCA & GST/IRN compliance, PDFs, send via email/WhatsApp, payment links, reminders, client portal, dashboards, plans' },
+      { release: 'v2.0', content: 'Recurring, TDS, expenses/OCR, accountant exports, team roles/approvals, multi-business, mobile companion, proforma/PO' },
+      { release: 'v3.0', content: 'AI drafting, time tracking, public API/webhooks, invoice-discounting partner leads' },
     ],
   },
   'gold-savings-app': {
@@ -921,6 +1371,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'Refunds, disputes, manual adjustments with dual approval',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Jeweller partner portal and app',
+        'Admin and compliance portal',
+      ],
+      outOfScope: [
+        'Custodying gold',
+        'Lending against gold',
+        'Gold-backed tokens/crypto',
+        'Equities/mutual funds (only partner links to regulated gold ETFs/funds as info)',
+        'Jewellery e-commerce (see #022/#023/#024)',
+      ],
+    },
+    compliance: [
+      { req: 'Operate via licensed partners; SAMA/CMA-aligned arrangement; Shariah supervisory board certification; VAT (investment gold 99%+ zero-rated), Zakat-ready statements', market: 'KSA' },
+      { req: 'AML/CFT law and SAFIU STR reporting; sanctions screening; KYC via Nafath/Absher', market: 'KSA' },
+      { req: 'ZATCA e-invoicing for fees and jewellery sales (CM-TAX)', market: 'KSA' },
+      { req: 'SEBI cautions (2025) that digital gold is outside its regulatory ambit: clear risk disclosures, no claims of SEBI regulation; align with partner\'s trustee/insurance and any future framework', market: 'India' },
+      { req: 'PMLA / FIU-IND KYC, AML, STR; RBI payments rules for UPI/AutoPay mandates', market: 'India' },
+      { req: 'GST 3% on gold, 5% on making charges (jewellery); BIS hallmarking (HUID) for jewellery redemptions', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: grievance officer, refund timelines', market: 'India' },
+      { req: 'PDPL / DPDP consent & data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'KYC, live price, buy/sell, balance, auto-save plans, partner-held vault, jeweller voucher redemption, admin, reconciliation, AML basics' },
+      { release: 'v2.0', content: 'Goals, joint vault, gifting, coin/bar delivery, jeweller locator, learning, tax statements, nominee' },
+      { release: 'v3.0', content: 'Round-up saving, AI assistant, corporate gifting, KSA→India family gifting, regulated ETF partner links' },
     ],
   },
   'remittance-rate-comparator': {
@@ -974,6 +1453,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) + SEO web (Angular SSR)',
+        'Provider (lister) portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Executing or holding money transfers',
+        'KYC for transfers',
+        'Forex card sales',
+        'Crypto remittances',
+        'Other corridors than KSA↔India are phase-2 (Pakistan',
+        'Bangladesh',
+        'Philippines',
+        'Egypt)',
+      ],
+    },
+    compliance: [
+      { req: 'Comparison service must not intermediate funds; SAMA licensing of listed remittance providers verified; advertising disclosure rules', market: 'KSA' },
+      { req: 'Provider authorisation verification (RBI/FEMA AD-II / MTSO partners) for India-origin corridors; no financial-advice claims', market: 'India' },
+      { req: 'Consumer protection: clear sponsored/affiliate labels; ASCI advertising guidelines; Saudi advertising rules (GAMR)', market: 'Both' },
+      { req: 'PDPL / DPDP consent for alerts, WhatsApp opt-in rules, TRAI DLT for SMS', market: 'Both' },
+      { req: 'Cookie/consent for analytics and affiliate tracking', market: 'Both' },
+      { req: 'Not investment advice: forecast widgets carry disclaimers', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Calculator/comparison, 8–10 KSA providers, provider pages, click-out tracking, rate history, alerts, guides, SEO pages, provider portal (manual + CSV), admin' },
+      { release: 'v2.0', content: 'API rate feeds, promotions hub, verified reviews, payday reminders, saved recipients, branch locator, WhatsApp alerts' },
+      { release: 'v3.0', content: 'AI assistant, best-time insights, other corridors, community Q&A' },
+    ],
   },
   'rent-payment-and-reminders': {
     overview: [
@@ -1023,6 +1532,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Single mobile app (tenant/landlord roles) + web view for landlords/agents',
+        'Light admin',
+      ],
+      outOfScope: [
+        'Property listings and brokerage',
+        'Contract drafting/registration (use Ejar in KSA',
+        'E-stamping partners in India as links)',
+        'Mortgage/EMI payments',
+        'Tenant background checks (v3 partner)',
+        'Deposit escrow lending',
+      ],
+    },
+    compliance: [
+      { req: 'Ejar: contract must be registered; rent payment record references Ejar contract no. (data entered/linked by user; integrate when API permitted)', market: 'KSA' },
+      { req: 'SAMA rules: payment collection via licensed PSP; no direct money holding by the app', market: 'KSA' },
+      { req: 'ZATCA: VAT on commercial rent (15%), residential exempt; fee invoices via CM-TAX Phase 2', market: 'KSA' },
+      { req: 'Rent receipts and PAN rules for HRA; Section 194-IB TDS (2%) for individual tenants paying > ₹50,000/month', market: 'India' },
+      { req: 'RBI Payment Aggregator guidelines: use licensed PA (Razorpay/Cashfree) for collection and RazorpayX-like payouts; escrow settlement', market: 'India' },
+      { req: 'GST on convenience fee (18%), invoices to users', market: 'India' },
+      { req: 'PDPL / DPDP consent; KYC data protection', market: 'Both' },
+      { req: 'Tenancy law awareness (Ejar regulations, state Rent Control Acts): app does not provide legal advice', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Tenancy setup, two-sided verification, schedule, reminders, pay via local rails, payouts to landlord, receipts, offline payment recording, landlord dashboard, admin' },
+      { release: 'v2.0', content: 'Auto-pay, split rent, deposit, cheques, extra charges, maintenance, documents vault, renewal reminders, TDS support, property-manager mode' },
+      { release: 'v3.0', content: 'Rewards, tenant reliability score, vacancy marketing, partner offers' },
+    ],
   },
   'loan-emi-calculator-and-tracker': {
     overview: [
@@ -1063,6 +1601,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (Android first',
+        'IOS) + PWA',
+        'Optional cloud backup/sync',
+        'Light admin (content',
+        'Ads',
+        'Leads)',
+      ],
+      outOfScope: [
+        'Originating or disbursing loans',
+        'Credit-bureau score pulls beyond a partner\'s consented widget',
+        'Collections',
+        'GST/ITR filing',
+      ],
+    },
+    compliance: [
+      { req: 'RBI Digital Lending Directions: clarity that the platform is not a lender; LSP disclosure of partner lenders, APR, fees; no data access beyond purpose', market: 'India' },
+      { req: 'DPDP Act 2023: notice, purpose-specific consent per lender, consent withdrawal, grievance officer', market: 'India' },
+      { req: 'TRAI DLT for SMS; WhatsApp Business opt-in', market: 'India' },
+      { req: 'ASCI guidelines on financial advertising; "Not financial advice" disclaimers', market: 'India' },
+      { req: 'Google Play financial services policy (loan apps declaration, no unauthorised access to contacts/SMS beyond declared use)', market: 'India' },
+      { req: 'Data minimisation for on-device SMS parsing (processed locally, not uploaded)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'EMI calculator, flat/reducing, amortization, prepayment, no-cost EMI, compare, tracker with reminders, backup, consent-based leads, ads, Plus' },
+      { release: 'v2.0', content: 'Floating-rate simulator, balance-transfer, tax benefits, affordability, debt payoff, learn hub, document vault, offers feed' },
+      { release: 'v3.0', content: 'SMS auto-detect, AI assistant, widget, family share' },
     ],
   },
   'chit-fund-committee-manager': {
@@ -1115,6 +1682,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Foreman web admin (primary)',
+        'Foreman/agent mobile companion',
+        'Member app (mobile/PWA)',
+        'Platform admin portal',
+      ],
+      outOfScope: [
+        'Holding subscriber funds (collections go directly to the foreman\'s registered bank account through PA/UPI)',
+        'Lending products',
+        'Chit registration filing with the Registrar (guidance and document generation only)',
+        'Investment advice or promotion of unregistered schemes',
+      ],
+    },
+    compliance: [
+      { req: 'Chit Funds Act 1982 and state Chit Funds Rules: foreman registration, chit agreement, commission cap, security, registers, Registrar returns', market: 'India' },
+      { req: 'Banning of Unregulated Deposit Schemes Act 2019: no deposit-taking or "assured returns" claims; informal mode limited and disclaimed', market: 'India' },
+      { req: 'GST on foreman\'s commission (18%) with invoices; TDS where applicable', market: 'India' },
+      { req: 'DPDP Act 2023: notice/consent, grievance officer, retention exceptions for statutory registers', market: 'India' },
+      { req: 'Aadhaar usage rules: masked storage, e-KYC/eSign only via licensed partners', market: 'India' },
+      { req: 'RBI Payment Aggregator / UPI AutoPay / e-NACH mandate rules; no holding of funds', market: 'India' },
+      { req: 'TRAI DLT templates for reminder SMS', market: 'India' },
+      { req: 'Consumer protection: clear fee disclosure and grievance redress', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Foreman setup, auction/lottery/rotation engine, members, collections via UPI links, reminders, dividends, prize payouts, security basics, registers/reports, member app (view/pay), SaaS billing' },
+      { release: 'v2.0', content: 'Live in-app auction, AutoPay/e-NACH, agents/branches, accounting/GST, defaulter notices, e-sign, Tally export, reconciliation' },
+      { release: 'v3.0', content: 'Guarantor portal, public enrolment, state rule-pack marketplace, analytics, API' },
+    ],
   },
   'zakat-and-charity-calculator': {
     overview: [
@@ -1154,6 +1750,31 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (iOS/Android) + PWA',
+        'Light admin portal for content and prices',
+      ],
+      outOfScope: [
+        'Collecting or distributing donations',
+        'Issuing fatwas (rulings are referenced from approved sources with disclaimers)',
+        'Corporate Zakat filing (ZATCA e-services link only)',
+        'Loan or Islamic finance products',
+      ],
+    },
+    compliance: [
+      { req: 'Fundraising rules: the platform does not solicit or collect donations; only links to licensed entities (NCNP licence / Ehsan listing); no donation intermediation', market: 'KSA' },
+      { req: 'ZATCA scope: personal zakat is voluntary; app clearly distinguishes from corporate Zakat filing and links to ZATCA e-services for businesses', market: 'KSA' },
+      { req: 'PDPL consent, data minimisation, no health/financial data collection without consent', market: 'KSA' },
+      { req: 'Religious content accuracy: scholarly review and references; disclaimer that app is not a fatwa authority', market: 'KSA' },
+      { req: 'SFDA/other: none; app store policies for religious apps; no use of Quran text without licensed source (CM-ISL licensed content)', market: 'KSA' },
+      { req: 'Advertising restrictions: no ads during prayer-time screens; no interest-based/haram product ads', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Wizard with cash/gold/silver/trade/debts, nisab, madhhab profiles, hawl tracker, Zakat al-Fitr, giving record, charity directory links, references, offline, remote rule updates' },
+      { release: 'v2.0', content: 'Investments, real estate, GOSI, multi-currency, household mode, history and statements, Ramadan mode, scholar links' },
+      { release: 'v3.0', content: 'AI explainer, crops/livestock, widgets, partner campaigns' },
     ],
   },
   'abaya-and-modest-fashion-store': {
@@ -1215,6 +1836,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and web storefront (SSR for SEO)',
+        'Seller portal (phase 2 with limited internal "seller" for first-party stock in MVP)',
+        'Warehouse/operations app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Physical retail POS (integrate with #081)',
+        'Own last-mile fleet (use carriers)',
+        'Cross-border sales beyond GCC (v3 consideration)',
+        'Fabric/wholesale B2B',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoicing: simplified invoices with QR per sale; credit notes for returns', market: 'KSA' },
+      { req: 'VAT 15% registration and returns; customs for imported goods', market: 'KSA' },
+      { req: 'Saudi E-Commerce Law (Royal Decree M/126) and executive regulations: seller identification, price transparency, 7-day withdrawal, delivery obligations', market: 'KSA' },
+      { req: 'Maroof / Ministry of Commerce commercial registration display for e-stores', market: 'KSA' },
+      { req: 'SASO/GSO labelling for textiles (fabric composition, country of origin, care) and Arabic labels', market: 'KSA' },
+      { req: 'Consumer protection: complaint handling and Ministry of Commerce hotline (1900) disclosure', market: 'KSA' },
+      { req: 'PDPL consent, marketing opt-in, cross-border transfer limits', market: 'KSA' },
+      { req: 'National Address (SPL) validation for deliveries; carrier licensing by CST (Communications, Space & Technology Commission) for courier partners', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'First-party catalogue with filters, size guide, cart/checkout with Mada/Apple Pay/STC Pay/Tabby/Tamara/COD, ZATCA invoices, tracking, returns/exchanges, reviews, warehouse app, admin, SEO storefront' },
+      { release: 'v2.0', content: 'Made-to-measure, size recommender, loyalty, gift cards, Eid gifting, chat/AI support, pre-orders, partner seller portal and commission, back-in-stock' },
+      { release: 'v3.0', content: 'Virtual try-on, live shopping/reels, click-and-collect, membership, GCC expansion' },
     ],
   },
   'ethnic-wear-store-sarees-kurtas': {
@@ -1279,6 +1929,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and web storefront (SSR)',
+        'Seller portal (phase 2)',
+        'Warehouse and stitching-unit app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Physical stores/POS (use #081)',
+        'Social reselling model',
+        'Wholesale B2B',
+        'Jewellery and footwear (separate verticals)',
+        'Own-fleet last mile',
+      ],
+    },
+    compliance: [
+      { req: 'GST registration; GST invoices (HSN 5007–5112 sarees/fabrics, 6104–6211 garments); e-invoice (IRN) for B2B/seller invoices above the notified turnover; GSTR-1/3B data', market: 'India' },
+      { req: 'GST Sec 52 TCS and Sec 194-O TDS on marketplace seller payments (phase 2)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer, no unfair practices, country-of-origin display, refund timelines', market: 'India' },
+      { req: 'Legal Metrology (Packaged Commodities) Rules: MRP, net quantity, manufacturer/importer, country of origin on listing and label', market: 'India' },
+      { req: 'Central Consumer Protection Authority guidelines on dark patterns (2023) and misleading ads', market: 'India' },
+      { req: 'Handloom Mark / Silk Mark (Central Silk Board) / GI tag usage only with authorisation; BIS not required for textiles in general', market: 'India' },
+      { req: 'TRAI DLT templates for SMS; WhatsApp Business template approval', market: 'India' },
+      { req: 'RBI payment rules: PA-licensed gateways, tokenisation (card-on-file), e-mandate rules', market: 'India' },
+      { req: 'DPDP Act 2023 consent, grievance officer, data retention', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'First-party catalogue with ethnic taxonomy, size guide, stitching add-ons, cart/checkout with UPI/cards/COD, GST invoices, tracking, returns/exchanges, reviews, warehouse and stitching app, admin, SEO storefront, regional languages' },
+      { release: 'v2.0', content: 'Authenticity badges, try-on, custom stitching, loyalty, gift cards, pre-orders/drops, live shopping/chat, partner seller portal, commissions' },
+      { release: 'v3.0', content: 'Wedding/festive planner, ONDC connectivity, membership, wholesale/reseller channel hooks' },
+    ],
   },
   'perfume-and-oud-store': {
     overview: [
@@ -1333,6 +2014,33 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and SSR web store',
+        'Seller/ops portal for the house store and invited boutique sellers',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Custom perfume blending studio hardware',
+        'Retail POS (integrate with #081 POS & Billing)',
+        'Wholesale to retailers (covered by #032)',
+        'International shipping (post-v3)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each order and each commission invoice; VAT 15%', market: 'KSA' },
+      { req: 'SFDA cosmetics/perfume notification number displayed; product labelling in Arabic', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, return policy disclosure, Maroof registration', market: 'KSA' },
+      { req: 'Dangerous-goods shipping rules for flammable liquids (carrier and aviation rules)', market: 'KSA' },
+      { req: 'Customs/ZATCA rules for imported fragrance goods and oud (CITES for agarwood species where applicable)', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'PDPL consent, KSA data residency', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: catalogue with scent attributes, search/filter, cart, gifting, payments, ZATCA invoicing, shipping, returns, admin' },
+      { release: 'v2.0', content: 'Sample sets and credit-back, scent quiz, layering, loyalty, gift cards, corporate gifting, authenticity check, WhatsApp advisor' },
+      { release: 'v3.0', content: 'AI scent advisor, Discover Box subscription, limited-edition drops, boutique seller expansion' },
+    ],
   },
   'electronics-and-mobile-store': {
     overview: [
@@ -1385,6 +2093,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and SSR web store',
+        'Seller/dealer portal',
+        'Admin portal',
+        'Warranty desk tools',
+      ],
+      outOfScope: [
+        'Repair workshop booking (see Booking group products)',
+        'Used-phone-only marketplace (#026)',
+        'B2B wholesale (#032)',
+        'In-store POS (#081)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and commission invoice; VAT 15%', market: 'KSA' },
+      { req: 'CST type-approval for wireless/telecom devices; SASO conformity for electrical goods', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoice, return/warranty disclosure, Maroof', market: 'KSA' },
+      { req: 'GST e-invoice (IRN) for B2B sales; GST on commission; TCS under Sec 52 CGST for marketplace sellers', market: 'India' },
+      { req: 'BIS CRS registration for electronics; WPC/ETA approval for wireless devices', market: 'India' },
+      { req: 'E-Waste (Management) Rules: EPR and take-back info', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer, country of origin', market: 'India' },
+      { req: 'Legal Metrology declarations on pre-packaged goods', market: 'India' },
+      { req: 'RBI rules for EMI, card tokenisation, e-mandates', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue with spec filters, compare, cart, payments incl. EMI/BNPL, delivery, invoices with serials, returns, warranty wallet basics' },
+      { release: 'v2.0', content: 'Claims workflow, extended plans, trade-in, price alerts, pre-orders, loyalty, chat, business purchase' },
+      { release: 'v3.0', content: 'AI buying advisor, installation booking, service-centre directory, ads platform' },
+    ],
   },
   'second-hand-marketplace': {
     overview: [
@@ -1431,6 +2170,38 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA',
+        'Buy and sell in one app)',
+        'Dealer web portal',
+        'Moderation/admin portal',
+      ],
+      outOfScope: [
+        'New-goods retail (#024',
+        '#025',
+        '#030)',
+        'Certified used-car inspection (v3 partner integration only)',
+        'Real-estate and jobs classifieds',
+        'Auctions (post-v3)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 invoices for boosts/subscriptions; VAT 15%', market: 'KSA' },
+      { req: 'E-Commerce Law and Maroof guidance for online stores/dealers; prohibited-goods rules (MoC, SFDA, MOI)', market: 'KSA' },
+      { req: 'Nafath for identity verification; Absher guidance for vehicle transfer', market: 'KSA' },
+      { req: 'PDPL consent, data residency in KSA', market: 'KSA' },
+      { req: 'GST on boost/subscription fees; TCS if platform collects sale proceeds', market: 'India' },
+      { req: 'IT Rules 2021 intermediary guidelines: grievance officer, takedown timelines, safe harbour (Sec 79)', market: 'India' },
+      { req: 'RBI payment aggregator rules for escrow via licensed PA/nodal accounts', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020', market: 'India' },
+      { req: 'TRAI DLT for SMS; DPDP Act consent and data principal rights', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Listing, search/map, chat, verification, boosts, moderation, reports, admin' },
+      { release: 'v2.0', content: 'Photo-to-listing AI, fair price, escrow, shipping, dealer portal, saved-search alerts, meet-up safety' },
+      { release: 'v3.0', content: 'IMEI check, vehicle features, trade-in partners, auctions pilot, ads platform' },
     ],
   },
   'social-reselling-app': {
@@ -1495,6 +2266,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Reseller app (iOS/Android/PWA)',
+        'Customer storefront (SSR web) and order tracking',
+        'Supplier portal',
+        'Admin portal',
+        'Logistics partner integrations',
+      ],
+      outOfScope: [
+        'Multi-level/MLM or downline commissions (prohibited by Direct Selling Guidelines and the Prize Chits and Money Circulation Schemes Act)',
+        'Own warehousing',
+        'Grocery/perishables',
+        'International shipping',
+      ],
+    },
+    compliance: [
+      { req: 'GST: e-invoice for B2B, GST on commission; TCS under Sec 52 CGST for e-commerce operator on supplier sales', market: 'India' },
+      { req: 'TDS under Sec 194-O for e-commerce participants (resellers/suppliers) as applicable', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer, return policy', market: 'India' },
+      { req: 'Direct Selling Guidelines 2021 and Prize Chits and Money Circulation Schemes (Banning) Act: no pyramid/MLM structures', market: 'India' },
+      { req: 'RBI rules for payouts, payment aggregator settlement, UPI', market: 'India' },
+      { req: 'KYC for resellers (PAN, Aadhaar via licensed provider) and DPDP Act consent', market: 'India' },
+      { req: 'TRAI DLT registration for SMS; WhatsApp Business messaging policy and template approval', market: 'India' },
+      { req: 'Legal Metrology and MRP declarations on listings', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Reseller onboarding/KYC, catalogue browse, margin setting, share, ordering, COD/prepaid, shipping, margin wallet and payouts, supplier portal, admin' },
+      { release: 'v2.0', content: 'Storefront link, CRM, training, referrals, festive collections, instant payout, quality scores' },
+      { release: 'v3.0', content: 'Reseller coupons, supplier ads, AI catalogue creation and captions, ONDC participation' },
+    ],
   },
   'store-builder-for-smes': {
     overview: [
@@ -1549,6 +2350,41 @@ export const productDetails: Record<string, ProductDetail> = {
           'Support desk with tickets, chat, knowledge base',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Merchant web admin (primary)',
+        'Merchant mobile companion (iOS/Android)',
+        'Storefront (SSR',
+        'PWA)',
+        'Customer portal (account',
+        'Orders',
+        'Wishlists)',
+        'Super-admin console',
+      ],
+      outOfScope: [
+        'Physical POS hardware (see #081 POS & Billing',
+        'Integrated)',
+        'Multi-vendor marketplace hosting',
+        'Full accounting (export to Qoyod/Daftra/Zoho Books/Tally)',
+        'Merchant cash advance in v1',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per sale; VAT 15%; platform\'s own subscription invoices', market: 'KSA' },
+      { req: 'E-Commerce Law: Maroof registration guidance, Arabic invoices, return policy', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, STC Pay, Apple Pay); BNPL providers\' policies', market: 'KSA' },
+      { req: 'PDPL consent and data residency; CST sender ID', market: 'KSA' },
+      { req: 'GST invoice/e-invoice (IRN) for eligible merchants; GST on SaaS subscription; HSN codes', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller disclosure, grievance officer, MRP/country of origin', market: 'India' },
+      { req: 'RBI rules: payment aggregator for sub-merchant mode, tokenisation, e-mandates for subscription (AFA ≥ ₹15,000)', market: 'India' },
+      { req: 'TRAI DLT for SMS; DPDP Act consent, data principal rights', market: 'India' },
+      { req: 'WhatsApp Business policy (opt-in, templates)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Signup, wizard, themes, section builder, catalogue, orders, payments, shipping, tax/invoices, storefront, staff, analytics, SaaS billing, mobile companion basics' },
+      { release: 'v2.0', content: 'AI assistant, importers, abandoned cart, campaigns, channels, accounting export, multi-location, merchant wallet' },
+      { release: 'v3.0', content: 'App marketplace and API, POS bridge (#081), white-label shopper app, multi-currency expansion' },
     ],
   },
   'pharmacy-and-beauty-store': {
@@ -1611,6 +2447,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Partner pharmacy portal (pharmacist/dispatcher)',
+        'Beauty brand/seller portal',
+        'Platform pharmacist console',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Doctor teleconsultation (see #053 Doctor Booking)',
+        'Lab diagnostic fulfilment in v1',
+        'Controlled substances/narcotics (never sold)',
+        'Cross-border pharmacy',
+      ],
+    },
+    compliance: [
+      { req: 'SFDA licensing for pharmacies and e-pharmacy activity; MOH rules on Rx dispensing; Wasfaty/e-Rx', market: 'KSA' },
+      { req: 'SFDA cosmetics notification and Arabic labelling', market: 'KSA' },
+      { req: 'NPHIES for insurance claims', market: 'KSA' },
+      { req: 'ZATCA Phase 2 invoices; VAT 15% (medicines VAT-rated per MoF/ZATCA rules, configurable)', market: 'KSA' },
+      { req: 'PDPL special-category health data consent and KSA residency', market: 'KSA' },
+      { req: 'Drugs and Cosmetics Act 1940 and Rules 1945: licensed pharmacy, Schedule H/H1 rules, pharmacist verification; e-pharmacy rules/CDSCO draft framework', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines 2020 for e-Rx validity; ABDM/ABHA for health records', market: 'India' },
+      { req: 'GST with HSN; medicines GST slabs; e-invoice for B2B', market: 'India' },
+      { req: 'Legal Metrology (MRP, batch, expiry), BIS/Cosmetics Rules for beauty items', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020; DPDP Act', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'OTC + beauty catalogue, Rx upload and pharmacist verification, partner pharmacies, payments, express delivery, invoices, admin' },
+      { release: 'v2.0', content: 'Substitutes, e-Rx import, family profiles, refills, shade finder, chat, loyalty, cold chain' },
+      { release: 'v3.0', content: 'Insurance (NPHIES), lab/vaccination booking, health content, recall automation, ads' },
+    ],
   },
   'kids-and-toys-store': {
     overview: [
@@ -1662,6 +2530,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'Review moderation (child-safety, no child personal data in photos)',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and SSR web store',
+        'Seller portal (house store plus invited brands)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Child-facing content/apps',
+        'User-generated content by minors',
+        'Baby formula and food sales (regulated',
+        'Excluded in v1)',
+        'Custom engraving',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice; VAT 15%', market: 'KSA' },
+      { req: 'SASO technical regulation for toy safety and conformity marking; Arabic labelling', market: 'KSA' },
+      { req: 'E-Commerce Law: return policy disclosure, Maroof', market: 'KSA' },
+      { req: 'PDPL consent, children\'s data handled via parents; KSA residency', market: 'KSA' },
+      { req: 'BIS certification (ISI mark) under the Toys (Quality Control) Order', market: 'India' },
+      { req: 'GST invoice, HSN; TCS for marketplace sellers', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020; Legal Metrology declarations', market: 'India' },
+      { req: 'DPDP Act: verifiable parental consent for processing children\'s data; no tracking or targeted ads to children', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue with age filters, safety badges, cart, gifting, payments, invoices, shipping, returns, registry basics, admin' },
+      { release: 'v2.0', content: 'Child profiles, registry completion rewards, reminders, loyalty, gift cards, chat' },
+      { release: 'v3.0', content: 'Parenting content, party planner, brand seller expansion, ads' },
     ],
   },
   'furniture-and-home-decor': {
@@ -1725,6 +2622,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA) and SSR web store with AR/3D',
+        'Seller/manufacturer portal',
+        'Logistics and installation partner app',
+        'Designer console',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Full-home turnkey interior contracting (partner referral only)',
+        'Construction materials',
+        'B2B contract furniture',
+        'Physical showrooms POS ',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and commission invoice; VAT 15%', market: 'KSA' },
+      { req: 'SASO conformity for applicable products (electrical lighting, fire safety, etc.); Arabic labelling', market: 'KSA' },
+      { req: 'E-Commerce Law: warranty and return disclosure, Maroof', market: 'KSA' },
+      { req: 'PDPL consent; camera/AR data processed on-device where possible', market: 'KSA' },
+      { req: 'GST invoice (typically 18% furniture), HSN codes, e-way bill for goods movement above threshold', market: 'India' },
+      { req: 'BIS compliance where applicable (electrical, mattress/foam items under relevant orders)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020; Legal Metrology declarations', market: 'India' },
+      { req: 'RBI rules for EMI, card tokenisation', market: 'India' },
+      { req: 'DPDP Act consent (room photos, addresses)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue with multi-package data, 360/3D viewer, AR preview, cart, payments incl. financing, large-item delivery slots, installation booking, claims/returns, seller portal, crew app, admin' },
+      { release: 'v2.0', content: 'Fit checker, room planner, swatches, made-to-measure, designer consultations, reviews gallery, loyalty' },
+      { release: 'v3.0', content: 'AI style assistant, buyback/removal, gift registry, 3D asset service scale-up, ads' },
+    ],
   },
   'b2b-wholesale-ordering': {
     overview: [
@@ -1779,6 +2707,41 @@ export const productDetails: Record<string, ProductDetail> = {
           'Finance: settlements, reconciliation, TDS/TCS, VAT/GST reports',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Retailer app (iOS/Android/PWA)',
+        'Supplier/distributor web portal',
+        'Field sales rep app',
+        'Delivery driver app',
+        'Credit & finance console',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Consumer retail ordering (see #001–#030)',
+        'Cross-border import/customs brokerage',
+        'Manufacturing ERP',
+        'Full accounting (export to Qoyod',
+        'Zoho Books',
+        'Tally',
+        'Odoo)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2: clearance for B2B invoices, credit/debit notes, commission invoices; VAT 15%', market: 'KSA' },
+      { req: 'E-Commerce Law and commercial registration verification (MoC / Wathq); SADAD for payments', market: 'KSA' },
+      { req: 'SIMAH credit-bureau consent where credit checks are used; SAMA rules for lending partners', market: 'KSA' },
+      { req: 'PDPL consent and KSA data residency', market: 'KSA' },
+      { req: 'GST e-invoice (IRN via IRP), HSN, e-way bill, GSTIN verification', market: 'India' },
+      { req: 'TDS Sec 194Q (large buyers) and Sec 194-O/TCS Sec 52 for marketplace operator, as applicable', market: 'India' },
+      { req: 'RBI Digital Lending Guidelines for partner-funded credit (lending through regulated NBFCs/banks only; platform as LSP)', market: 'India' },
+      { req: 'MSME payment rules (Sec 43B(h) timelines for MSME suppliers), Udyam verification', market: 'India' },
+      { req: 'DPDP Act consent, data principal rights; TRAI DLT for SMS', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Retailer app, supplier portal, price lists, schemes, multi-supplier cart, credit basics, payments and ledger, B2B e-invoicing, delivery tracking, admin' },
+      { release: 'v2.0', content: 'Rep app, RFQ, standing orders, multi-user accounts, distributor SaaS, collections, route planning, driver app' },
+      { release: 'v3.0', content: 'AI reorder assistant, partner-lender credit at scale, rep incentives, supplier ads, ERP connectors' },
     ],
   },
   'taxi-booking-app': {
@@ -1835,6 +2798,40 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Rider app (iOS/Android/PWA)',
+        'Driver app',
+        'Fleet-owner portal',
+        'Admin/dispatcher console',
+        'Corporate portal',
+      ],
+      outOfScope: [
+        'Bike taxis (separate product #034',
+        'Same template)',
+        'Food/parcel delivery (#035)',
+        'Long-haul truck booking (#036)',
+        'Autonomous vehicle integrations',
+        'Vehicle financing',
+      ],
+    },
+    compliance: [
+      { req: 'TGA licensing for ride-hailing platform; driver and vehicle authorisation (TGA operating card), vehicle age/specification rules', market: 'KSA' },
+      { req: 'Trip and driver data feed to TGA; driver identity checks via Absher/Nafath integrations', market: 'KSA' },
+      { req: 'ZATCA Phase 2 invoices for rides and commission; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated payments; STC Pay; Mada', market: 'KSA' },
+      { req: 'PDPL consent, KSA data residency; location data retention limits', market: 'KSA' },
+      { req: 'MoRTH Motor Vehicle Aggregator Guidelines (2020/2025): state licence, driver share, surge cap, driver insurance, police verification, driver training', market: 'India' },
+      { req: 'State-level transport authority rules (permits, fare caps for autos and taxis)', market: 'India' },
+      { req: 'GST on passenger transport; GST invoice', market: 'India' },
+      { req: 'RBI rules for UPI/cards/wallets and e-mandates', market: 'India' },
+      { req: 'DPDP Act consent; TRAI DLT for SMS', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Rider and driver apps, upfront fares, matching, live tracking, PIN and SOS, cash and digital payments, ratings, admin/dispatcher, compliance feed, ZATCA/GST invoicing' },
+      { release: 'v2.0', content: 'Scheduled rides, rentals, airport, outstation (IN), multi-stop, driver plans (subscription), fleet portal, corporate accounts, promotions' },
+      { release: 'v3.0', content: 'Fare-offer mode, accessibility, AI demand forecasting and ETA, ONDC integration (IN), fraud ML, ads' },
+    ],
   },
   'bike-taxi-app': {
     overview: [
@@ -1889,6 +2886,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'Campaigns, promotions, banners, push',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Rider app (iOS/Android/PWA)',
+        'Captain app',
+        'Fleet/EV partner portal',
+        'Admin & city-ops console',
+        'Light corporate portal',
+      ],
+      outOfScope: [
+        'Cabs and autos (#033)',
+        'Parcel delivery by bike (#035)',
+        'Self-drive rentals',
+        'Vehicle financing',
+      ],
+    },
+    compliance: [
+      { req: 'MoRTH Motor Vehicle Aggregator Guidelines (2020/2025): aggregator licence, driver insurance, background verification, surge cap, driver share; states may permit private two-wheelers as taxis', market: 'India' },
+      { req: 'State motor vehicle rules and bike-taxi policies/permits (status differs by state and has been subject to court orders; verify per state before launch)', market: 'India' },
+      { req: 'Motor Vehicles Act: helmet, licence class, insurance (third-party), PUC', market: 'India' },
+      { req: 'GST on passenger transport; GST invoice and platform-fee treatment', market: 'India' },
+      { req: 'RBI rules: UPI, cards, wallets, UPI AutoPay mandates (AFA ≥ ₹15,000), PPI rules for wallet', market: 'India' },
+      { req: 'DPDP Act consent; location data minimisation and retention limits; TRAI DLT for SMS', market: 'India' },
+      { req: 'Labour: social security for gig and platform workers under the Code on Social Security 2020 and state gig-worker laws (e.g., Rajasthan, Karnataka)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Rider and captain apps, upfront fares, matching, tracking, PIN, SOS, helmet checks, UPI/cash, subscription plan, state-rules engine, admin, compliance reporting' },
+      { release: 'v2.0', content: 'Transit hubs, ride packs, women-captain preference, insurance cover, training, fleet/EV portal, scheduling, anomaly detection' },
+      { release: 'v3.0', content: 'ONDC integration, EV battery features, fraud ML, corporate commute passes, ads' },
     ],
   },
   'parcel-and-courier-delivery': {
@@ -1960,6 +2986,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Courier app',
+        'Merchant portal (web + API)',
+        'Hub/ops console',
+        'Admin portal',
+        'Public tracking page',
+      ],
+      outOfScope: [
+        'International customs clearance (partner hand-off only)',
+        'Freight/full-truck loads (product #036)',
+        'Food delivery (products #001',
+        '#003)',
+        'Warehousing/fulfilment',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each paid booking and merchant invoice', market: 'KSA' },
+      { req: 'CST/TGA licence for courier and postal service providers; use of licensed couriers or Ajeer-compliant freelancers', market: 'KSA' },
+      { req: 'National Address integration for deliveries', market: 'KSA' },
+      { req: 'Customs/SASO rules for inter-country shipments (hand-off to licensed carriers only)', market: 'KSA' },
+      { req: 'GST invoicing with SAC code for courier services; TCS where applicable under e-commerce rules', market: 'India' },
+      { req: 'Aadhaar/DigiLocker-based courier KYC through provider; police verification option', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, seller/carrier information', market: 'India' },
+      { req: 'PDPL / DPDP consent, data minimisation of receiver details, retention limits', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: on-demand and same-day booking, payments, COD, tracking, POD, courier app, merchant bulk portal, admin' },
+      { release: 'v2.0', content: 'Scheduled/recurring pickups, inter-city via carriers, API and store plugins, insurance, NDR/RTO, multi-drop, hub scanning' },
+      { release: 'v3.0', content: 'Lockers/pickup points, branded tracking, route batching, fraud engine, international hand-off' },
+    ],
   },
   'truck-mini-truck-booking': {
     overview: [
@@ -2012,6 +3070,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'Campaigns, banners, notifications',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Driver app',
+        'Fleet-owner portal',
+        'Business accounts',
+        'Dispatcher/admin console',
+      ],
+      outOfScope: [
+        'Full packers-and-movers service (product #050)',
+        'Parcel couriers (product #035)',
+        'Cross-border freight',
+        'Truck financing',
+        'Vehicle sales',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per trip and commission invoice', market: 'KSA' },
+      { req: 'TGA licensing for road freight/goods-transport activity and vehicle operating card; platform only dispatches licensed operators', market: 'KSA' },
+      { req: 'TGA Wasl / electronic linking of vehicle tracking where mandated', market: 'KSA' },
+      { req: 'Istimara, periodic inspection (Fahas) and insurance validation', market: 'KSA' },
+      { req: 'GST invoice with SAC; e-way bill for goods above threshold generated for business customers', market: 'India' },
+      { req: 'Vehicle RC, permit, fitness, PUC and insurance validation (Parivahan/Vahan via provider)', market: 'India' },
+      { req: 'Motor Vehicle Aggregator Guidelines and state transport rules', market: 'India' },
+      { req: 'PDPL / DPDP consent, retention and cross-border data rules', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: instant booking by vehicle type, fare engine, matching, tracking, e-POD, payments, driver app, admin' },
+      { release: 'v2.0', content: 'Scheduling, load-board/bids, multi-stop, helpers, fleet-owner portal, business accounts, insurance, backhaul matching' },
+      { release: 'v3.0', content: 'API, contract rates, preferred drivers, fraud engine, maintenance reminders' },
     ],
   },
   'school-bus-tracker': {
@@ -2076,6 +3165,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Parent app (iOS/Android)',
+        'Driver/attendant app',
+        'School transport portal (web)',
+        'Contractor view',
+        'Platform admin',
+      ],
+      outOfScope: [
+        'School ERP (fees beyond transport',
+        'Timetables',
+        'Grades)',
+        'General fleet management (product #037',
+        'GPS device ingestion is reused from it)',
+        'Public bus passes',
+      ],
+    },
+    compliance: [
+      { req: 'Ministry of Education school transport safety requirements; driver licensing/Iqama validity', market: 'KSA' },
+      { req: 'TGA rules for student transport vehicles and tracking linkage (Wasl) where applicable', market: 'KSA' },
+      { req: 'PDPL: children\'s data, parental consent, minimisation and retention', market: 'KSA' },
+      { req: 'ZATCA e-invoice for school transport fee invoices where schools charge VAT', market: 'KSA' },
+      { req: 'CBSE school-bus safety guidelines (GPS, CCTV, attendants, speed limit governor, women attendant)', market: 'India' },
+      { req: 'Supreme Court/State motor vehicle rules for school buses; AIS-140 VLTD where state mandates', market: 'India' },
+      { req: 'DPDP Act: verifiable parental consent for children\'s data, no tracking/behavioural ads to children', market: 'India' },
+      { req: 'GST invoice for school subscription', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Parent app with live map and alerts, driver app with boarding scans and SOS, school portal (roster, routes, buses), absence requests, incident register, reports' },
+      { release: 'v2.0', content: 'Route optimisation, substitutions, authorised pickup OTP, fee collection, gender-segregation rules, chat/masked calls, speed alerts' },
+      { release: 'v3.0', content: 'ERP integrations, contractor payroll export, activity-trip mode, AI delay prediction' },
+    ],
   },
   'car-rental-app': {
     overview: [
@@ -2130,6 +3251,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Renter app (iOS/Android/PWA)',
+        'Rental-company portal (web) with branch agent mobile view',
+        'Delivery driver app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Peer-to-peer individual-owner sharing (later phase',
+        'Regulatory review)',
+        'Chauffeur-driven hire (product #040)',
+        'Ride-hailing (#033)',
+        'Vehicle sales',
+        'Long-term leasing financing',
+      ],
+    },
+    compliance: [
+      { req: 'TGA car-rental activity licence for each company; platform verifies and displays licence status', market: 'KSA' },
+      { req: 'TGA rules on digital rental contracts, driver verification and linking of contracts to vehicle records (confirm current platform at kick-off)', market: 'KSA' },
+      { req: 'Nafath/Absher identity use as per provider terms; Iqama/licence validity checks', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for rentals and for commission invoices', market: 'KSA' },
+      { req: 'Najm accident reporting integration/guidance; mandatory insurance on every vehicle', market: 'KSA' },
+      { req: 'Ministry of Commerce Maroof/e-commerce regulations and consumer-protection terms', market: 'KSA' },
+      { req: 'PDPL consent for ID/licence images, retention limits, no use for marketing', market: 'KSA' },
+      { req: 'SAMA-compliant payments through licensed gateways (HyperPay, Moyasar, Tap) and 3-D Secure', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search/compare, booking, deposit pre-auth, verification, digital contract, handover/return inspection, company portal, admin' },
+      { release: 'v2.0', content: 'Delivery drivers and tracking, pay-later, subscriptions, loyalty, fines module, chat, seasonal tools' },
+      { release: 'v3.0', content: 'Channel manager/API, one-way network, fraud engine, B2B corporate accounts' },
     ],
   },
   'driver-hiring-personal-driver': {
@@ -2186,6 +3338,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Driver app',
+        'Agency partner portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Chauffeur-with-vehicle rental (product #039 with driver add-on and ride-hailing #033)',
+        'Cab ride-hailing',
+        'Taxi dispatch for businesses',
+        'Maid/housekeeper hiring (product #049)',
+      ],
+    },
+    compliance: [
+      { req: 'Private drivers fall under domestic-worker rules; engagements only via Musaned-registered/licensed recruitment or the customer\'s valid sponsorship; Ajeer-compliant temporary work model for hourly', market: 'KSA' },
+      { req: 'Valid Iqama/work permit, driving licence and TGA/traffic department rules; drivers must not provide commercial passenger transport', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for platform fees and agency invoices', market: 'KSA' },
+      { req: 'Absher/Nafath checks via approved provider; PDPL consent for ID and background data', market: 'KSA' },
+      { req: 'Driving licence verification via Parivahan/Sarathi through provider; police verification and Aadhaar/DigiLocker KYC with consent', market: 'India' },
+      { req: 'Code on Social Security 2020 (gig/platform workers), state platform-worker laws where applicable; minimum-wage compliance for monthly employees via agency', market: 'India' },
+      { req: 'GST invoice with SAC; TDS on payouts where applicable', market: 'India' },
+      { req: 'PDPL / DPDP consent, purpose limitation and retention for background-check data', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Verified driver onboarding, hourly/daily booking, instant matching, tracking, OTP, payments, ratings, monthly hire basics (trial, escrow, attendance), admin' },
+      { release: 'v2.0', content: 'Recurring bookings, replacement flows, agency portal, training and badges, referral, outstation extras' },
+      { release: 'v3.0', content: 'Payroll exports, accident cover, fraud engine, driver benefits (loans, insurance)' },
+    ],
   },
   'car-pooling-for-offices': {
     overview: [
@@ -2236,6 +3417,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Commuter app (iOS/Android/PWA',
+        'One account can be driver or rider)',
+        'Corporate admin portal (web)',
+        'Platform admin',
+      ],
+      outOfScope: [
+        'Paid commercial cab/taxi service (products #033',
+        '#034)',
+        'Employee shuttle fleet operations (can integrate)',
+        'Intercity ride-sharing',
+        'Two-wheeler pooling in v1',
+      ],
+    },
+    compliance: [
+      { req: 'Motor Vehicles Act 1988 and state rules on use of private vehicles for "hire or reward"; model strictly as non-profit cost-sharing with caps; per-state legal opinion before launch', market: 'India' },
+      { req: 'Motor Vehicle Aggregator Guidelines (2025) review — platform is not an aggregator of commercial vehicles; keep clear separation', market: 'India' },
+      { req: 'Insurance: confirm personal motor policy coverage for pooling; optional add-on cover through an insurer partner', market: 'India' },
+      { req: 'DPDP Act 2023: consent for location, ID and Aadhaar-lite data; purpose limitation, retention, grievance officer', market: 'India' },
+      { req: 'IT Act 2000 intermediary guidelines, grievance officer and takedown process', market: 'India' },
+      { req: 'POSH-aligned safety practices for employer pools; women\'s safety features (SOS, trip share)', market: 'India' },
+      { req: 'GST invoice for corporate subscriptions', market: 'India' },
+      { req: 'Aadhaar usage only via licensed KYC providers (masked); no storage of Aadhaar number', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Verified onboarding, route matching, requests, cost-share payments, live trip, SOS/trip share, ratings, corporate private networks, analytics' },
+      { release: 'v2.0', content: 'Recurring pool groups, ad hoc same-day pools, premium, rewards, SSO/SCIM sync, return-trip tools' },
+      { release: 'v3.0', content: 'Parking/gate integration, bike-pool, EV-charging partnerships, AI demand forecasting' },
     ],
   },
   'parking-finder-and-booking': {
@@ -2298,6 +3509,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Driver app (iOS/Android/PWA)',
+        'Operator portal (web)',
+        'Attendant/valet app',
+        'Admin portal',
+        'Public API for access-control and city integrations',
+      ],
+      outOfScope: [
+        'Building physical parking infrastructure or hardware manufacturing (we certify integrations)',
+        'Vehicle towing',
+        'Car wash (product #046)',
+        'Ride-hailing (#033)',
+        'Traffic-fine payment',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each paid session/booking and commission invoice', market: 'KSA' },
+      { req: 'Municipal (Balady/Amanah) rules for paid parking and signage; integration terms for municipal systems', market: 'KSA' },
+      { req: 'Balady/commercial licence for parking operators; civil-defense and safety rules for covered lots', market: 'KSA' },
+      { req: 'ANPR camera/data use under PDPL: signage, purpose limitation, retention (plates are personal data)', market: 'KSA' },
+      { req: 'SAMA-licensed payment providers; Mada and 3-D Secure', market: 'KSA' },
+      { req: 'NPCI FASTag rules for FASTag-based parking payments (via approved partners/acquirer banks)', market: 'India' },
+      { req: 'GST invoice with SAC for parking services; TCS/e-commerce operator rules where applicable', market: 'India' },
+      { req: 'Municipal corporation parking licences/policy and tariff caps (e.g. state parking policies)', market: 'India' },
+      { req: 'DPDP Act: consent for vehicle/plate and location data; grievance officer', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search/map, pre-book, pay-as-you-go via QR, payments, operator portal with capacity and pricing, attendant app, reviews, admin' },
+      { release: 'v2.0', content: 'ANPR/FASTag integration, monthly passes, valet, street-parking adapters, event bundles, EV bay booking, peer parking' },
+      { release: 'v3.0', content: 'Dynamic pricing AI, gate controller integrations, chain dashboards, corporate parking accounts' },
+    ],
   },
   'home-cleaning-booking': {
     overview: [
@@ -2351,6 +3594,39 @@ export const productDetails: Record<string, ProductDetail> = {
           'Campaigns, banners, push/WhatsApp notifications',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Provider app (cleaners/crew leads)',
+        'Business portal (companies)',
+        'Admin portal',
+        'Public booking web',
+      ],
+      outOfScope: [
+        'Long-term live-in domestic worker hiring (product #049)',
+        'Pest control (#047)',
+        'Laundry (#048)',
+        'Repair services (#044',
+        '#045)',
+        'Commercial/industrial cleaning contracts (later)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each booking and commission invoice', market: 'KSA' },
+      { req: 'Domestic and temporary workers only through licensed channels (Ajeer-compliant licensed companies or valid-status freelancers where permitted); Iqama/work permit checks', market: 'KSA' },
+      { req: 'Ministry of Commerce Maroof/e-commerce regulations; consumer protection terms', market: 'KSA' },
+      { req: 'PDPL consent for ID, photo and location data', market: 'KSA' },
+      { req: 'GST invoice with SAC for cleaning services; Sec 9(5) CGST for services via e-commerce operators', market: 'India' },
+      { req: 'Aadhaar/PAN KYC via providers; police verification option for cleaners', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, seller details', market: 'India' },
+      { req: 'Code on Social Security 2020 / platform worker provisions (accident insurance for gig workers)', market: 'India' },
+      { req: 'DPDP Act consent, retention and breach reporting', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: hourly and package booking, slots, instant jobs, payments, tracking, OTP, photos, ratings, provider app, admin' },
+      { release: 'v2.0', content: 'Recurring plans, Plus membership, loyalty, company portal, training, multi-property, BNPL tuning' },
+      { release: 'v3.0', content: 'Equipment kits, AI duration estimation from photos, corporate/office cleaning, fraud engine' },
     ],
   },
   'ac-repair-and-maintenance': {
@@ -2407,6 +3683,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Technician app',
+        'Company/dispatcher portal',
+        'Landlord/property-manager portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'AC manufacturing/sales (can link to marketplace products later)',
+        'Plumbing and electrical (product #045)',
+        'Cleaning (#043)',
+        'Large commercial HVAC/chiller contracts (v3 B2B)',
+        'Refrigerant trading',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per job and AMC payment; commission invoices', market: 'KSA' },
+      { req: 'Technician accreditation under the Professional Accreditation Programme (MHRSD/TVTC) and valid Iqama/work permit; Ajeer-compliant engagement for contract staff', market: 'KSA' },
+      { req: 'Municipal (Balady) commercial licence and Saudi Contractors Authority classification where maintenance companies require it', market: 'KSA' },
+      { req: 'SASO energy-efficiency labelling and refrigerant regulations (ozone-depleting substance phase-out; handle only permitted gases)', market: 'KSA' },
+      { req: 'Ministry of Commerce Maroof/e-commerce regulations; consumer protection (warranty and returns)', market: 'KSA' },
+      { req: 'PDPL consent for location, photos and home details', market: 'KSA' },
+      { req: 'SAMA-licensed payment providers; Mada; BNPL providers per their terms', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: booking, emergency/same-day, quotes, payments, tracking, warranty, AMC basics, technician app, admin — target live before the next heat season' },
+      { release: 'v2.0', content: 'Parts/van stock, unit QR history, landlord portal, company portal, symptom checker, Plus membership' },
+      { release: 'v3.0', content: 'Commercial HVAC/chiller B2B, IoT thermostats, AI predictive maintenance, marketplace for AC sales' },
+    ],
   },
   'plumber-and-electrician-booking': {
     overview: [
@@ -2462,6 +3768,39 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Technician app',
+        'Company/team portal',
+        'Landlord/society portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'AC repair (product #044)',
+        'Carpentry/painting (later categories)',
+        'Construction and renovation contracting',
+        'Appliance repair',
+        'Product e-commerce',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per job and commission invoices', market: 'KSA' },
+      { req: 'Technician accreditation (Professional Accreditation Programme MHRSD/TVTC), valid Iqama/work permit, Ajeer-compliant engagement', market: 'KSA' },
+      { req: 'Saudi Building Code (electrical and plumbing) workmanship standards; SEC/NWC rules for network connections', market: 'KSA' },
+      { req: 'Ministry of Commerce Maroof/e-commerce rules; consumer protection on warranty', market: 'KSA' },
+      { req: 'GST invoice with SAC for repair/installation; Sec 9(5) where the platform is liable', market: 'India' },
+      { req: 'Electricity Act 2003 and state electrical licensing (wireman/contractor licence) for mains work; NSDC/ITI certificates', market: 'India' },
+      { req: 'Aadhaar/PAN KYC via providers; police verification option', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, seller details', market: 'India' },
+      { req: 'Gig-worker accident insurance requirements (Code on Social Security 2020)', market: 'India' },
+      { req: 'PDPL / DPDP consent, retention and breach reporting', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: instant and scheduled booking, price book, quote approval, payments, tracking, warranty, technician app, admin' },
+      { release: 'v2.0', content: 'Parts and van stock, multi-job visits, landlord portal, company portal, plans, AI triage, training and tiers' },
+      { release: 'v3.0', content: 'Additional trades (carpentry, painting), EV charger installs, fraud engine, financing for tools' },
+    ],
   },
   'car-wash-at-home': {
     overview: [
@@ -2512,6 +3851,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'Finance: settlements, payouts, reconciliation',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Washer app',
+        'Supervisor tools within the washer app',
+        'Corporate portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Workshop servicing/repairs',
+        'Car sales',
+        'Roadside assistance',
+        'Towing',
+        'Ceramic coating as a workshop product (add-on only)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per payment and plan invoice', market: 'KSA' },
+      { req: 'Municipal (Balady) rules on mobile car washing and wastewater disposal; commercial registration', market: 'KSA' },
+      { req: 'Washer work authorisation (Iqama/Ajeer or own employment)', market: 'KSA' },
+      { req: 'GST on services, e-invoice IRN where turnover threshold applies', market: 'India' },
+      { req: 'Local body rules on washing in residential societies; labour registration (Shops & Establishments)', market: 'India' },
+      { req: 'UPI AutoPay / e-mandate RBI rules for recurring charges', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: one-time booking, monthly plans, tracking, photo proof, washer app, admin' },
+      { release: 'v2.0', content: 'Chat, referrals and cluster pricing, corporate portal, consumables tracking, quality audits' },
+      { release: 'v3.0', content: 'Route optimiser, gift plans, training modules, detailing/ceramic packages' },
     ],
   },
   'pest-control-booking': {
@@ -2565,6 +3934,32 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Technician/company partner app',
+        'Company web portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Commercial food-factory HACCP contracts',
+        'Agricultural pest control',
+        'Wildlife removal',
+        'Product sales (sprays)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per payment and commission invoice', market: 'KSA' },
+      { req: 'Municipality (Balady) and SFDA rules for public-health pesticide use; licensed pest-control firm only', market: 'KSA' },
+      { req: 'Pest Control Operator licence per state under Insecticides Act/Rules; CIB&RC registered chemicals', market: 'India' },
+      { req: 'GST 18% on service; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'One-time inspection/treatment booking, plans with follow-ups, job card, certificate, payments, admin' },
+      { release: 'v2.0', content: 'Company comparison, AI photo pre-diagnosis, chat, chemical inventory, property-manager portal' },
+      { release: 'v3.0', content: 'Annual contracts marketplace, IoT trap integration hooks, seasonal campaigns' },
     ],
   },
   'laundry-pickup-and-delivery': {
@@ -2630,6 +4025,32 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Pickup/delivery agent app',
+        'Laundry partner app/web (processing board)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Commercial hotel/linen contracts (v3 optional)',
+        'Carpet/sofa deep cleaning (see Home Cleaning #043)',
+        'Shoe/bag restoration (add-on later)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per order and commission invoice', market: 'KSA' },
+      { req: 'Municipality (Balady) licence for laundries; chemical and wastewater rules; Ajeer/own employment for agents', market: 'KSA' },
+      { req: 'GST on laundry services; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Shops & Establishments registration, pollution board consent for large laundries where applicable', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Per-item/per-kg orders, slots, payments, tracking, tagging, laundry partner and agent apps, admin' },
+      { release: 'v2.0', content: 'Subscriptions, stain photo upload, chat, loyalty, multi-branch laundries, own-fleet' },
+      { release: 'v3.0', content: 'Hotel/PG linen contracts, shoe/bag restoration, AI garment recognition at intake' },
+    ],
   },
   'maid-housekeeper-hiring': {
     overview: [
@@ -2688,6 +4109,34 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Family app',
+        'Recruitment office/service company portal (web + app)',
+        'Admin/compliance portal',
+        'Hourly-visit housekeeping module with worker app',
+      ],
+      outOfScope: [
+        'Direct recruitment abroad by the platform',
+        'Visa issuance',
+        'Sponsorship transfer (handled through Musaned/Absher',
+        'We deep-link and track status)',
+        'Worker accommodation',
+        'Labour-court proceedings',
+      ],
+    },
+    compliance: [
+      { req: 'MHRSD domestic-worker recruitment regulations; Musaned integration/link-out and contract status', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice on platform and commission invoices', market: 'KSA' },
+      { req: 'Fee-cap and licensing rules for recruitment offices; Ajeer rules for hourly staff supplied through licensed companies', market: 'KSA' },
+      { req: 'PDPL consent, minimisation and residency for worker personal data; SDAIA guidance', market: 'KSA' },
+      { req: 'Anti-trafficking and worker-rights safeguards (contract transparency, no passport retention, wage payment tracking)', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Candidate search and comparison, hire request, cost calculator, escrow payments, stage tracking, office portal, admin' },
+      { release: 'v2.0', content: 'Video interviews, chat, hourly housekeeping module, wage-tracking reminders, reviews at day 30/90' },
+      { release: 'v3.0', content: 'Monthly plans with service companies, AI candidate matching, Musaned deep integration where API available' },
+    ],
   },
   'packers-and-movers': {
     overview: [
@@ -2741,6 +4190,32 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Mover partner app (company portal + crew app)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'International shipping/customs',
+        'Vehicle (car) shipping beyond add-on',
+        'Long-term warehouse operations (storage listed as add-on only)',
+        'Business freight',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for each booking and commission invoice', market: 'KSA' },
+      { req: 'TGA (Transport General Authority) licence for goods-transport operators; vehicle registration/inspection; Ajeer or own-employment rules for crew', market: 'KSA' },
+      { req: 'GST on moving services (SAC 9965/9967), e-invoice IRN where threshold applies; e-way bill for goods consignments where applicable', market: 'India' },
+      { req: 'Carriage by Road Act obligations and goods-transit insurance norms; state transport permits for intercity', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Inventory + instant estimate, quotes from movers, booking with escrow, tracking, handover checklist, claims, admin' },
+      { release: 'v2.0', content: 'Insurance add-on, video survey, chat, backhaul discounts, move checklist, corporate accounts' },
+      { release: 'v3.0', content: 'AI inventory from video, storage add-on, intercity consolidation, dynamic pricing' },
+    ],
   },
   'salon-and-beauty-at-home': {
     overview: [
@@ -2793,6 +4268,34 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Beautician partner app',
+        'Salon-owner portal',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Male grooming at home (v3 option)',
+        'Medical aesthetics (botox/fillers)',
+        'In-salon appointment scheduling (covered by general Booking templates)',
+        'Product e-commerce beyond add-ons',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per booking and commission invoice', market: 'KSA' },
+      { req: 'Licensing/permits for women\'s beauty services and home service operations as required by municipality (Balady); beautician work authorisation', market: 'KSA' },
+      { req: 'Women-only service and privacy norms; modest-content image policy', market: 'KSA' },
+      { req: 'GST on beauty services; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Verification norms (police verification via provider), harassment-prevention policy', market: 'India' },
+      { req: 'Cosmetic product safety (SFDA / BIS-CDSCO norms) for products used', market: 'Both' },
+      { req: 'PDPL / DPDP consent, image and biometric data minimisation', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Service menu, booking with beautician choice, payments, tracking and SOS, partner app, admin safety desk' },
+      { release: 'v2.0', content: 'Packages and memberships, bridal planner, group booking, chat, salon-owner portal, training' },
+      { release: 'v3.0', content: 'AI style recommendation, own-clients mode, male grooming, product e-commerce' },
+    ],
   },
   'handyman-and-furniture-assembly': {
     overview: [
@@ -2843,6 +4346,31 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Handyman partner app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Major renovation/fit-out (contractor marketplaces)',
+        'Appliance repair (separate vertical)',
+        'Material supply beyond small consumables',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice per booking and commission invoice', market: 'KSA' },
+      { req: 'Worker authorisation (Iqama/Ajeer or own employment); municipality rules for home services', market: 'KSA' },
+      { req: 'GST on services; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Electrical work only by qualified electricians where state rules require licence', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Fixed-price menu, task posting with quotes, escrow payments, tracking, ratings, partner app, admin' },
+      { release: 'v2.0', content: 'Assembly item lookup, bundles, favourites, chat enhancements, coupons' },
+      { release: 'v3.0', content: 'Team mode, subscription for landlords, AI photo-quote' },
     ],
   },
   'doctor-appointment-booking': {
@@ -2905,6 +4433,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log, health-data access logs',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Patient app (iOS/Android/PWA)',
+        'Clinic portal (web + tablet)',
+        'Doctor app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Full hospital HIS/EMR',
+        'Lab/radiology LIS',
+        'Pharmacy dispensing',
+        'Insurance claim adjudication (only eligibility checks in v2)',
+        'Medical content publishing',
+      ],
+    },
+    compliance: [
+      { req: 'MOH facility licensing; SCFHS practitioner registration verification', market: 'KSA' },
+      { req: 'Health data under PDPL and MOH/SDAIA guidance; NPHIES for insurance eligibility/claims (integration in v2)', market: 'KSA' },
+      { req: 'CCHI-regulated insurance cover and insurer panel lists', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for platform fees and clinic receipts where applicable', market: 'KSA' },
+      { req: 'NMC registration and State Medical Council verification; Clinical Establishments Act state registrations', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines (for video consult option)', market: 'India' },
+      { req: 'ABDM / ABHA alignment for health records', market: 'India' },
+      { req: 'DPDP Act consent management and data localisation for sensitive data', market: 'India' },
+      { req: 'GST on platform subscription; e-invoice IRN where threshold applies', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search, booking, payments, reminders, family profiles, clinic portal with schedules and billing, admin' },
+      { release: 'v2.0', content: 'Queue/token, video consult, insurance eligibility, WhatsApp recall, white-label widget, chat' },
+      { release: 'v3.0', content: 'ABHA/Sehhaty-linked records, AI symptom triage, chronic-care reminders, multi-branch groups' },
     ],
   },
   'pharmacy-delivery': {
@@ -2971,6 +4530,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app',
+        'Pharmacy partner app/web (pharmacist console + inventory)',
+        'Rider app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Manufacturing',
+        'Wholesale B2B distribution',
+        'Narcotics/controlled-substance delivery where prohibited',
+        'Medical device repair',
+        'Doctor consultation (handed off to #056)',
+      ],
+    },
+    compliance: [
+      { req: 'SFDA licensing for pharmacies and e-pharmacy requirements; MOH pharmacy regulations; pharmacist licensing via SCFHS', market: 'KSA' },
+      { req: 'Controlled-substance restrictions; prescription-only medicine rules; SFDA pricing', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice', market: 'KSA' },
+      { req: 'PDPL for health data; in-Kingdom hosting where required', market: 'KSA' },
+      { req: 'Drugs and Cosmetics Act/Rules: pharmacy licence, registered pharmacist, Schedule H/H1/X handling; e-pharmacy norms as notified', market: 'India' },
+      { req: 'NPPA price ceilings, GST on medicines (HSN rates), e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer', market: 'India' },
+      { req: 'DPDP Act consent for health data', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue search, OTC and Rx orders with pharmacist verification, payments, tracking, pharmacy console, rider app, admin' },
+      { release: 'v2.0', content: 'Refill reminders and auto-refill, caregiver profiles, OCR, inventory sync, loyalty, cold-chain' },
+      { release: 'v3.0', content: 'e-Prescription integrations (Wasfaty/ABDM), interaction checker, teleconsult hand-off, brand ads' },
+    ],
   },
   'lab-test-home-collection': {
     overview: [
@@ -3035,6 +4624,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Patient app',
+        'Phlebotomist app',
+        'Lab partner portal (web)',
+        'Corporate portal (v2)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Running own labs',
+        'Imaging (X-ray/MRI) at home',
+        'Genetic tests in v1',
+        'Diagnosing from AI (explanations only with disclaimer)',
+      ],
+    },
+    compliance: [
+      { req: 'MOH licensing and CBAHI/CAP accreditation of partner labs; practitioner licence (SCFHS) for phlebotomists where applicable', market: 'KSA' },
+      { req: 'PDPL for health data; in-Kingdom hosting; NPHIES for insurance (v2)', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for platform fees', market: 'KSA' },
+      { req: 'NABL/CAP accreditation of partner labs; Clinical Establishments Act registration', market: 'India' },
+      { req: 'Bio-Medical Waste Management Rules for sample handling', market: 'India' },
+      { req: 'DPDP Act consent for health data; ABDM/ABHA alignment', market: 'India' },
+      { req: 'GST on platform and convenience fees; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Biohazard handling and transport (IATA-style safe packaging norms)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search/compare tests, booking with slots, payments, phlebotomist app with barcode, lab portal with report upload, digital reports, admin' },
+      { release: 'v2.0', content: 'Trends, subscriptions, LIS integration, corporate camps, female-phlebotomist guarantee, critical alerts' },
+      { release: 'v3.0', content: 'AI results explainer, doctor consult hand-off, insurance eligibility, wearable data links' },
+    ],
   },
   'telemedicine-video-consult': {
     overview: [
@@ -3088,6 +4707,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Patient app',
+        'Doctor app/web console',
+        'Clinic/enterprise portal',
+        'Admin portal',
+        'Integrations with e-prescription',
+        'Lab and pharmacy products',
+      ],
+      outOfScope: [
+        'Emergency/ambulance dispatch (route to 997 KSA / 108 India with guidance)',
+        'Controlled-substance prescribing',
+        'Remote surgery',
+        'Medical device telemetry (beyond manual vitals entry in v1)',
+      ],
+    },
+    compliance: [
+      { req: 'MOH telehealth regulations; SCFHS licensing for telehealth practitioners; e-prescription formats (alignment with national systems)', market: 'KSA' },
+      { req: 'PDPL for health data; NPHIES for insurance claims/eligibility (v2); in-Kingdom hosting', market: 'KSA' },
+      { req: 'CCHI insurer rules for telehealth reimbursement (where applicable)', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for platform fees', market: 'KSA' },
+      { req: 'Telemedicine Practice Guidelines 2020 (NMC): RMP registration, consent, prescription categories (O/A/B), record keeping', market: 'India' },
+      { req: 'ABDM / ABHA integration for records; Clinical Establishments norms for clinics', market: 'India' },
+      { req: 'DPDP Act consent, children\'s data rules, data localisation', market: 'India' },
+      { req: 'GST on platform fees; e-invoice IRN where threshold applies', market: 'India' },
+      { req: 'Consumer protection: grievance officer, refund policy', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Scheduled and instant video consult, intake, e-prescription, payments with auth/capture, records, doctor console, admin and compliance' },
+      { release: 'v2.0', content: 'Lab hand-off (#055), pharmacy hand-off (#054), chronic-care programmes, mental-health sessions, clinic white-label, employer plans, NPHIES hooks' },
+      { release: 'v3.0', content: 'AI scribe, ABHA/national ID sync, sick-leave certificates where permitted, peer referral, remote vitals devices' },
+    ],
   },
   'gym-and-fitness-tracker': {
     overview: [
@@ -3140,6 +4791,39 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'User app (iOS/Android/PWA',
+        'Offline-first)',
+        'Trainer portal (web + light mobile)',
+        'Admin portal (content',
+        'Trainers',
+        'Subscriptions)',
+      ],
+      outOfScope: [
+        'Gym membership management/POS (covered by Business Tool products)',
+        'Full nutrition tracking (product #58 Diet & Calorie Tracker',
+        'Deep-link only)',
+        'Live video classes',
+        'Wearable hardware',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: health and body data treated as sensitive, explicit consent, KSA data residency', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for Pro subscription (web purchases) and trainer commission invoices; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated gateways for web payments (Mada, STC Pay, Apple Pay)', market: 'KSA' },
+      { req: 'CST sender ID registration for OTP SMS', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent notice, children\'s data (< 18) verifiable parental consent, data principal rights', market: 'India' },
+      { req: 'GST 18% on subscriptions; GST invoices for trainer commission (TCS where applicable)', market: 'India' },
+      { req: 'RBI e-mandate rules for recurring UPI AutoPay / cards', market: 'India' },
+      { req: 'TRAI DLT registration for OTP SMS templates', market: 'India' },
+      { req: 'Wellness disclaimer: not medical advice; no disease-treatment claims; Apple/Google health-data policy compliance', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: logger, library, routines, programmes, PRs, body metrics, reminders, Pro subscription, trainer marketplace basics, admin' },
+      { release: 'v2.0', content: 'Supersets/interval timers, GPS cardio, photos, wearable sync, Ramadan mode, achievements, social feed, check-ins' },
+      { release: 'v3.0', content: 'AI plan generator, nutrition link, gym workspaces, import/export tools' },
+    ],
   },
   'diet-and-calorie-tracker': {
     overview: [
@@ -3186,6 +4870,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'User app (iOS/Android/PWA',
+        'Offline-first)',
+        'Dietitian portal (web)',
+        'Admin/nutrition CMS',
+      ],
+      outOfScope: [
+        'Meal delivery (Subscription/Delivery products)',
+        'Workout tracking (#57 Gym & Fitness Tracker',
+        'Link only)',
+        'Clinical nutrition therapy for hospitalised patients',
+        'Medical device functions',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: health/diet data sensitive, explicit consent, KSA data residency', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for web-purchased subscriptions and dietitian commission invoices', market: 'KSA' },
+      { req: 'SFDA nutrition labelling references (calorie display, allergen info) and food data sources', market: 'KSA' },
+      { req: 'SCFHS licence verification for dietitians offering consultations', market: 'KSA' },
+      { req: 'SAMA-regulated payment gateways (Mada, STC Pay, Apple Pay); CST sender ID for SMS', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, children\'s data restrictions, data principal rights', market: 'India' },
+      { req: 'FSSAI labelling data as reference; no unauthorised health claims', market: 'India' },
+      { req: 'GST 18% on subscriptions; GST invoices for commissions; RBI e-mandate for UPI AutoPay', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines 2020 for dietitian video consults (non-prescriptive); TRAI DLT for OTP SMS', market: 'India' },
+      { req: 'Wellness disclaimer; eating-disorder safeguards; Apple/Google health-data policy compliance', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: local food DB, diary, barcode, targets, water, weight, Ramadan mode, allergen warnings, Plus subscription, admin CMS' },
+      { release: 'v2.0', content: 'Photo and voice logging, recipes, fasting timer, diabetic mode, dietitian booking, wearables, challenges' },
+      { release: 'v3.0', content: 'AI day-plan suggestions, #57 integration, supplements, corporate wellness' },
+    ],
   },
   'women-s-health-and-period-tracker': {
     overview: [
@@ -3224,6 +4940,34 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'User app (iOS/Android/PWA',
+        'Offline-first) and a light admin/content portal',
+      ],
+      outOfScope: [
+        'Contraception claims or clinical-clearance features',
+        'Teleconsultation (see #53 Doctor Booking)',
+        'E-pharmacy',
+        'Community forum with open posting (v3 evaluation only)',
+        'Baby tracker (post-birth growth log is a later product)',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: reproductive health data is sensitive; explicit consent, data minimisation, KSA data residency for cloud backups', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for web-purchased subscriptions; VAT 15%', market: 'KSA' },
+      { req: 'SFDA/MOH: no medical-device claims; wellness positioning with disclaimer', market: 'KSA' },
+      { req: 'CST sender ID for SMS OTP; SAMA-regulated gateways', market: 'KSA' },
+      { req: 'DPDP Act 2023: verifiable parental consent for under-18, consent manager, data principal rights', market: 'India' },
+      { req: 'PCPNDT Act 1994: no sex-determination content', market: 'India' },
+      { req: 'GST 18% on subscriptions; RBI e-mandate rules for UPI AutoPay; TRAI DLT for OTP SMS', market: 'India' },
+      { req: 'Apple/Google health-data policies; no data sharing for ads (Both)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Cycle logging and predictions, symptoms, reminders, discreet mode and app lock, Ramadan/qada, pregnancy mode basics, education content, backup, subscription' },
+      { release: 'v2.0', content: 'Insights, PCOS view, conception mode, antenatal schedules and logs, partner sharing, doctor report, widgets, more Indian languages' },
+      { release: 'v3.0', content: 'AI Q&A, postpartum and menopause modes, birth plan, wearable import' },
+    ],
   },
   'medicine-reminder': {
     overview: [
@@ -3260,6 +5004,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC and audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Patient app (iOS/Android/PWA',
+        'Offline-first) with caregiver mode',
+        'Light admin portal',
+      ],
+      outOfScope: [
+        'E-pharmacy fulfilment and prescription dispensing (link out only)',
+        'Teleconsultation (#53 Doctor Booking)',
+        'Medical advice or dosage recommendations',
+        'Smart pill dispenser hardware',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: health data sensitive, explicit consent, caregiver consent records, KSA data residency', market: 'KSA' },
+      { req: 'SFDA: drug list reference; app is a reminder tool, not a medical device', market: 'KSA' },
+      { req: 'MOH Wasfaty / Sehhaty integration subject to MOH approval and Nafath consent (later phase)', market: 'KSA' },
+      { req: 'CST sender ID for SMS; WhatsApp Business template approval; SAMA gateways', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for web-purchased subscriptions; VAT 15%', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, withdrawal, children\'s and persons-with-disability guardian consent', market: 'India' },
+      { req: 'CDSCO/Drugs and Cosmetics Act: no sale or prescription of drugs by the app', market: 'India' },
+      { req: 'ABDM (ABHA ID linking) optional, consent-based', market: 'India' },
+      { req: 'TRAI DLT for SMS, WhatsApp template approval; GST 18% on subscription; RBI e-mandate rules', market: 'India' },
+      { req: 'Apple/Google health-data and ads policies; no health-data-based ad targeting', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Medicine and schedules, reliable alarms, dose logging, refill/stock, multiple profiles, caregiver linking and escalation, reports, backup, ads' },
+      { release: 'v2.0', content: 'Pack/prescription scanning, pharmacy refill links, vitals, appointments, travel mode, Family subscription, more languages' },
+      { release: 'v3.0', content: 'Interaction checks, voice commands, wearables, ABDM/Wasfaty integrations, B2B programmes' },
     ],
   },
   'clinic-management-system': {
@@ -3329,6 +5103,43 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Tenant admin web (primary)',
+        'Staff web app (reception',
+        'Doctor',
+        'Nurse',
+        'Pharmacy',
+        'Lab',
+        'Accounts)',
+        'Patient portal/app (PWA + Capacitor)',
+      ],
+      outOfScope: [
+        'Hospital-grade inpatient (IPD) bed management',
+        'OT scheduling',
+        'Radiology PACS (DICOM viewer only via integration',
+        'V3)',
+        'Claims adjudication on behalf of insurers',
+        'Direct pharmacy e-commerce (see e-pharmacy products)',
+      ],
+    },
+    compliance: [
+      { req: 'MOH facility licensing and SCFHS practitioner licence number captured and verified; display on prescriptions', market: 'KSA' },
+      { req: 'NPHIES (CCHI) eligibility, pre-authorisation and claims via FHIR; Saudi Billing System (SBS) codes', market: 'KSA' },
+      { req: 'Sehhaty / Mawid / Seha (sick leave) / Wasfaty integrations as permitted by MOH', market: 'KSA' },
+      { req: 'PDPL (SDAIA) and health-data policies; data residency in KSA; NCA ECC / CCC controls; breach notification within 72 h', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for each invoice; VAT 15%; Arabic invoices', market: 'KSA' },
+      { req: 'CST sender ID registration; SAMA gateways (Mada, Apple Pay, STC Pay)', market: 'KSA' },
+      { req: 'ABDM: ABHA ID, Health Information Provider/User roles, HPR and HFR registration, consent manager, Scan & Share', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines 2020 (RMP registration, consent, prescription rules by list O/A/B)', market: 'India' },
+      { req: 'NMC registration number on prescriptions; Clinical Establishments Act state rules; Drugs and Cosmetics Act (Schedule H/H1/X handling)', market: 'India' },
+      { req: 'DPDP Act 2023: consent, data principal rights, breach notice, children\'s data', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Tenant onboarding, registration, appointments, queue, EMR core with templates, e-prescription, billing with ZATCA/GST, insurance eligibility and claims (KSA), patient portal basics, tele-consult, reports' },
+      { release: 'v2.0', content: 'In-clinic lab and pharmacy, dental module, AI scribe, ABDM full flows, packages/memberships, accounting exports, doctor mobile app, revenue-share' },
+      { release: 'v3.0', content: 'External lab and PACS integrations, clinical decision support, analytics, multi-clinic group features, open API' },
+    ],
   },
   'mental-wellness-and-meditation': {
     overview: [
@@ -3378,6 +5189,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC and audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'User app (iOS/Android/PWA)',
+        'Therapist/expert portal (web)',
+        'Admin/content studio',
+      ],
+      outOfScope: [
+        'Psychiatric prescribing and e-prescriptions',
+        'Inpatient or emergency services',
+        'Insurance claims',
+        'Group-therapy community with open posting (v3 evaluation)',
+        'Clinical diagnosis. For clinic operations see #061',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: mental-health data is sensitive; explicit consent, data minimisation, KSA data residency', market: 'KSA' },
+      { req: 'SCFHS licence verification for psychologists/counsellors; MOH telehealth rules for remote care', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for subscriptions and commission invoices; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated gateways; CST sender ID for SMS OTP', market: 'KSA' },
+      { req: 'Licensed audio rights for Quran recitation and religious content (SDAIA/GCAM and publisher permissions as applicable)', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, children\'s data (verifiable parental consent under 18), data principal rights', market: 'India' },
+      { req: 'Mental Healthcare Act 2017 (rights of persons with mental illness, confidentiality); RCI registration for clinical psychologists', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines 2020 for remote consultations', market: 'India' },
+      { req: 'GST 18% on subscriptions and platform commission; RBI e-mandate rules; TRAI DLT for OTP SMS', market: 'India' },
+      { req: 'Apple/Google health and mental-health content policies; no medical claims', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Meditation/breathing/sleep library, courses, mood check-in and journal, screeners, crisis flow, reminders, offline, therapist booking and sessions, Plus subscription, admin' },
+      { release: 'v2.0', content: 'Faith-aware tracks, yoga nidra, CBT tools, insights, packages, discreet mode, mood sharing with therapist' },
+      { release: 'v3.0', content: 'AI companion, corporate/EAP, widgets and wearables, community (moderated) evaluation' },
     ],
   },
   'blood-donor-finder': {
@@ -3432,6 +5274,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Donor/seeker app (Android/iOS/PWA',
+        'SEO web for blood bank pages)',
+        'Lister portal for blood banks',
+        'Hospitals and NGOs (web)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Blood inventory management systems for banks (BBMS)',
+        'Blood transport/delivery',
+        'Payments or incentives to donors',
+        'Any sale of blood',
+        'Medical screening or testing services',
+      ],
+    },
+    compliance: [
+      { req: 'DPDP Act 2023: consent for sensitive health data (blood group, donation history), purpose limitation, withdrawal, breach notice, data principal rights', market: 'India' },
+      { req: 'Drugs and Cosmetics Rules 1945 (Part XIIB): only licensed blood banks may be listed as sources; licence number and validity displayed', market: 'India' },
+      { req: 'NBTC/NACO guidelines: voluntary non-remunerated donation; no professional donors; donor eligibility criteria', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: grievance officer details displayed', market: 'India' },
+      { req: 'TRAI DLT registration for SMS templates; WhatsApp Business template approval', market: 'India' },
+      { req: 'IT Act 2000 / IT Rules 2021 intermediary due diligence for user-posted requests (takedown, grievance)', market: 'India' },
+      { req: 'ABDM (ABHA) integration optional, consent-based', market: 'India' },
+      { req: 'Companies Act Sec. 135 / Schedule VII for CSR-funded operation (healthcare); 80G where applicable for NGO partner', market: 'India' },
+      { req: 'Apple/Google health-data and user-generated-content policies', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Donor registration and eligibility, requests with geo alerts, masked contact, blood bank directory and stock, camps, donation history/certificates, lister portal, admin' },
+      { release: 'v2.0', content: 'Unit requests to banks, badges, rare registry, apheresis requests, donor circles, SMS fallback, partner analytics' },
+      { release: 'v3.0', content: 'ABHA linking, corporate/college drives, featured listings, e-RaktKosh deeper integration, national rare-group network' },
+    ],
   },
   'quran-learning-and-tajweed': {
     overview: [
@@ -3485,6 +5359,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Learner app (iOS/Android/PWA) with parent and child modes',
+        'Tutor studio (web + mobile)',
+        'Tahfeez centre workspace (institute tenant)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Fatwa services',
+        'Translations or tafsir authored by the platform (licensed/approved third-party only)',
+        'Prayer/Qibla utilities (use CM-ISL features minimally',
+        'See separate products)',
+        'Arabic language course (product #065)',
+        'In-person classes management',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): consent, children\'s data (parental consent), voice recordings classified as personal data, KSA data residency, 72 h breach notice', market: 'KSA' },
+      { req: 'Quran text and audio rights: King Fahd Complex dataset and reciter/publisher licences; scholarly review board; Ministry of Islamic Affairs guidance for religious content', market: 'KSA' },
+      { req: 'GCAM (media regulation) rules for audio/video content distribution where applicable', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for each payment and commission invoice; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, Apple Pay, STC Pay) and BNPL (Tabby, Tamara)', market: 'KSA' },
+      { req: 'CST sender ID for SMS; E-Commerce Law disclosures (Arabic invoices, cancellation policy)', market: 'KSA' },
+      { req: 'Tutor vetting: ID/Iqama verification, no-criminal-record certificate for tutors of minors', market: 'KSA' },
+      { req: 'Child online protection: aligned with the national Child Protection regulations and platform store kids policies', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Placement, Qaida and tajweed path, Mushaf reader and audio, AI recitation check (core errors), hifz planner and muraja\'ah, tutor booking and live class, homework, parent dashboard, subscriptions, admin and tutor studio' },
+      { release: 'v2.0', content: 'Riwayat, translations/tafsir, hide-and-recite tests, family plans, certificates and ijazah track, community challenges, group halaqat, tahfeez centre workspace, Khatm planner' },
+      { release: 'v3.0', content: 'Sponsorship, competitions, expanded languages, deeper AI per-rule feedback' },
+    ],
   },
   'arabic-learning': {
     overview: [
@@ -3534,6 +5439,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC and audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Learner app (iOS/Android/PWA)',
+        'Tutor studio (web + mobile)',
+        'Employer/agency portal (tenant)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Quran memorisation and tajweed coaching (#064 Tilawa)',
+        'Formal accreditation of certificates',
+        'Translation services',
+        'Arabic keyboard or dictionary as standalone product (basic dictionary is included as a feature)',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: consent, voice recordings as personal data, KSA data residency, 72 h breach notice', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for subscriptions, commission and B2B invoices; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, Apple Pay, STC Pay), Tabby/Tamara; CST sender ID', market: 'KSA' },
+      { req: 'Ministry of Human Resources and Social Development (Qiwa) alignment for employer training programmes (reporting, no certification claim)', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, cancellation/refund policy', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, children\'s data (parental consent under 18), data principal rights', market: 'India' },
+      { req: 'GST 18% on online education subscriptions; GST invoices for B2B', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020 and CCPA guidelines on misleading advertisements (no guaranteed-outcome claims)', market: 'India' },
+      { req: 'RBI e-mandate rules for recurring UPI/cards; TRAI DLT for OTP SMS', market: 'India' },
+      { req: 'Emigration rules awareness for recruitment-agency users (Protector of Emigrants / e-Migrate; informational only)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Alphabet and writing, A1–A2 course, Saudi everyday track, 3 job tracks, speaking practice, flashcards, streaks, offline, tutor classes, Plus subscription, admin' },
+      { release: 'v2.0', content: 'B1, all job tracks, AI speaking partner, dictionary, graded readers, certificates and mock tests, employer portal, more languages' },
+      { release: 'v3.0', content: 'Community practice, custom employer content, pre-departure programme, additional dialects (Egyptian, Levantine)' },
     ],
   },
   'spoken-english': {
@@ -3587,6 +5523,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Learner app (iOS/Android/PWA)',
+        'Tutor and content studio (web + mobile)',
+        'Institute portal (tenant)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Official exam administration (IELTS/TOEFL)',
+        'Accredited degree credentials',
+        'Kids\' phonics app (under-12)',
+        'Translation services',
+        'General-purpose multi-language platform (see #065 for Arabic)',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: voice recordings and learner data personal; consent, KSA data residency, 72 h breach notice', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for subscriptions, commission and institute invoices; VAT 15%', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, Apple Pay, STC Pay), Tabby/Tamara; CST sender ID', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic invoices, cancellation and refund policies', market: 'KSA' },
+      { req: 'No claims of Ministry of Education/TVTC accreditation unless obtained; certificates marked as the platform completion certificates', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, children\'s data (verifiable parental consent), data principal rights, data in India region', market: 'India' },
+      { req: 'GST 18% on online education subscriptions; invoices for B2B', market: 'India' },
+      { req: 'CCPA guidelines on misleading coaching advertisements: no job/score guarantees', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: grievance officer, refund policy', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay/cards; TRAI DLT for SMS; WhatsApp template approvals', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Placement, personalised path, A1–B1 speaking course, pronunciation practice, AI speaking partner, interview track, flashcards, streaks/leagues, live group classes and 1:1 tutors, offline, subscriptions, admin and tutor studio' },
+      { release: 'v2.0', content: 'Workplace and IELTS/PTE tracks, fluency metrics, writing feedback, cohort courses, certificates, institute portal, referral/gifts, B2 content' },
+      { release: 'v3.0', content: 'Community voice rooms, WhatsApp practice bot, C1 content, institute custom content, advanced analytics' },
+    ],
   },
   'neet-jee-exam-prep': {
     overview: [
@@ -3639,6 +5607,39 @@ export const productDetails: Record<string, ProductDetail> = {
           'Refunds, support, moderation, notifications',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Student app (Android/iOS/PWA/web)',
+        'Parent mode',
+        'Educator studio (web + mobile)',
+        'Institute portal (white-label tenant)',
+        'Admin portal. Exams: NEET-UG and JEE Main (v1)',
+        'JEE Advanced and state CETs (v2)',
+      ],
+      outOfScope: [
+        'Physical coaching centres management beyond the institute portal basics',
+        'College application/admission services',
+        'Tutoring for boards beyond the exam syllabus overlap (class 11–12 NCERT mapping is included)',
+        'Publishing of third-party books without licences',
+      ],
+    },
+    compliance: [
+      { req: 'DPDP Act 2023: children\'s data (under 18) — verifiable parental consent, no tracking/behavioural advertising to children, data principal rights, data residency in India', market: 'India' },
+      { req: 'Ministry of Education Guidelines for Regulation of Coaching Centres 2024: minimum age 16, no misleading rank/selection claims, fee transparency and refund rules, wellbeing measures', market: 'India' },
+      { req: 'CCPA Guidelines for Prevention of Misleading Advertisements in Coaching Sector 2022: topper/result claims substantiated and disclosed', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: grievance officer, refund policy, seller details', market: 'India' },
+      { req: 'GST 18% on coaching services; GST invoices; TCS/TDS handling for educator payouts', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay/cards; RBI Digital Lending Guidelines for EMI partners (loan partners are regulated entities; platform is a lead-gen/facilitator)', market: 'India' },
+      { req: 'Copyright Act 1957: licensed content only; takedown process; NTA question papers used under fair use/public-domain rules with legal review', market: 'India' },
+      { req: 'IT Rules 2021: intermediary due diligence for community features, takedown, grievance redress', market: 'India' },
+      { req: 'TRAI DLT for SMS; WhatsApp Business template approvals', market: 'India' },
+      { req: 'Wellbeing: Tele-MANAS and local helpline display; alignment with Supreme Court guidelines on student mental health', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'NEET + JEE Main: diagnostic, planner, video lessons and live classes, notes, DPPs, question bank, PYQs, CBT mocks with analytics and rank predictor, AI doubt solving, parent mode, payments, offline, educator studio, admin' },
+      { release: 'v2.0', content: 'JEE Advanced, state CETs, spaced revision, educator doubt sessions, remediation loops tuning, scholarship tests, counselling/college predictor, wellbeing features, institute portal, gamification' },
+      { release: 'v3.0', content: 'Peer discussions, mentor matching, offline-centre OMR/CBT, deeper adaptivity, regional exams expansion' },
     ],
   },
   'school-parent-communication': {
@@ -3703,6 +5704,43 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'School admin web portal (primary)',
+        'Teacher app',
+        'Parent app (iOS/Android/PWA + web portal)',
+        'Student view (13+)',
+        'Platform admin portal',
+        'Bus tracking add-on',
+        'PTM and event management',
+        'Fee management',
+      ],
+      outOfScope: [
+        'Full LMS/virtual classroom (integrate Classera/Google Classroom/Teams links',
+        'Deep LMS is Education group)',
+        'Full school ERP (HR/payroll beyond attendance export',
+        'Library',
+        'Hostel)',
+        'Government record-keeping integrations beyond export (Noor/UDISE+ exports only)',
+        'Exam-paper authoring',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for fee invoices/credit notes; VAT treatment of tuition configurable (nationality/school type rules)', market: 'KSA' },
+      { req: 'PDPL: consent for processing minors\' data, data subject rights, in-Kingdom hosting/transfer rules (SDAIA)', market: 'KSA' },
+      { req: 'Ministry of Education requirements for private/international schools; Noor/Madrasati data-export compatibility (no scraping of Noor)', market: 'KSA' },
+      { req: 'Student photo/video consent and child-protection policy', market: 'KSA' },
+      { req: 'DPDP Act 2023: verifiable parental consent for children under 18, no tracking or targeted ads to children', market: 'India' },
+      { req: 'TRAI DLT registration for SMS headers/templates; WhatsApp Business template approval', market: 'India' },
+      { req: 'GST: tuition exempt for recognised schools; ancillary fees (transport, uniforms, events) configurable; receipts per rules', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay recurring fee mandates', market: 'India' },
+      { req: 'UDISE+ / board-format exports (CBSE/ICSE/state)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: tenant onboarding, import, notices, homework, attendance, fees with online payment and invoices, report cards, parent & teacher apps, admin portals' },
+      { release: 'v2.0', content: 'PTM, events and consent forms, chat translation, bus tracking, gate pass, leave workflow extensions, accounting export, branding' },
+      { release: 'v3.0', content: 'AI assistant, canteen wallet, ERP API/webhooks, multi-campus groups, analytics benchmarks' },
+    ],
   },
   'tutor-finder': {
     overview: [
@@ -3754,6 +5792,39 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Customer app (parent/student',
+        'IOS/Android/PWA)',
+        'Tutor app',
+        'Tuition-centre portal',
+        'Admin portal',
+        'In-app online classroom (video',
+        'Whiteboard',
+        'Files)',
+      ],
+      outOfScope: [
+        'Full LMS/courses (Education group products)',
+        'Exam marking services',
+        'School management (#068/#071)',
+        'Content library sales',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for commission invoices; tutor-level invoices where tutor is VAT-registered', market: 'KSA' },
+      { req: 'PDPL consent for minors\' data and recorded sessions', market: 'KSA' },
+      { req: 'Verification of tutors against restrictions on public-school teachers\' private tutoring (to be confirmed with counsel / MoE guidance)', market: 'KSA' },
+      { req: 'Gender-separation preferences honoured per local norms', market: 'KSA' },
+      { req: 'DPDP Act 2023: verifiable parental consent for children, no tracking/targeted ads to children', market: 'India' },
+      { req: 'GST 18% on platform commission; TCS/TDS where applicable on tutor payouts', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, refund policy, tutor info', market: 'India' },
+      { req: 'Background / police-verification via licensed provider before at-home lessons', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: tutor onboarding & verification, search, trial/recurring booking, escrow payments, online classroom, reviews, admin' },
+      { release: 'v2.0', content: 'At-home lessons with check-ins, lesson reports, batches, centre portal, packs and membership, boost' },
+      { release: 'v3.0', content: 'AI matching and homework helper, group classes marketplace, exam-prep bundles, corporate/school partnerships' },
     ],
   },
   'coding-for-kids': {
@@ -3812,6 +5883,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Learner app (iOS/Android/PWA',
+        'Tablet optimised)',
+        'Parent zone in the same app (gated)',
+        'Educator studio (web) for content and classes',
+        'Classroom/teacher dashboard',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Hardware robotics kits',
+        'Native game publishing to app stores',
+        'General-purpose adult coding courses',
+        '1:1 live tutoring marketplace ',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: consent for children\'s data, data minimisation, in-Kingdom hosting where required', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for subscriptions; VAT 15%', market: 'KSA' },
+      { req: 'Content standards: age-appropriate, no violating content (GAMR/media guidance); Arabic quality review', market: 'KSA' },
+      { req: 'DPDP Act 2023: verifiable parental consent under 18, no tracking, behavioural monitoring or targeted advertising to children', market: 'India' },
+      { req: 'GST 18% on subscriptions; GST invoices', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay recurring payments', market: 'India' },
+      { req: 'App store kids/family policies (Apple Kids Category, Google Play Families)', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: three paths (first 60 lessons), block and Python editors, gamification, certificates, parent zone, subscriptions, offline, admin' },
+      { release: 'v2.0', content: 'Classrooms, live classes, safe sharing galleries, audio narration, events, school licences' },
+      { release: 'v3.0', content: 'AI hint buddy, web/JS creator path expansion, challenge league (class level), school SSO' },
     ],
   },
   'coaching-institute-manager': {
@@ -3873,6 +5974,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Institute web admin (primary)',
+        'Mobile companion for owner/staff/faculty',
+        'Student & parent app',
+        'Platform admin portal',
+        'Branded student app (white label)',
+      ],
+      outOfScope: [
+        'Full live-class platform authoring (use Zoom/Meet/YouTube links in MVP',
+        'Native live arrives via CM-VID in v2)',
+        'Content marketplace',
+        'School (K-12) ERP',
+        'HR payroll beyond faculty payouts (CM-HR exports)',
+      ],
+    },
+    compliance: [
+      { req: 'GST: coaching services taxable at 18% (SAC 999293), GST invoices/receipts, credit notes; GSTR-1-ready register', market: 'India' },
+      { req: 'Guidelines for Registration and Regulation of Coaching Centres (Dept. of School Education, 2024): student age, refund, ad-claims, facilities — configurable policy and disclosure fields', market: 'India' },
+      { req: 'CCPA guidelines on misleading advertisements by coaching institutes (results/rank claims need disclosures) — showcase module requires evidence and consent', market: 'India' },
+      { req: 'DPDP Act 2023: consent, minors (under 18) need verifiable parental consent, data principal rights, grievance contact', market: 'India' },
+      { req: 'TRAI DLT: registered headers/templates for SMS; WhatsApp Business policy for templates and opt-in', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay; PA/PG compliance via licensed gateways', market: 'India' },
+      { req: 'TDS on faculty payouts (records and Form 16A data export)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules for institute listings and refunds', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: setup wizard, batches/timetable, leads & admissions, fee engine with online collection and GST receipts, attendance, tests with ranks, material, notices, student/parent app, platform admin' },
+      { release: 'v2.0', content: 'UPI AutoPay, faculty payouts, multi-branch, OMR, doubts, white-label app, accounting export, native live classes (CM-VID)' },
+      { release: 'v3.0', content: 'AI assistant, website builder, gamified practice, alumni showcase, expense/P&L deepening' },
+    ],
   },
   'government-job-exam-prep': {
     overview: [
@@ -3920,6 +6052,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Learner app (Android-first',
+        'IOS',
+        'PWA lite)',
+        'Editor/educator studio',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Live classroom platform',
+        'Offline coaching centre management',
+        'Exam form filling on behalf of users',
+        'Physical books store',
+        'Interview-prep human mentoring',
+      ],
+    },
+    compliance: [
+      { req: 'DPDP Act 2023: consent, minors (under 18) need verifiable parental consent and no targeted ads, grievance officer', market: 'India' },
+      { req: 'GST 18% on subscriptions; GST invoices', market: 'India' },
+      { req: 'RBI e-mandate rules for UPI AutoPay (pre-debit notification, limits)', market: 'India' },
+      { req: 'Consumer Protection Act / CCPA guidelines on misleading ads — no "guaranteed selection" claims; refund policy disclosed', market: 'India' },
+      { req: 'Public Examinations (Prevention of Unfair Means) Act 2024 — product never claims to provide leaked/real paper content; mocks labelled as practice', market: 'India' },
+      { req: 'Copyright: PYQs and CA content licensed or original; PIB/official public documents cited with source', market: 'India' },
+      { req: 'Official-source alerts only: no impersonation of government bodies; "not affiliated with any government agency" disclaimer', market: 'India' },
+      { req: 'Play/App Store policies for education and subscriptions', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: job alerts + eligibility + tracker, daily CA + quizzes, practice sets, mocks with analysis, PYQs, subscriptions, studio, admin' },
+      { release: 'v2.0', content: 'Study planner, mistake notebook, offline packs, video lessons, study groups, gamification, educator marketplace, regional languages' },
+      { release: 'v3.0', content: 'AI doubt solver, AI question generation, live mocks events, personalised rank-booster plans' },
     ],
   },
   'kids-islamic-stories-and-duas': {
@@ -3975,6 +6138,32 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Kids app with parent zone (iOS/Android/PWA)',
+        'Content studio and light admin portal',
+      ],
+      outOfScope: [
+        'Full Quran reading app (use CM-ISL text sparingly for short surahs only)',
+        'Live religious classes',
+        'Social/community features',
+        'Arabic alphabet formal curriculum (future product)',
+        'Video streaming of live-action content',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): consent for minors via guardian, minimisation, data subject rights, residency', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for subscriptions; VAT 15%', market: 'KSA' },
+      { req: 'GAMR media content guidelines for apps aimed at children; religious-content accuracy standards', market: 'KSA' },
+      { req: 'Quran text and recitation licensing (e.g. King Fahd Complex resources, licensed reciters)', market: 'KSA' },
+      { req: 'Apple Kids Category and Google Play Families policies', market: 'KSA' },
+      { req: 'Saudi Child Protection principles for digital services', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: stories, duas, games, rewards, bedtime mode, offline, parent zone, subscriptions, studio/admin' },
+      { release: 'v2.0', content: 'Short surahs, habit calendar, audio-only mode, seasonal drops, prayer-time prompts, certificates' },
+      { release: 'v3.0', content: 'English/Urdu narration packs, school/mosque licences, printable activity sheets, gift links' },
+    ],
   },
   'prayer-times-and-qibla': {
     overview: [
@@ -4013,6 +6202,34 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (iOS/Android',
+        'Capacitor) with widgets',
+        'Optional watch companion (v2)',
+        'Light admin console for content and remote config',
+      ],
+      outOfScope: [
+        'Full Quran reader (#076 links to short Quran tools)',
+        'Social/community features',
+        'Hajj/Umrah ritual guidance (#075)',
+        'Live Haramain streaming',
+        'Mosque management SaaS',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): location consent, minimisation, user rights, deletion', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for premium subscriptions (B2C simplified invoices); VAT 15%', market: 'KSA' },
+      { req: 'Consent for personalised ads; ad network SDK privacy review', market: 'KSA' },
+      { req: 'Adhan and recitation audio licences (Haramain recordings, reciters)', market: 'KSA' },
+      { req: 'Alignment with Umm al-Qura official timetable (Umm al-Qura University / KACST data)', market: 'KSA' },
+      { req: 'App store policies for location, exact-alarm and background use', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: accurate times, Adhan scheduling, Qibla compass, widgets, Hijri date, themes, ads/premium, remote config' },
+      { release: 'v2.0', content: 'Mosque finder + iqama, silent-at-mosque, prayer tracker, watch apps, Qibla AR/map, optional accounts and sync' },
+      { release: 'v3.0', content: 'Smart leave-time reminders, AI logistics assistant, family plan, multi-language Adhan voices' },
     ],
   },
   'umrah-and-hajj-guide': {
@@ -4055,6 +6272,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Single pilgrim mobile app (iOS/Android) with offline packs',
+        'Group features',
+        'Operator portal (light',
+        'V2)',
+        'Content/admin portal',
+      ],
+      outOfScope: [
+        'Permit issuing and booking (Nusuk)',
+        'Fatwa services',
+        'Hotel/flight booking',
+        'Live Haram camera streams',
+        'Payment collection for packages',
+        'Medical records (links to official services only)',
+      ],
+    },
+    compliance: [
+      { req: 'Ministry of Hajj and Umrah rules for digital service providers and use of official names/logos (no impersonation of Nusuk; clear "unofficial companion" notice unless licensed)', market: 'KSA' },
+      { req: 'PDPL (SDAIA): consent for location sharing, health/emergency data, minimisation, deletion, cross-border pilgrim data handling', market: 'KSA' },
+      { req: 'Religious-content accuracy review and attribution; no sectarian or divisive content', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for premium sales; VAT 15%', market: 'KSA' },
+      { req: 'Licensing of Quran text, recitations and map data (open data + licensed tiles)', market: 'KSA' },
+      { req: 'Operator verification against Ministry licence lists', market: 'KSA' },
+      { req: 'App store policies for location, health data and subscriptions', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Umrah + Hajj guides, counters, miqat alerts, offline maps (Makkah, Madinah, Mina/Arafat/Muzdalifah), duas with audio, prayer times, checklists, ruling notes, elderly mode, emergency card, premium' },
+      { release: 'v2.0', content: 'Group tracking/SOS, operator portal, audio guide, Makkah/Madinah ziyarat expansion, crowd guidance, health tips, 10 languages' },
+      { release: 'v3.0', content: 'AI companion Q&A, offline proximity group assist, journal, official data feeds integration' },
+    ],
   },
   'ramadan-planner': {
     overview: [
@@ -4095,6 +6343,35 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Single mobile app (iOS/Android/PWA) with widgets',
+        'Light admin portal for content',
+        'Partners and remote config',
+      ],
+      outOfScope: [
+        'Collecting donations directly (links out to licensed platforms)',
+        'Qur\'an full-text reader (uses CM-ISL for tracker and reference only)',
+        'Fatwa services',
+        'E-commerce (iftar meals)',
+        'Live Taraweeh streaming',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): location/health-adjacent habit data consent, minimisation, deletion', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for premium sales; VAT 15%', market: 'KSA' },
+      { req: 'Charitable giving must route through authorised platforms (Ehsan); no solicitation or collection by the app', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, child data under 18 with parental consent, no targeted ads for children', market: 'India' },
+      { req: 'GST 18% on subscriptions; GST invoices', market: 'India' },
+      { req: 'Donation partners must hold valid registration (80G / 12A; FCRA where applicable); partner disclosure', market: 'India' },
+      { req: 'Ad network consent management and content filters (no inappropriate ads in religious context)', market: 'Both' },
+      { req: 'App store policies for subscriptions and notifications', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: times, alarms, 30-day planner, khatm planner, duas, last-ten-nights, Zakat/Fitrah, charity links, qada tracker, widgets, ads/premium' },
+      { release: 'v2.0', content: 'Family and kids mode, Taraweeh tracker, iftar planner, Eid pack, Shawwal/year-round fasting, health tips, accounts and sync' },
+      { release: 'v3.0', content: 'AI reflection/plan tuning, mosque Taraweeh community list, sleep/energy log, in-app giving via partner APIs' },
+    ],
   },
   'hijri-and-islamic-calendar': {
     overview: [
@@ -4133,6 +6410,33 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (iOS/Android) with widgets',
+        'Optional web/PWA calendar embed',
+        'Light admin console for official data and events',
+      ],
+      outOfScope: [
+        'Prayer times (#074)',
+        'Ramadan planning (#076)',
+        'Hajj/Umrah guidance (#075)',
+        'A general-purpose scheduling/calendar suite',
+        'Meeting booking',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): consent for optional account/sync, personal event data minimisation, deletion', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for premium sales; VAT 15%', market: 'KSA' },
+      { req: 'Use of official Umm al-Qura data with attribution/licence confirmation (KACST / Umm al-Qura calendar authority)', market: 'KSA' },
+      { req: 'Public-holiday data sourced from official government/MoE announcements', market: 'KSA' },
+      { req: 'Ad network consent and content filters', market: 'KSA' },
+      { req: 'App store policies for subscriptions and calendar permissions', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: dual calendar, official dates, converter, occasion pack, personal Hijri events, reminders, widgets, ads/premium, remote config' },
+      { release: 'v2.0', content: 'Year view, occasion detail cards, holiday packs, device calendar sync, PDF print, Zakat assistant, accounts and sync, announcements' },
+      { release: 'v3.0', content: 'Family calendars, AI date assistant, watch complications' },
     ],
   },
   'temple-and-puja-booking': {
@@ -4198,6 +6502,40 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Devotee app (iOS/Android/PWA)',
+        'Temple/trust portal',
+        'Pandit app',
+        'Admin portal',
+        'Prasad delivery via logistics partners',
+        'Live darshan streaming for authorised temples',
+      ],
+      outOfScope: [
+        'Astrology consultations and paid readings',
+        'Matrimony/horoscope matching',
+        'Temple construction crowdfunding',
+        'Travel/hotel/yatra packages (potential partner integrations)',
+        'Religious discourse/video library beyond darshan/aarti and puja confirmations',
+      ],
+    },
+    compliance: [
+      { req: 'State endowment/religious-trust regulations (e.g., HR&CE-type departments): online offerings only through authorised temples/trusts with documented consent', market: 'India' },
+      { req: '80G / 12A: receipts only as issued by the trust; PAN and donor details as required', market: 'India' },
+      { req: 'FSSAI licence/registration for prasad preparation and packaging; labelling rules (Legal Metrology)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020: seller details, grievance officer, refund policy, no misleading claims', market: 'India' },
+      { req: 'CCPA guidelines on misleading advertisements: no guaranteed-outcome or miracle claims for pujas', market: 'India' },
+      { req: 'GST: commission/platform fee at 18%; prasad per HSN rates; religious services exemption mapping per supply; GST invoices', market: 'India' },
+      { req: 'TCS under GST for e-commerce operators (Sec 52) and TDS (194-O) where applicable; reports for sellers', market: 'India' },
+      { req: 'DPDP Act 2023: consent, minors, grievance officer, data principal rights; religion-linked data handled as sensitive', market: 'India' },
+      { req: 'IT Rules 2021 for content intermediaries; authorisation and consent for live streams from temples; photography/recording rules at premises', market: 'India' },
+      { req: 'RBI payment-aggregator rules; international card acceptance for NRIs via authorised gateways (FEMA-compliant inward remittances)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: temple directory, puja booking with sankalp, chadhava, darshan slots, e-donation + 80G, live aarti, prasad delivery, panchang, proof videos, temple portal, pandit onboarding, admin' },
+      { release: 'v2.0', content: 'Pandit booking (home/online), recurring puja subscriptions, family profiles, gifting, live-stream control, prasad stock management, NRI-specific flows' },
+      { release: 'v3.0', content: 'Pilgrimage planner, mantra/aarti library, AI assistant, temple ERP integrations' },
+    ],
   },
   'panchang-and-festival-calendar': {
     overview: [
@@ -4237,6 +6575,32 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC and audit log for every override',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Single mobile app (Android/iOS via Capacitor) + PWA',
+        'Light admin/CMS portal for festival data overrides',
+        'Announcements and ad config',
+      ],
+      outOfScope: [
+        'Kundli generation and paid astrology consultations',
+        'Puja/pandit booking (see #078 Temple Puja Booking)',
+        'Temple directories',
+        'Islamic calendar',
+        'E-commerce of puja samagri',
+      ],
+    },
+    compliance: [
+      { req: 'DPDP Act 2023: consent, notice, withdrawal, grievance officer, children\'s data handling for ads', market: 'India' },
+      { req: 'Google Play / App Store policies for religious content, ads and IAP', market: 'India' },
+      { req: 'Swiss Ephemeris licensing (commercial licence if distributed closed-source)', market: 'India' },
+      { req: 'TRAI DLT registration only if SMS OTP is used for optional login', market: 'India' },
+      { req: 'Advertising Standards Council of India (ASCI) guidelines for ad placements', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: daily panchang, calendar, festivals, reminders, widgets, offline, ads, premium' },
+      { release: 'v2.0', content: 'Muhurat finder, Tara/Chandra Bala, eclipses, Shraddha tool, personal events, ICS, shubh card' },
+      { release: 'v3.0', content: 'Rashiphal, TTS in Hindi/regional, sponsorships platform, web festival pages for SEO' },
     ],
   },
   'matrimony-app': {
@@ -4286,6 +6650,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Member app (iOS/Android/PWA) with Family Mode',
+        'Matchmaker/agent portal',
+        'Admin and trust & safety portal',
+        'Marketing website with success stories',
+      ],
+      outOfScope: [
+        'Wedding hall/venue booking (separate products)',
+        'Legal/nikah or registration services',
+        'Background checks beyond ID/employment verification',
+        'Casual dating features',
+        'Guaranteeing marriage outcomes',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL (SDAIA): consent, data residency in KSA region, sensitive personal data (religion/sect) rules, 72 h breach notice', market: 'KSA' },
+      { req: 'Nafath identity verification; guardian rules align with Saudi norms and Ministry of Justice guidance', market: 'KSA' },
+      { req: 'E-Commerce Law: Arabic terms, refund policy disclosure; ZATCA e-invoice for subscriptions', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, Apple Pay, STC Pay)', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent manager, children\'s data (no under-18), grievance officer, data-principal rights', market: 'India' },
+      { req: 'IT Act / Intermediary Guidelines 2021: grievance officer, 24 h takedown of sexual/impersonation content', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020 and RBI e-mandate rules for recurring payments', market: 'India' },
+      { req: 'GST invoice on subscriptions (18%)', market: 'India' },
+      { req: 'TRAI DLT registration for SMS templates', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: verified profiles, search, interests, paid chat and contact reveal, privacy, Family Mode basic, subscriptions, admin moderation' },
+      { release: 'v2.0', content: 'Horoscope matching, guardian-mediated chat (KSA), video calls, boosts, who-viewed, success stories, matchmaker portal' },
+      { release: 'v3.0', content: 'Assisted-matchmaking packages, wedding services marketplace, NRI features, AI bio assistant and advanced matching models' },
+    ],
   },
   'hr-and-attendance': {
     overview: [
@@ -4334,6 +6730,40 @@ export const productDetails: Record<string, ProductDetail> = {
           'Support impersonation with audit',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Web admin (HR/owner)',
+        'Employee/manager mobile app',
+        'Kiosk mode (shared tablet with QR/face)',
+        'Platform super-admin',
+        'Statutory exports',
+      ],
+      outOfScope: [
+        'Recruitment/ATS',
+        'Performance management',
+        'Learning',
+        'Direct bank payouts of salary (export file only in MVP',
+        'Payouts via RazorpayX/bank APIs in v3)',
+        'Medical insurance administration',
+      ],
+    },
+    compliance: [
+      { req: 'Saudi Labour Law: working hours, Ramadan hours, leave entitlements, EOSB', market: 'KSA' },
+      { req: 'Mudad/WPS salary protection file; Qiwa contract data; GOSI contributions', market: 'KSA' },
+      { req: 'Nitaqat/Saudization classifications', market: 'KSA' },
+      { req: 'PDPL: consent for biometric/face and location data; data residency', market: 'KSA' },
+      { req: 'ZATCA e-invoice for subscription billing', market: 'KSA' },
+      { req: 'EPF & MP Act, ESI Act, Payment of Gratuity Act, Professional Tax (state), LWF', market: 'India' },
+      { req: 'Labour Codes (Code on Wages, Social Security) rule updates', market: 'India' },
+      { req: 'Income Tax: TDS on salary (Section 192), Form 16/24Q', market: 'India' },
+      { req: 'Shops & Establishments Acts (working hours, leave)', market: 'India' },
+      { req: 'DPDP Act 2023: explicit consent and purpose limitation for biometrics/location, data-principal rights', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: geofence + face punch, leave, shifts, payroll with Mudad/GOSI/EOSB and EPF/ESI/PT/TDS, payslips, reports, billing' },
+      { release: 'v2.0', content: 'Kiosk, biometric devices, overtime, rosters/swaps, Nitaqat/Qiwa data, Form 16, letters, exit management, integrations' },
+      { release: 'v3.0', content: 'Direct payouts, anomaly detection, asset tracking, advanced analytics' },
     ],
   },
   'salon-and-clinic-appointment-booking': {
@@ -4391,6 +6821,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Business portal (web) and staff app',
+        'Customer booking web (white-label link) and customer app (iOS/Android/PWA',
+        'Marketplace in v2)',
+        'Platform admin',
+      ],
+      outOfScope: [
+        'Full EMR/HIS and insurance claim submission (NPHIES) beyond basic fields',
+        'Pharmacy',
+        'Laboratory integration',
+        'Inventory/POS (integrate with #081/#082)',
+        'Chain franchise accounting',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: health data is sensitive; explicit consent, residency in KSA region, 72 h breach notice', market: 'KSA' },
+      { req: 'MOH licensing display for clinics (Seha/MOH licence number), SCFHS practitioner licence check data fields', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice; VAT 15% (medical services may be zero-rated/exempt per rules)', market: 'KSA' },
+      { req: 'SAMA-regulated gateways: Mada, Apple Pay, STC Pay; BNPL Tabby/Tamara', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'NPHIES insurance integration (out of MVP; data model prepared)', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, health data safeguards, data-principal rights', market: 'India' },
+      { req: 'Clinical Establishments Act / state registration display; NMC registration number of doctors', market: 'India' },
+      { req: 'Telemedicine Practice Guidelines 2020 (for teleconsultation); ABDM/ABHA optional integration', market: 'India' },
+      { req: 'GST invoice (salon services 18%; healthcare services exempt)', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: online booking, calendar, services/staff, deposits, reminders, client records, clinic mode basics, invoicing, reports, billing' },
+      { release: 'v2.0', content: 'Packages/memberships, marketplace discovery, reviews, teleconsultation, commissions payroll export, multi-branch, campaigns' },
+      { release: 'v3.0', content: 'AI rebooking and gap-filling, API, loyalty, insurance integration (NPHIES)' },
+    ],
   },
   'restaurant-table-reservation': {
     overview: [
@@ -4439,6 +6901,39 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Restaurant dashboard (web/tablet) and host app',
+        'Diner booking page + diner app (PWA in MVP',
+        'Store apps in v2)',
+        'QR menu site',
+        'Platform admin',
+      ],
+      outOfScope: [
+        'Food delivery ordering (#001)',
+        'Full POS and billing (#081)',
+        'Staff rostering (#083)',
+        'Event ticketing',
+        'Hotel room booking',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL consent and data residency', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for SaaS billing', market: 'KSA' },
+      { req: 'SFDA/Balady rules on menu display: calories and allergens', market: 'KSA' },
+      { req: 'SAMA-regulated gateways (Mada, Apple Pay, STC Pay)', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent, notice, data-principal rights', market: 'India' },
+      { req: 'FSSAI licence number displayed on menu/booking page', market: 'India' },
+      { req: 'GST invoice for SaaS billing', market: 'India' },
+      { req: 'RBI rules for UPI/card tokenisation', market: 'India' },
+      { req: 'TRAI DLT registration for SMS reminders', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: online booking page, floor plan, reservation book, waitlist, QR menu, deposits, reminders, CRM basics, reports, billing' },
+      { release: 'v2.0', content: 'Special event slots, Google/Instagram reserve, campaigns, multi-branch, POS sync, reviews, diner app' },
+      { release: 'v3.0', content: 'Pre-order, loyalty (#089), marketplace discovery, AI forecasting' },
+    ],
   },
   'field-sales-and-order-taking': {
     overview: [
@@ -4486,6 +6981,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'Support impersonation with audit',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Field sales mobile app (Android primary',
+        'IOS)',
+        'Manager web dashboard and back-office',
+        'Retailer ordering page/app',
+        'Platform super-admin',
+      ],
+      outOfScope: [
+        'Brand-side trade marketing suites (heavy merchandising analytics)',
+        'Last-mile delivery routing (use delivery products)',
+        'Full accounting',
+        'Manufacturing/DMS for multi-tier stockist networks beyond one distributor (v3 considers multi-tier)',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for B2B invoices issued by reps/van sales; VAT 15%', market: 'KSA' },
+      { req: 'PDPL consent for employee location tracking and data residency', market: 'KSA' },
+      { req: 'Wage/overtime rules apply to field staff (links with #083)', market: 'KSA' },
+      { req: 'GST: tax invoice, HSN, e-invoice IRN above threshold, e-way bill for consignments above ₹50,000', market: 'India' },
+      { req: 'DPDP Act 2023: consent and purpose limitation for location data', market: 'India' },
+      { req: 'Legal Metrology (MRP) display for packaged goods', market: 'India' },
+      { req: 'TRAI DLT / CST sender ID for order SMS', market: 'India / KSA' },
+      { req: 'RBI rules for UPI QR collections', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: beats, check-ins, offline order capture, van sales with printing, collections, credit control, reports, billing' },
+      { release: 'v2.0', content: 'Retailer ordering page, audits and photos, targets/incentives, accounting exports, expenses, API' },
+      { release: 'v3.0', content: 'Voice orders, AI suggested orders and routes, brand claims, multi-tier distribution' },
     ],
   },
   'visitor-management': {
@@ -4552,6 +7077,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Web admin',
+        'Host/resident mobile app',
+        'Lobby kiosk (tablet)',
+        'Security guard app',
+        'Visitor mobile web (pass)',
+        'Platform super-admin',
+      ],
+      outOfScope: [
+        'Physical access-control hardware firmware',
+        'Full CCTV analytics',
+        'Resident society accounting/maintenance billing',
+        'Delivery logistics',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: consent/notice at check-in, retention limits, data residency, 72 h breach notice', market: 'KSA' },
+      { req: 'Handling of national ID/Iqama data: minimum necessary, encryption and access logging', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for SaaS billing', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS passes', market: 'KSA' },
+      { req: 'DPDP Act 2023: notice, consent for photo/ID capture, retention and erasure', market: 'India' },
+      { req: 'UIDAI rules: no collection/storage of full Aadhaar without authorisation; masked only', market: 'India' },
+      { req: 'GST invoice for SaaS billing', market: 'India' },
+      { req: 'TRAI DLT registration for SMS passes and OTPs', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: pre-registration, QR pass, guard app, host alerts, blacklist, logs, roll-call, retention, billing' },
+      { release: 'v2.0', content: 'Kiosk self-service, vehicles/parking, deliveries, induction/NDA, contractors, recurring visitors' },
+      { release: 'v3.0', content: 'Access-control integrations, calendar invites, API, health questionnaires and analytics' },
+    ],
   },
   'loyalty-and-rewards': {
     overview: [
@@ -4611,6 +7167,38 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Merchant web dashboard and mobile app (cashier + owner)',
+        'Customer wallet app (iOS/Android/PWA) and wallet passes',
+        'Join page (QR/web)',
+        'Platform super-admin',
+      ],
+      outOfScope: [
+        'Payments/cashback in regulated stored-value wallets (points are closed-loop',
+        'Non-cash)',
+        'Coalition cross-brand points exchange (v3 later)',
+        'Coupon aggregation marketplace',
+        'POS functionality',
+      ],
+    },
+    compliance: [
+      { req: 'PDPL: consent for marketing and profiling, data residency, 72 h breach notice', market: 'KSA' },
+      { req: 'E-Commerce Law: clear loyalty terms, expiry disclosure, Arabic terms', market: 'KSA' },
+      { req: 'SAMA: closed-loop points must not be cash-redeemable (otherwise stored-value rules apply)', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for SaaS billing and gift-card sales; VAT treatment of redemptions per ZATCA guidance', market: 'KSA' },
+      { req: 'CST sender ID registration for SMS', market: 'KSA' },
+      { req: 'DPDP Act 2023: consent manager, children\'s data limits, data-principal rights', market: 'India' },
+      { req: 'RBI Master Direction on PPIs: closed-system gift cards with limits; points not convertible to cash', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules 2020 and ASCI guidelines for offers', market: 'India' },
+      { req: 'GST invoice for SaaS billing; GST treatment of discounts/free goods for merchants (informational)', market: 'India' },
+      { req: 'TRAI DLT registration for promotional SMS; WhatsApp Business policy opt-in', market: 'India / Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'All "M" items: stamp/points programmes, QR join and scan, cashier app, customer wallet, redemption, dashboard, fraud basics, billing' },
+      { release: 'v2.0', content: 'Apple/Google Wallet passes, campaigns, WhatsApp/SMS credits, referrals, POS integration (#081 and others), offline award, kiosk mode' },
+      { release: 'v3.0', content: 'Nearby merchants discovery, gift cards, coalition points, AI offers, API' },
+    ],
   },
   'property-rental-and-sale-listings': {
     overview: [
@@ -4665,6 +7253,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Seeker app (iOS/Android/PWA + SEO website)',
+        'Lister portal (owner/agent/developer web + mobile)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Tenancy contract management and rent collection (see product #94)',
+        'Mortgage origination',
+        'Property valuation certified by authorities',
+        'Home services marketplace',
+      ],
+    },
+    compliance: [
+      { req: 'REGA advertising licence and Fal licence verification for agents/brokers', market: 'KSA' },
+      { req: 'Ejar integration for lease contract hand-off; deed (Sakk / title) reference check', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for visibility/subscription sales, VAT 15%', market: 'KSA' },
+      { req: 'Wafi (off-plan) registration display for developer projects', market: 'KSA' },
+      { req: 'Nafath identity for listers', market: 'KSA' },
+      { req: 'RERA state registration display for projects and agents', market: 'India' },
+      { req: 'GST 18% on platform fees, e-invoice (IRN) if turnover threshold applies', market: 'India' },
+      { req: 'Aadhaar usage limited to consented e-KYC via licensed provider; no storage of Aadhaar number', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer', market: 'India' },
+      { req: 'PDPL / DPDP consent, data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Seeker search + map, listing detail, lister onboarding and listing lifecycle, verification, chat, saved searches, featured listings payments, admin moderation' },
+      { release: 'v2.0', content: 'Viewing booking, agent subscriptions, team accounts, bulk feeds, price history, developer project pages, reviews, affordability calculator' },
+      { release: 'v3.0', content: 'AI search, AI photo tagging, commute filter, wanted ads, area price index API, virtual tours marketplace' },
+    ],
   },
   'labour-staff-accommodation-finder': {
     overview: [
@@ -4715,6 +7333,32 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Public web/PWA directory with Android/iOS apps for companies and workers',
+        'Lister portal for owners/operators',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Tenancy contract signing and rent collection (use Ejar and product #94)',
+        'Housekeeping/catering services',
+        'Transport contracting',
+        'Home-sharing for families ',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for listing and featured fees, VAT 15%', market: 'KSA' },
+      { req: 'Display of municipality (Balady) licence and civil defence safety certificate for labour housing', market: 'KSA' },
+      { req: 'Alignment with MHRSD workers\' housing requirements (capacity per room, sanitation) as checklist fields', market: 'KSA' },
+      { req: 'Ejar contract reference field where the lease is registered', market: 'KSA' },
+      { req: 'Nafath identity for listers', market: 'KSA' },
+      { req: 'PDPL consent and data residency', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search/map, capacity-based listings, lister onboarding, enquiries and chat, listing fee payment, verification, admin' },
+      { release: 'v2.0', content: 'Bulk RFQ, site visits, reviews, featured placement, operator accounts, alerts, Excel import' },
+      { release: 'v3.0', content: 'Quote comparison, worker-facing mini pages, broker mode, API for HR systems' },
     ],
   },
   'pg-and-hostel-finder': {
@@ -4774,6 +7418,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Seeker app (iOS/Android/PWA + SEO site)',
+        'PG owner portal/app',
+        'Field-verifier mode (inside lister app)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Full-home rentals',
+        'Property management',
+        'Furniture rental',
+        'Food delivery to PGs',
+        'Running own managed PGs',
+      ],
+    },
+    compliance: [
+      { req: 'GST 18% on platform commission and featured fees; GST invoice (e-invoice IRN if applicable)', market: 'India' },
+      { req: 'Rent from PG/hostel accommodation: GST treatment per CBIC notifications (exemption for hostel stays up to ₹20,000 per person per month); owner-facing guidance', market: 'India' },
+      { req: 'Local police tenant/PG verification requirements (state/city-specific) — form support', market: 'India' },
+      { req: 'State shops & establishment / local PG licensing rules where applicable, captured as optional fields', market: 'India' },
+      { req: 'Aadhaar e-KYC only via licensed provider with consent; no storage of Aadhaar number (masked reference)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, seller details', market: 'India' },
+      { req: 'Payment aggregator guidelines: token held in nodal/escrow via RBI-authorised PA', market: 'India' },
+      { req: 'DPDP Act consent, minors\' data (students under 18) with guardian consent', market: 'India' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search/map, PG listings, owner onboarding, enquiry, visit scheduling, token booking, reviews, field verification, admin' },
+      { release: 'v2.0', content: 'Rent payments + UPI AutoPay, tenant ledger, agreements, police-verification forms, featured listings, alerts' },
+      { release: 'v3.0', content: 'Roommate matching, maintenance tickets, notices, operator brand pages, AI search' },
+    ],
   },
   'hotel-and-chalet-booking': {
     overview: [
@@ -4826,6 +7500,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Guest app (iOS/Android/PWA)',
+        'Host/hotel portal + mobile app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Flights and packages (see #096 for tours)',
+        'Full hotel PMS (front desk',
+        'Housekeeping)',
+        'Hajj/Umrah packages',
+        'Long-term rental (see #091/#094)',
+        'Channel manager direct connections beyond iCal/API in v3',
+      ],
+    },
+    compliance: [
+      { req: 'Ministry of Tourism licence for hotels, chalets/holiday homes and display of licence number', market: 'KSA' },
+      { req: 'Guest registration obligations for tourist accommodation (Shomoos / MoT systems), data export', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for each booking and each commission invoice; VAT 15%', market: 'KSA' },
+      { req: 'Municipality / tourism fee lines on invoices where applicable', market: 'KSA' },
+      { req: 'Consumer protection: transparent total price, cancellation terms (MoC)', market: 'KSA' },
+      { req: 'Nafath identity for guests and hosts where required', market: 'KSA' },
+      { req: 'SAMA rules for payment data: PCI-DSS via certified gateways; no card data stored', market: 'KSA' },
+      { req: 'PDPL consent and data residency', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Search, property pages, nightly + day-use booking, payments incl. Mada/Apple Pay/STC Pay/Tabby/Tamara, host portal, calendar/pricing, reviews, payouts, ZATCA invoices, admin' },
+      { release: 'v2.0', content: 'Split payment, iCal sync, digital check-in, Host Pro, rate plans, add-ons, wishlists/alerts, loyalty, Shomoos export' },
+      { release: 'v3.0', content: 'AI search and pricing, channel manager connection, cleaning tasks, B2B corporate accounts' },
     ],
   },
   'tour-and-activity-booking': {
@@ -4880,6 +7584,35 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Traveller app (iOS/Android/PWA)',
+        'Operator/guide portal and mobile scanner app',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Flights',
+        'Hotels',
+        'Visa processing',
+        'Multi-day package tours with transport inventory (v3 itineraries only)',
+        'Event ticketing for concerts ',
+      ],
+    },
+    compliance: [
+      { req: 'Ministry of Tourism licensing for operators and licensed tourist guides; licence number display', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for each booking and commission; VAT 15%', market: 'KSA' },
+      { req: 'Safety and permit requirements for adventure and desert activities (display of permit/insurance)', market: 'KSA' },
+      { req: 'State tourism department registration for operators; Ministry of Tourism approved guide IDs where applicable', market: 'India' },
+      { req: 'GST on tour/activity services and on platform commission; GST invoice and e-invoice IRN where applicable; TCS rules for tour operators where applicable', market: 'India' },
+      { req: 'Permits for restricted areas (forest, wildlife, water sports) captured as operator documents', market: 'India' },
+      { req: 'Consumer protection: transparent cancellation and refund terms', market: 'Both' },
+      { req: 'PDPL / DPDP consent and data residency', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Catalogue, search, slot/capacity booking, payments, QR e-tickets, operator portal + scanner, reviews, payouts, admin, ZATCA/GST invoices' },
+      { release: 'v2.0', content: 'Private groups, pickup tracking, trip planner, loyalty, safety module, promotions, wishlist, WhatsApp delivery enhancements' },
+      { release: 'v3.0', content: 'Itinerary builder, AI assistant, gift vouchers, operator API integrations, multi-currency inbound payments' },
     ],
   },
   'event-ticketing': {
@@ -4943,6 +7676,37 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Attendee app (iOS/Android/PWA)',
+        'Organiser portal (web + mobile)',
+        'Gate scanner app',
+        'Admin portal',
+        'Embeddable ticket widget',
+      ],
+      outOfScope: [
+        'Movie ticketing with cinema integrations',
+        'Transport ticketing',
+        'Venue management ERP',
+        'On-site F&B ordering (v3 optional)',
+        'Hospitality packages',
+      ],
+    },
+    compliance: [
+      { req: 'Event permits from the Saudi entertainment authority (GEA) and venue approvals; permit reference stored per event', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for ticket fees and organiser invoices; VAT 15% on tickets', market: 'KSA' },
+      { req: 'Age and gender-seating rules where applicable per event type', market: 'KSA' },
+      { req: 'GST on admission tickets and platform fees at the rate applicable to the event category; GST invoice and e-invoice IRN where applicable', market: 'India' },
+      { req: 'Local police/municipal permission and music licence (IPRS/PPL) captured as organiser attestations', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: refund terms, grievance officer', market: 'India' },
+      { req: 'Payment aggregator rules for settlement to organisers (nodal/escrow routing)', market: 'India' },
+      { req: 'PDPL / DPDP consent, marketing consent separate from transactional', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Events, GA and reserved seating, waiting room, payments, QR tickets + wallet, organiser portal, offline scanner, payouts, ZATCA/GST invoices, admin' },
+      { release: 'v2.0', content: 'Ticket transfer, promo/loyalty, campaigns, microsite/widget, accessibility seating, instant payouts, follow alerts' },
+      { release: 'v3.0', content: 'Resale marketplace, sponsor leads, API/webhooks, F&B pre-order, dynamic pricing suggestions' },
+    ],
   },
   'wedding-hall-and-vendor-booking': {
     overview: [
@@ -4997,6 +7761,36 @@ export const productDetails: Record<string, ProductDetail> = {
         ],
       },
     ],
+    scope: {
+      inScope: [
+        'Customer app (iOS/Android/PWA)',
+        'Vendor/hall portal (web + mobile)',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Wedding registry/gifts',
+        'Honeymoon travel (see #095/#096)',
+        'Jewellery/clothing retail (see Marketplace products)',
+        'Matrimonial matchmaking',
+        'Live-stream production',
+      ],
+    },
+    compliance: [
+      { req: 'ZATCA Phase 2 e-invoice for platform commission and vendor invoices; VAT 15%', market: 'KSA' },
+      { req: 'Municipality (Balady) licences and civil-defence compliance for halls, displayed on profile', market: 'KSA' },
+      { req: 'Cultural and privacy rules for women\'s sections (photography restrictions as contractual terms)', market: 'KSA' },
+      { req: 'Nafath for identity and contract signing where applicable', market: 'KSA' },
+      { req: 'GST on venue rental and catering services at applicable rates; platform commission GST 18%; GST invoice/e-invoice', market: 'India' },
+      { req: 'FSSAI licence for caterers displayed on profile', market: 'India' },
+      { req: 'Aadhaar eSign / DigiLocker via licensed provider', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules: grievance officer, refund terms', market: 'India' },
+      { req: 'PDPL / DPDP consent; guest-list data minimisation', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Venues and vendors catalogue, availability search, quotes, chat, deposit booking + contracts, vendor portal with calendar, reviews, payouts, admin, invoices' },
+      { release: 'v2.0', content: 'Package builder, milestones, budget/checklist, guest list and e-invites, featured/subscriptions, collaborators' },
+      { release: 'v3.0', content: 'AI planner, vendor bundles, RSVP analytics, referral partnerships' },
+    ],
   },
   'sports-venue-booking-padel-turf': {
     overview: [
@@ -5049,6 +7843,36 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Player app (iOS/Android/PWA)',
+        'Venue portal (web) + staff app',
+        'Coach/organiser tools',
+        'Admin portal',
+      ],
+      outOfScope: [
+        'Sports retail',
+        'Fitness-gym memberships (separate Booking products)',
+        'Live scoring/streaming',
+        'Equipment marketplace',
+        'League management for professional federations',
+      ],
+    },
+    compliance: [
+      { req: 'Facility licensing: Ministry of Sport / municipality (Balady) requirements for sports facilities; licence number shown on profile', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for booking invoices and commission invoices; VAT 15%', market: 'KSA' },
+      { req: 'Women-only facilities and timings as per local regulations', market: 'KSA' },
+      { req: 'GST on sports facility rental (rate per applicable notification) and on platform commission (18%); GST invoice/e-invoice IRN where applicable', market: 'India' },
+      { req: 'Municipal/trade licence and fire safety certificates for turfs', market: 'India' },
+      { req: 'Minors: parental consent for under-18 players; DPDP data rules for children', market: 'India' },
+      { req: 'Payment aggregator rules for split payments and settlement', market: 'India' },
+      { req: 'PDPL consent and data residency', market: 'KSA' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Venue onboarding and calendar, search/map, slot booking, payments, team split pay, QR check-in, reviews, payouts, admin, invoices' },
+      { release: 'v2.0', content: 'Open matches and levels, recurring bookings, memberships/packs, coaches/batches, tournaments, rentals, waitlists, CRM, loyalty' },
+      { release: 'v3.0', content: 'Weather auto-reschedule, smart-gate/lights integration, chain management, AI slot filling and pricing suggestions' },
     ],
   },
   'job-portal-for-blue-collar-workers': {
@@ -5109,6 +7933,37 @@ export const productDetails: Record<string, ProductDetail> = {
           'RBAC, audit log',
         ],
       },
+    ],
+    scope: {
+      inScope: [
+        'Worker app (iOS/Android/PWA/WhatsApp entry)',
+        'Employer portal (web + mobile)',
+        'Admin portal',
+        'WhatsApp bot for job alerts and applications',
+      ],
+      outOfScope: [
+        'Payroll/WPS processing',
+        'Visa and work-permit processing (link to Qiwa/Musaned/e-Migrate)',
+        'Overseas recruitment from India to KSA by licensed agents (v3 consideration with registered recruiting agents only)',
+        'Gig task marketplace (see service products)',
+        'Domestic worker recruitment (Musaned domain)',
+      ],
+    },
+    compliance: [
+      { req: 'Saudi Labour Law and MHRSD rules: no recruitment fees from workers; contract documentation via Qiwa', market: 'KSA' },
+      { req: 'Qiwa establishment verification; Nitaqat/Saudization indicators; Ajeer for temporary labour', market: 'KSA' },
+      { req: 'ZATCA Phase 2 e-invoice for employer fees; VAT 15%', market: 'KSA' },
+      { req: 'PDPL consent for personal and biometric/voice data; data residency', market: 'KSA' },
+      { req: 'Emigration Act and MEA e-Migrate rules: overseas job listings only via registered Recruiting Agents (RA licence number shown)', market: 'India' },
+      { req: 'GST 18% on employer fees; GST invoice/e-invoice IRN where applicable', market: 'India' },
+      { req: 'DPDP Act consent for voice, ID documents and minors (age ≥ 18 enforced)', market: 'India' },
+      { req: 'Consumer Protection (E-Commerce) Rules; grievance officer', market: 'India' },
+      { req: 'ILO fair-recruitment principles reflected in platform policy', market: 'Both' },
+    ],
+    roadmap: [
+      { release: 'MVP (v1.0)', content: 'Worker app with voice profile, job search/alerts, apply, employer portal with job posting and pipeline, verification, interviews, payments for job packs, admin moderation' },
+      { release: 'v2.0', content: 'WhatsApp bot, skill tests, ID verification, per-hire billing, team accounts, analytics, offers, referral rewards, employer reviews' },
+      { release: 'v3.0', content: 'Training marketplace, ATS integrations, agency tools, AI matching improvements, licensed cross-border recruitment channel' },
     ],
   },
 };

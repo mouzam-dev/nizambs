@@ -177,6 +177,89 @@ export default async function ProductDetailPage({ params }: Params) {
                 </>
               ) : null}
 
+              {detail?.scope.inScope.length || detail?.scope.outOfScope.length ? (
+                <>
+                  <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
+                    What is in scope
+                  </h2>
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div className="glass rounded-2xl p-6">
+                      <h3 className="text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">
+                        Included
+                      </h3>
+                      <ul className="mt-4 space-y-2.5">
+                        {detail.scope.inScope.map((x) => (
+                          <li key={x} className="flex items-start gap-2.5">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" />
+                            <span className="text-sm leading-relaxed text-ink-600">{x}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-2xl border border-line bg-canvas/50 p-6">
+                      <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
+                        Not included
+                      </h3>
+                      <ul className="mt-4 space-y-2.5">
+                        {detail.scope.outOfScope.map((x) => (
+                          <li key={x} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-px w-3 shrink-0 bg-ink-300"
+                            />
+                            <span className="text-sm leading-relaxed text-ink-500">{x}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-4 border-t border-line pt-3 text-xs text-ink-400">
+                        Anything here can be built as a custom extension.
+                      </p>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+
+              {detail?.roadmap.length ? (
+                <>
+                  <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
+                    How it is rolled out
+                  </h2>
+                  <ol className="mt-6 space-y-3">
+                    {detail.roadmap.map((r, i) => (
+                      <li key={r.release} className="glass flex gap-4 rounded-2xl p-5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 font-display text-xs font-bold text-white">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold text-ink-900">{r.release}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-500">{r.content}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : null}
+
+              {detail?.compliance.length ? (
+                <>
+                  <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
+                    Compliance it is built against
+                  </h2>
+                  <ul className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
+                    {detail.compliance.map((c) => (
+                      <li key={c.req} className="flex flex-col gap-2 p-5 sm:flex-row sm:gap-5">
+                        <span className="order-2 text-sm leading-relaxed text-ink-600 sm:order-1 sm:flex-1">
+                          {c.req}
+                        </span>
+                        <span className="order-1 w-fit shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-[0.7rem] font-semibold text-brand-700 sm:order-2">
+                          {c.market}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+
               <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
                 Run it where it suits you
               </h2>
