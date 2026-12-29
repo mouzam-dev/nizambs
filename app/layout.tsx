@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -8,13 +8,23 @@ import { site } from '@/lib/site';
 import { organisationLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 
-const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
-
-const display = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+// Self-hosted: next/font/google fetches from fonts.googleapis.com at build
+// time, which the Fly builder could not reach reliably and failed the deploy.
+// These are the latin variable subsets, so one file covers every weight.
+const sans = localFont({
+  src: './fonts/inter-latin-var.woff2',
   display: 'swap',
-  weight: ['500', '600', '700', '800'],
+  weight: '100 900',
+  variable: '--font-sans',
+  fallback: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+});
+
+const display = localFont({
+  src: './fonts/jakarta-latin-var.woff2',
+  display: 'swap',
+  weight: '200 800',
   variable: '--font-display',
+  fallback: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
 });
 
 export const metadata: Metadata = {

@@ -12,7 +12,7 @@ All content on the site is taken from the supplied company profile
 | --- | --- |
 | Framework | Next.js 15.5 (App Router, React 19, TypeScript strict) |
 | Styling | Tailwind CSS v4 (CSS-first `@theme` tokens in `app/globals.css`) |
-| Fonts | Plus Jakarta Sans (display) + Inter (body) via `next/font` |
+| Fonts | Plus Jakarta Sans (display) + Inter (body), self-hosted in `app/fonts` via `next/font/local` |
 | Icons | Hand-authored inline SVG set (`components/Icon.tsx`) — no icon dependency |
 | Runtime deps | `next`, `react`, `react-dom` only |
 
