@@ -669,7 +669,7 @@ export const products: Product[] = [
     appName: 'Sarf',
     market: 'Both',
     tagline:
-      'Over 2.5 million Indian expatriates work in Saudi Arabia and remit billions of dollars home each year.',
+      'Compares what expatriates actually receive when sending money home, across exchange houses, banks and wallets — ranking on the amount that lands rather than the headline rate, with alerts when the corridor moves.',
     features: [
       'The only comparator centred on the KSA→India corridor with local exchange houses and wallets',
       '"amount received" truth rather than headline rate',
@@ -722,7 +722,7 @@ export const products: Product[] = [
     appName: 'ChitBook',
     market: 'India',
     tagline:
-      'Chit funds (also kameti, BC, committee, kuri, chitty) are one of India\'s oldest community savings-and-credit systems: a group of subscribers pays a fixed monthly instalment; each month one subscriber receives the pot (by auction, lottery or fixed rotation).',
+      'Runs chit funds, kameti and committee groups end to end — subscribers, monthly instalments, auctions, draws and payouts — with a member app, UPI collection and a tamper-evident audit trail the whole group can see.',
     features: [
       'Affordable SaaS for small foremen',
       'Member-facing app and UPI',
