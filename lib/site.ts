@@ -11,6 +11,9 @@ export const site = {
   url: 'https://www.nizambs.com',
   email: 'info@nizambs.com',
   phones: ['+91 966705335', '+91 9440291003'],
+  /** wa.me needs digits only, country code first. Uses the 10-digit mobile;
+   *  the other listed number is 9 digits and WhatsApp rejects it. */
+  whatsapp: '919440291003',
   address: {
     city: 'Hyderabad',
     region: 'Telangana',
@@ -18,6 +21,10 @@ export const site = {
   },
   coverage: 'On site across Hyderabad, and remotely anywhere in India.',
 } as const;
+
+/** Opens a WhatsApp chat with us, prefilled. Works on web and the mobile app. */
+export const whatsappUrl = (message = `Hi ${site.shortName}, I would like to talk about my requirement.`) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const nav = [
   { label: 'Services', href: '/services' },

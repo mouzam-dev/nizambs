@@ -3,8 +3,8 @@ import { Container, Section } from '@/components/ui';
 import { PageHero } from '@/components/PageHero';
 import { ContactForm } from '@/components/ContactForm';
 import { Faq } from '@/components/Faq';
-import { Phone, Mail, Pin, Check } from '@/components/Icon';
-import { site } from '@/lib/site';
+import { Phone, Mail, Pin, Check, WhatsApp } from '@/components/Icon';
+import { site, whatsappUrl } from '@/lib/site';
 import { faqs, buyingModels } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -73,6 +73,28 @@ export default function ContactPage() {
                           {p}
                         </a>
                       ))}
+                    </div>
+                  </li>
+
+                  <li className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/12 text-[#1fa855] ring-1 ring-[#25D366]/25 ring-inset">
+                      <WhatsApp className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold tracking-wide text-ink-400 uppercase">
+                        WhatsApp
+                      </p>
+                      <a
+                        href={whatsappUrl()}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="mt-1 block text-sm font-medium text-brand-700 hover:underline"
+                      >
+                        Message us on WhatsApp
+                      </a>
+                      <p className="mt-1 text-xs text-ink-400">
+                        Usually the fastest way to reach us.
+                      </p>
                     </div>
                   </li>
 
