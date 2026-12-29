@@ -60,7 +60,7 @@ export function CtaBand({
           </div>
 
           <div className="md:col-span-5 md:justify-self-end">
-            <div className="rounded-2xl border border-white/12 bg-white/6 p-7 backdrop-blur-sm">
+            <div className="glass-dark rounded-2xl p-7">
               <p className="text-sm text-white/55">Talk to our team</p>
 
               <div className="mt-3 space-y-2">

@@ -122,6 +122,62 @@
     background-size: 64px 64px;
   }
 
+  /* ---- Glass surfaces -------------------------------------------------
+     Translucent panels over the brand colour washes below. Same palette,
+     just letting it through. Opaque fallback first for browsers without
+     backdrop-filter (notably Firefox with it disabled). */
+  .glass {
+    background-color: #ffffff;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass-dark {
+    background-color: var(--color-ink-900);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: rgba(255, 255, 255, 0.62);
+      border-color: rgba(255, 255, 255, 0.75);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(18px) saturate(165%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+        0 1px 2px rgba(8, 25, 47, 0.04),
+        0 10px 30px -14px rgba(8, 25, 47, 0.2);
+    }
+
+    .glass-dark {
+      background-color: rgba(8, 25, 47, 0.55);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 20px 50px -24px rgba(8, 25, 47, 0.6);
+    }
+  }
+
+  /* Colour wash for glass to pick up. Sits behind section content. */
+  .mesh-wash {
+    position: relative;
+    isolation: isolate;
+  }
+  .mesh-wash::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(44rem 28rem at 10% 6%, rgba(74, 129, 194, 0.42), transparent 62%),
+      radial-gradient(38rem 24rem at 90% 18%, rgba(110, 147, 196, 0.38), transparent 64%),
+      radial-gradient(40rem 26rem at 58% 98%, rgba(20, 83, 158, 0.3), transparent 64%),
+      radial-gradient(26rem 18rem at 42% 46%, rgba(159, 183, 214, 0.28), transparent 66%);
+  }
+
   .text-gradient {
     background: linear-gradient(100deg, var(--color-brand-800) 0%, var(--color-brand-500) 55%, var(--color-accent-500) 100%);
     -webkit-background-clip: text;

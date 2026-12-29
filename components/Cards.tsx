@@ -7,7 +7,7 @@ export function ServiceCard({ service, compact = false }: { service: Service; co
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+      className="group relative flex h-full flex-col overflow-hidden glass rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200/70 hover:shadow-lift"
     >
       <span
         aria-hidden="true"
@@ -56,7 +56,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+      className="group relative flex h-full flex-col overflow-hidden glass rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200/70 hover:shadow-lift"
     >
       <span
         aria-hidden="true"

@@ -88,7 +88,7 @@ export default function HomePage() {
                   />
 
                   <div className="relative space-y-4">
-                    <div className="rounded-2xl border border-line bg-white p-6 shadow-lift">
+                    <div className="glass rounded-2xl p-6 shadow-lift">
                       <div className="flex items-center justify-between">
                         <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-brand-600 uppercase">
                           We run your IT
@@ -112,7 +112,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-line bg-ink-900 p-6 shadow-lift">
+                    <div className="glass-dark rounded-2xl p-6 shadow-lift">
                       <div className="flex items-center justify-between">
                         <span className="text-[0.68rem] font-semibold tracking-[0.14em] text-accent-400 uppercase">
                           We give you the software
@@ -163,49 +163,48 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ---------------- About ---------------- */}
-      <Section className="bg-canvas">
+      {/* ---------------- Products ---------------- */}
+      <Section className="mesh-wash bg-canvas">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="About us"
-                title="A software development company that sees the work through."
-              />
-              <Button href="/about" variant="secondary" className="mt-8">
-                More about {site.name}
-              </Button>
-            </div>
+          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="Popular apps"
+              title="The apps people ask us for most."
+              lead={`A dozen of the ${productCount} platforms we ship — the everyday consumer and business apps, each a working system on day one rather than a blank framework. Configured to your process and launched in weeks.`}
+            />
+            <Link
+              href="/products"
+              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-700"
+            >
+              All {productCount} platforms
+              <ArrowRight className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
 
-            <div className="space-y-5 lg:col-span-7">
-              {aboutUs.map((para) => (
-                <p
-                  key={para.slice(0, 32)}
-                  className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]"
-                >
-                  {para}
-                </p>
-              ))}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {popularProducts.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 4) * 60}>
+                <ProductCard product={p} compact />
+              </Reveal>
+            ))}
+          </div>
 
-              <div className="grid gap-4 pt-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-line bg-white p-6">
-                  <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
-                    Our mission
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-600">{mission.mission}</p>
-                </div>
-                <div className="rounded-2xl border border-line bg-white p-6">
-                  <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
-                    Our vision
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-600">{mission.vision}</p>
-                </div>
-              </div>
+          <div className="glass mt-10 flex flex-col items-start gap-5 rounded-2xl p-7 md:flex-row md:items-center md:justify-between md:p-9">
+            <div>
+              <h3 className="font-display text-xl leading-snug font-semibold">
+                Need something that is not on this list?
+              </h3>
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-500">
+                Every platform here started as a custom build for a real client. If your process does
+                not fit an existing product, our software team will build it — and you will own it.
+              </p>
             </div>
+            <Button href="/contact" className="shrink-0">
+              Talk to the software team
+            </Button>
           </div>
         </Container>
       </Section>
-
       {/* ---------------- Services ---------------- */}
       <Section id="services" className="bg-white">
         <Container>
@@ -262,50 +261,48 @@ export default function HomePage() {
           </div>
         </Container>
       </Section>
-
-      {/* ---------------- Products ---------------- */}
+      {/* ---------------- About ---------------- */}
       <Section className="bg-canvas">
         <Container>
-          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading
-              eyebrow="Popular apps"
-              title="The apps people ask us for most."
-              lead={`A dozen of the ${productCount} platforms we ship — the everyday consumer and business apps, each a working system on day one rather than a blank framework. Configured to your process and launched in weeks.`}
-            />
-            <Link
-              href="/products"
-              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-700"
-            >
-              All {productCount} platforms
-              <ArrowRight className="transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {popularProducts.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 4) * 60}>
-                <ProductCard product={p} compact />
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-line bg-white p-7 md:flex-row md:items-center md:justify-between md:p-9">
-            <div>
-              <h3 className="font-display text-xl leading-snug font-semibold">
-                Need something that is not on this list?
-              </h3>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-500">
-                Every platform here started as a custom build for a real client. If your process does
-                not fit an existing product, our software team will build it — and you will own it.
-              </p>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                eyebrow="About us"
+                title="A software development company that sees the work through."
+              />
+              <Button href="/about" variant="secondary" className="mt-8">
+                More about {site.name}
+              </Button>
             </div>
-            <Button href="/contact" className="shrink-0">
-              Talk to the software team
-            </Button>
+
+            <div className="space-y-5 lg:col-span-7">
+              {aboutUs.map((para) => (
+                <p
+                  key={para.slice(0, 32)}
+                  className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]"
+                >
+                  {para}
+                </p>
+              ))}
+
+              <div className="grid gap-4 pt-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-line bg-white p-6">
+                  <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
+                    Our mission
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-600">{mission.mission}</p>
+                </div>
+                <div className="rounded-2xl border border-line bg-white p-6">
+                  <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
+                    Our vision
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-600">{mission.vision}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
-
       {/* ---------------- Why NBS ---------------- */}
       <Section className="relative overflow-hidden bg-ink-900">
         <div
