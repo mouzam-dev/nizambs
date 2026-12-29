@@ -6,11 +6,14 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { Check } from '@/components/Icon';
 import { serviceFamilies, services } from '@/lib/services';
+import { itemListLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import { buyingModels } from '@/lib/content';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'IT Services',
+  alternates: { canonical: '/services' },
   description:
     'Managed IT and support, cloud and hosting, software and applications, data and AI, infrastructure and networking, cybersecurity and compliance — six IT service families from one Hyderabad team.',
 };
@@ -18,6 +21,13 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          'NBS IT services',
+          services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })),
+        )}
+      />
+
       <PageHero
         eyebrow="Our services"
         title={

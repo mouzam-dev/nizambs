@@ -9,10 +9,14 @@ import { stats, pillars, mission, site } from '@/lib/site';
 import { services } from '@/lib/services';
 import { popularProducts, productCount, products } from '@/lib/products';
 import { aboutUs, whyNbs, process, engagementModels, buyingModels, deploymentModels, faqs } from '@/lib/content';
+import { faqLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqLd(faqs)} />
+
       {/* ---------------- Hero ---------------- */}
       <section className="relative overflow-hidden pt-14 pb-20 md:pt-20 md:pb-28">
         <div className="grid-pattern absolute inset-0 -z-10" aria-hidden="true" />

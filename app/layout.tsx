@@ -5,6 +5,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { site } from '@/lib/site';
+import { organisationLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 
@@ -22,19 +24,34 @@ export const metadata: Metadata = {
     template: `%s | ${site.legalName}`,
   },
   description: site.description,
+  // Service and location terms; the long tail is covered by the 111 product
+  // pages, each of which targets its own vertical.
   keywords: [
     'IT company Hyderabad',
+    'software development company Hyderabad',
+    'software company in Hyderabad',
+    'custom software development Hyderabad',
+    'mobile app development Hyderabad',
+    'web development company Hyderabad',
     'managed IT services Hyderabad',
+    'IT AMC Hyderabad',
+    'IT support company Telangana',
     'ERP software Hyderabad',
     'CRM software India',
-    'HRMS payroll software',
+    'HRMS payroll software India',
     'POS and inventory software',
-    'school ERP',
+    'school ERP software',
     'hospital management software',
+    'clinic management software India',
+    'construction ERP software',
     'cloud migration Microsoft 365',
+    'AWS Azure migration India',
     'cybersecurity services India',
-    'custom software development Hyderabad',
+    'CCTV and networking Hyderabad',
+    'ready-made app development',
+    'white label app development India',
     'Nizam Business Solutions',
+    'NBS Hyderabad',
   ],
   openGraph: {
     type: 'website',
@@ -49,7 +66,12 @@ export const metadata: Metadata = {
     title: `${site.legalName} — ${site.tagline}`,
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  alternates: { canonical: '/' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -89,10 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${sans.variable} ${display.variable}`}>
       <body className="min-h-screen antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
+        <JsonLd data={organisationLd} />
         <Header />
         <main id="main">{children}</main>
         <Footer />

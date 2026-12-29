@@ -9,6 +9,7 @@ import { faqs, buyingModels } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Contact',
+  alternates: { canonical: '/contact' },
   description:
     'Book a free consultation or a live demo of any Nizam Business Solutions platform. Hyderabad, Telangana — call +91 966705335 or email info@nizambs.com.',
 };

@@ -6,11 +6,14 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { Button } from '@/components/ui';
 import { deploymentModels, whyNbs } from '@/lib/content';
-import { ProductCountWord } from '@/lib/products';
+import { ProductCountWord, products } from '@/lib/products';
+import { itemListLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import { Check } from '@/components/Icon';
 
 export const metadata: Metadata = {
   title: 'Products',
+  alternates: { canonical: '/products' },
   description:
     'Ready-to-deploy business platforms from Nizam Business Solutions: CRM, HRMS, POS + Inventory, Warehouse, Fleet, Performance and Tender Management, Construction ERP, Building & Tenant, School ERP, Hospital, HIS, Dental Lab, Restaurant, Multi-Vendor Delivery, LMS and Matrimonial.',
 };
@@ -18,6 +21,13 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={itemListLd(
+          'NBS product platforms',
+          products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })),
+        )}
+      />
+
       <PageHero
         eyebrow="Product range"
         title={

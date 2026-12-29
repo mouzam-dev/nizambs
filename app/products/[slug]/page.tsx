@@ -10,6 +10,8 @@ import { Icon, Check, ArrowRight } from '@/components/Icon';
 import { getProduct, products } from '@/lib/products';
 import { process, deploymentModels } from '@/lib/content';
 import { site } from '@/lib/site';
+import { breadcrumbLd, clamp } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -22,10 +24,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = getProduct(slug);
   if (!product) return { title: 'Product not found' };
   // Briefs supply full paragraphs; search engines cut around 160 characters.
-  const description =
-    product.tagline.length > 160 ? `${product.tagline.slice(0, 157).trimEnd()}…` : product.tagline;
+  const description = clamp(product.tagline);
   return {
     title: product.name,
+    alternates: { canonical: `/products/${product.slug}` },
     description,
     openGraph: { title: `${product.name} | ${site.legalName}`, description },
   };
@@ -53,7 +55,13 @@ export default async function ProductDetailPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: 'Products', path: '/products' },
+          { name: product.name, path: `/products/${product.slug}` },
+        ])}
+      />
 
       <PageHero
         eyebrow={product.category}

@@ -13,6 +13,7 @@ import { popularProducts, productCount } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'About',
+  alternates: { canonical: '/about' },
   description:
     'Nizam Business Solutions is a Hyderabad-based technology company running IT for growing businesses and building the software they run on — a full product range and 6 service families under one accountable team.',
 };

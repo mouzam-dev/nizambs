@@ -10,6 +10,8 @@ import { Icon, Check, ArrowRight } from '@/components/Icon';
 import { getService, services } from '@/lib/services';
 import { process, buyingModels } from '@/lib/content';
 import { site } from '@/lib/site';
+import { breadcrumbLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!service) return { title: 'Service not found' };
   return {
     title: service.title,
+    alternates: { canonical: `/services/${service.slug}` },
     description: service.summary,
     openGraph: { title: `${service.title} | ${site.legalName}`, description: service.summary },
   };
@@ -49,7 +52,13 @@ export default async function ServiceDetailPage({ params }: Params) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: 'Services', path: '/services' },
+          { name: service.title, path: `/services/${service.slug}` },
+        ])}
+      />
 
       <PageHero
         eyebrow={service.family}
