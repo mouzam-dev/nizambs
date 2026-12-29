@@ -380,7 +380,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Sufra lets diners order food from local restaurants for delivery, pickup or dine-in (QR at table), and gives restaurants a low-commission alternative to the big aggregators plus a free branded ordering channel.',
+      'Lets diners order food from local restaurants for delivery, pickup or dine-in (QR at table), and gives restaurants a low-commission alternative to the big aggregators plus a free branded ordering channel.',
     features: [
       'Low transparent commission',
       'Price-parity badge',
@@ -399,7 +399,7 @@ export const products: Product[] = [
     market: 'India',
     popular: true,
     tagline:
-      'Jhatpat delivers everyday groceries, fresh produce, dairy, snacks and household items from neighbourhood dark stores to urban households, with a target delivery window of 10–20 minutes and a scheduled-slot option for planned baskets.',
+      'Delivers everyday groceries, fresh produce, dairy, snacks and household items from neighbourhood dark stores to urban households, with a target delivery window of 10–20 minutes and a scheduled-slot option for planned baskets.',
     features: [
       'Honest fees',
       'Planned baskets with live substitution',
@@ -417,7 +417,7 @@ export const products: Product[] = [
     appName: 'Hilwa',
     market: 'Both',
     tagline:
-      'Hilwa is an ordering app and white-label storefront for bakeries, patisseries and traditional sweet shops (Indian mithai, Saudi/Levantine kunafa, baklava, maamoul, Arabic sweets).',
+      'An ordering app and white-label storefront for bakeries, patisseries and traditional sweet shops (Indian mithai, Saudi/Levantine kunafa, baklava, maamoul, Arabic sweets).',
     features: [
       'Shop-side capacity and lead-time engine',
       'Custom cake builder with deposit',
@@ -435,7 +435,7 @@ export const products: Product[] = [
     appName: 'Aabi',
     market: 'Both',
     tagline:
-      'Aabi digitises the recurring purchase of drinking water: 19/20-litre refill cans (India), 5/10/19-litre jugs and 200–330 ml bottle cartons (KSA), and dispenser sales.',
+      'Digitises the recurring purchase of drinking water: 19/20-litre refill cans (India), 5/10/19-litre jugs and 200–330 ml bottle cartons (KSA), and dispenser sales.',
     features: [
       'Multi-supplier marketplace with subscriptions',
       'Can-return deposit ledger',
@@ -453,7 +453,7 @@ export const products: Product[] = [
     appName: 'Wajbati',
     market: 'Both',
     tagline:
-      'Wajbati lets students, bachelors, working professionals and fitness-focused customers subscribe to weekly or monthly meal plans (lunch, dinner, breakfast, or full-day) from home kitchens, tiffin services and healthy-meal kitchens.',
+      'Lets students, bachelors, working professionals and fitness-focused customers subscribe to weekly or monthly meal plans (lunch, dinner, breakfast, or full-day) from home kitchens, tiffin services and healthy-meal kitchens.',
     features: [
       'Multi-kitchen marketplace on a subscription engine',
       'Wallet with unused-meal credit',
@@ -471,7 +471,7 @@ export const products: Product[] = [
     appName: 'Rutab',
     market: 'Saudi',
     tagline:
-      'Rutab (رُطب) is a Saudi-first online store and light marketplace for premium dates (Ajwa, Sukkari, Khalas, Safawi, Medjool, Barhi, Rutab), Saudi/Arabic coffee (Qahwa, Khawlani, Hail, specialty beans), cardamom, saffron, honey and gift boxes.',
+      'A Saudi-first online store and light marketplace for premium dates (Ajwa, Sukkari, Khalas, Safawi, Medjool, Barhi, Rutab), Saudi/Arabic coffee (Qahwa, Khawlani, Hail, specialty beans), cardamom, saffron, honey and gift boxes.',
     features: [
       'Farm-to-box traceability',
       'Gift-box builder with multi-recipient shipping',
@@ -489,7 +489,7 @@ export const products: Product[] = [
     appName: 'Qassab',
     market: 'Both',
     tagline:
-      'Qassab delivers fresh chicken, mutton/lamb, beef/camel (KSA), goat, fish and seafood, and marinated/ready-to-cook products from verified butcher shops and processing partners.',
+      'Delivers fresh chicken, mutton/lamb, beef/camel (KSA), goat, fish and seafood, and marinated/ready-to-cook products from verified butcher shops and processing partners.',
     features: [
       'Verified local butchers on one platform',
       'Cut/cleaning instructions as structured options',
@@ -507,7 +507,7 @@ export const products: Product[] = [
     appName: 'Khudar',
     market: 'Both',
     tagline:
-      'Khudar delivers farm-fresh fruit and vegetables on a daily fresh list with weight-based pricing and morning delivery slots.',
+      'Delivers farm-fresh fruit and vegetables on a daily fresh list with weight-based pricing and morning delivery slots.',
     features: [
       'Transparent day-rate',
       'Farm-direct provenance',
@@ -525,7 +525,7 @@ export const products: Product[] = [
     appName: 'Tabkha',
     market: 'Both',
     tagline:
-      'Tabkha connects customers with home cooks, productive families (الأسر المنتجة) and small food entrepreneurs who sell authentic home-cooked meals, traditional dishes, desserts, pickles and festive specialities.',
+      'Connects customers with home cooks, productive families (الأسر المنتجة) and small food entrepreneurs who sell authentic home-cooked meals, traditional dishes, desserts, pickles and festive specialities.',
     features: [
       'Compliance-first onboarding for home chefs',
       'Daily limited menus with cut-off',
@@ -543,7 +543,7 @@ export const products: Product[] = [
     appName: 'Jawla',
     market: 'Saudi',
     tagline:
-      'Jawla (جولة, "round / tour") is a live map of food trucks, carts and pop-up kitchens in Saudi Arabia.',
+      'A live map of food trucks, carts and pop-up kitchens in Saudi Arabia.',
     features: [
       'Owner-controlled live location with schedule',
       'Permit verification badge',
@@ -560,7 +560,7 @@ export const products: Product[] = [
     appName: 'Subah',
     market: 'India',
     tagline:
-      'Subah delivers fresh milk and dairy (toned, full-cream, cow, buffalo, A2, curd, paneer, ghee, butter, eggs, bread) to households every morning before 7 am, on a daily delivery calendar managed from the phone.',
+      'Delivers fresh milk and dairy (toned, full-cream, cow, buffalo, A2, curd, paneer, ghee, butter, eggs, bread) to households every morning before 7 am, on a daily delivery calendar managed from the phone.',
     features: [
       'Multi-dairy marketplace on one calendar',
       'Price lock',
@@ -579,7 +579,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Hisab is an offline-first personal expense and budget tracker for individuals in Saudi Arabia and India.',
+      'An offline-first personal expense and budget tracker for individuals in Saudi Arabia and India.',
     features: [
       'Offline-first privacy',
       'Region-aware automation',
@@ -597,7 +597,7 @@ export const products: Product[] = [
     appName: 'Qisma',
     market: 'Both',
     tagline:
-      'Qisma lets friends, roommates, colleagues and families record shared expenses, see who owes whom, and settle up with the fewest possible transfers.',
+      'Lets friends, roommates, colleagues and families record shared expenses, see who owes whom, and settle up with the fewest possible transfers.',
     features: [
       'No daily limits on the free tier',
       'UPI + KSA settle-up deep links',
@@ -615,7 +615,7 @@ export const products: Product[] = [
     appName: 'Bahi',
     market: 'India',
     tagline:
-      'Bahi replaces the paper "udhaar" notebook of India\'s ~12 million kirana, medical, hardware, mobile and general stores with a phone-first digital ledger: record credit given (udhaar) and payments received (jama), see every customer\'s balance, and send polite SMS/WhatsApp reminders with a UPI pay link.',
+      'Replaces the paper "udhaar" notebook of India\'s ~12 million kirana, medical, hardware, mobile and general stores with a phone-first digital ledger: record credit given (udhaar) and payments received (jama), see every customer\'s balance, and send polite SMS/WhatsApp reminders with a UPI pay link.',
     features: [
       'Distraction-free ledger (no forced lending)',
       'Voice entry',
@@ -633,7 +633,7 @@ export const products: Product[] = [
     appName: 'Raseed',
     market: 'Both',
     tagline:
-      'Raseed is a quote-to-cash tool for freelancers, consultants, agencies and small businesses: create professional quotations and tax invoices in Arabic/English/Hindi, send them by WhatsApp/email with a payment link, track payments and ageing, and stay compliant with ZATCA Phase 2 (Fatoora) in Saudi Arabia and GST e-invoicing (IRN) in India.',
+      'A quote-to-cash tool for freelancers, consultants, agencies and small businesses: create professional quotations and tax invoices in Arabic/English/Hindi, send them by WhatsApp/email with a payment link, track payments and ageing, and stay compliant with ZATCA Phase 2 (Fatoora) in Saudi Arabia and GST e-invoicing (IRN) in India.',
     features: [
       'One tool that is both ZATCA and GST/IRN compliant',
       'Arabic/English/Hindi bilingual invoices',
@@ -651,7 +651,7 @@ export const products: Product[] = [
     appName: 'Dhahabi',
     market: 'Both',
     tagline:
-      'Dhahabi lets everyday savers buy small amounts of gold (from SAR 10 / ₹10), set up daily/weekly/monthly savings plans, watch the live gold price with alerts, and redeem as jewellery, coins/bars, or cash through licensed partners.',
+      'Lets everyday savers buy small amounts of gold (from SAR 10 / ₹10), set up daily/weekly/monthly savings plans, watch the live gold price with alerts, and redeem as jewellery, coins/bars, or cash through licensed partners.',
     features: [
       'The same product serving both corridors',
       'Jeweller redemption network',
@@ -686,7 +686,7 @@ export const products: Product[] = [
     appName: 'Ijari',
     market: 'Both',
     tagline:
-      'Ijari helps tenants pay rent on time and gives landlords (especially individual owners of 1–20 units) a clean schedule, reminders, receipts and a ledger.',
+      'Helps tenants pay rent on time and gives landlords (especially individual owners of 1–20 units) a clean schedule, reminders, receipts and a ledger.',
     features: [
       'Both-sides rent ledger with reminders in tenant\'s and landlord\'s language',
       'Ejar-aware (KSA) and HRA/TDS-aware (India)',
@@ -704,7 +704,7 @@ export const products: Product[] = [
     appName: 'Kist',
     market: 'India',
     tagline:
-      'Kist is an offline-first EMI calculator and loan tracker for Indian borrowers.',
+      'An offline-first EMI calculator and loan tracker for Indian borrowers.',
     features: [
       'Offline-first and no login',
       'True-cost of no-cost EMI',
@@ -740,7 +740,7 @@ export const products: Product[] = [
     appName: 'Zakati',
     market: 'Saudi',
     tagline:
-      'Zakati helps Muslims in Saudi Arabia work out how much Zakat they owe, when it is due, and where to give it.',
+      'Helps Muslims in Saudi Arabia work out how much Zakat they owe, when it is due, and where to give it.',
     features: [
       'Saudi-specific (SAR, Tadawul, GOSI savings, National Day/Ramadan timing)',
       'Hijri-accurate hawl with Umm al-Qura',
@@ -758,7 +758,7 @@ export const products: Product[] = [
     appName: 'Abayati',
     market: 'Saudi',
     tagline:
-      'Abayati is a mobile-first online store for abayas, kaftans, jalabiyas, prayer sets, hijabs/shaylas, niqabs and modest everyday wear for women and girls in Saudi Arabia.',
+      'A mobile-first online store for abayas, kaftans, jalabiyas, prayer sets, hijabs/shaylas, niqabs and modest everyday wear for women and girls in Saudi Arabia.',
     features: [
       'Modest-fashion-only curation',
       'Made-to-measure with measurement guide',
@@ -776,7 +776,7 @@ export const products: Product[] = [
     appName: 'Vastra',
     market: 'India',
     tagline:
-      'Vastra is a mobile-first online store for Indian ethnic wear: sarees (Banarasi, Kanjeevaram, Chanderi, Patola, Bandhani, Paithani, Pochampally, cotton and handloom), kurtas and kurta sets, salwar suits, anarkalis, lehengas, dupattas, blouses, men\'s kurtas/sherwanis and kids\' ethnic wear.',
+      'A mobile-first online store for Indian ethnic wear: sarees (Banarasi, Kanjeevaram, Chanderi, Patola, Bandhani, Paithani, Pochampally, cotton and handloom), kurtas and kurta sets, salwar suits, anarkalis, lehengas, dupattas, blouses, men\'s kurtas/sherwanis and kids\' ethnic wear.',
     features: [
       'Authenticity-first',
       'Stitching services',
@@ -794,7 +794,7 @@ export const products: Product[] = [
     appName: 'Ateer',
     market: 'Saudi',
     tagline:
-      'Ateer is a branded online store and mobile app for fragrance buyers in Saudi Arabia, covering oriental perfumes (attar, oud oil, dehn al oud), Western designer fragrances, bakhoor/mabkhara and home scents.',
+      'A branded online store and mobile app for fragrance buyers in Saudi Arabia, covering oriental perfumes (attar, oud oil, dehn al oud), Western designer fragrances, bakhoor/mabkhara and home scents.',
     features: [
       'Scent-profile discovery in Arabic and English',
       'Sample sets with credit toward the full bottle',
@@ -812,7 +812,7 @@ export const products: Product[] = [
     appName: 'Tekra',
     market: 'Both',
     tagline:
-      'Tekra is a specification-led online store for smartphones, laptops, tablets, wearables, TVs, audio, gaming and accessories.',
+      'A specification-led online store for smartphones, laptops, tablets, wearables, TVs, audio, gaming and accessories.',
     features: [
       'True-cost comparison (price + EMI interest + warranty)',
       'IMEI-based warranty wallet',
@@ -830,7 +830,7 @@ export const products: Product[] = [
     appName: 'Dealo',
     market: 'Both',
     tagline:
-      'Dealo is a peer-to-peer classifieds and resale app where people list pre-owned items in under a minute, chat with nearby buyers, and meet or ship with confidence.',
+      'A peer-to-peer classifieds and resale app where people list pre-owned items in under a minute, chat with nearby buyers, and meet or ship with confidence.',
     features: [
       'Verified identities',
       'Escrow safe-payment with shipping',
@@ -848,7 +848,7 @@ export const products: Product[] = [
     appName: 'Bazario',
     market: 'India',
     tagline:
-      'Bazario lets home-based resellers — largely women and first-time earners in Tier-2/3 India — share product catalogues on WhatsApp, Facebook and Instagram, set their own margin, and earn without holding stock or investing capital.',
+      'Lets home-based resellers — largely women and first-time earners in Tier-2/3 India — share product catalogues on WhatsApp, Facebook and Instagram, set their own margin, and earn without holding stock or investing capital.',
     features: [
       'Voice-first regional onboarding',
       'Reseller income tracker with goals',
@@ -867,7 +867,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Matjari lets a small shop owner open a professional online store in under 30 minutes without code: choose a theme, upload products (or import from Instagram/Excel/WhatsApp catalogue), connect payments and a delivery partner, and go live on a branded subdomain or custom domain with Arabic/English (KSA) or English/Hindi/regional (India) storefronts.',
+      'Lets a small shop owner open a professional online store in under 30 minutes without code: choose a theme, upload products (or import from Instagram/Excel/WhatsApp catalogue), connect payments and a delivery partner, and go live on a branded subdomain or custom domain with Arabic/English (KSA) or English/Hindi/regional (India) storefronts.',
     features: [
       'One platform for KSA and India with native ZATCA/GST',
       'Arabic + Indic storefront quality',
@@ -885,7 +885,7 @@ export const products: Product[] = [
     appName: 'Aafiya',
     market: 'Both',
     tagline:
-      'Aafiya is an online pharmacy and beauty store: OTC medicines, supplements, baby care, personal care, skincare, make-up and hair care in one cart, plus prescription medicines through a licensed pharmacist-verified flow.',
+      'An online pharmacy and beauty store: OTC medicines, supplements, baby care, personal care, skincare, make-up and hair care in one cart, plus prescription medicines through a licensed pharmacist-verified flow.',
     features: [
       'One cart for pharmacy + beauty',
       'Licensed pharmacist-verified Rx flow with OCR',
@@ -903,7 +903,7 @@ export const products: Product[] = [
     appName: 'Kiddoo',
     market: 'Both',
     tagline:
-      'Kiddoo is an online store for toys, learning products, baby gear, kids\' fashion and nursery items, designed around the parent\'s real question: "what is right for my child\'s age, and is it safe?" Every product is tagged with age range, developmental skills and safety certification.',
+      'An online store for toys, learning products, baby gear, kids\' fashion and nursery items, designed around the parent\'s real question: "what is right for my child\'s age, and is it safe?" Every product is tagged with age range, developmental skills and safety certification.',
     features: [
       'Child-profile-driven discovery (age, interests, development stage)',
       'Registry usable from WhatsApp links',
@@ -920,7 +920,7 @@ export const products: Product[] = [
     appName: 'Daar',
     market: 'Both',
     tagline:
-      'Daar is an online furniture and home-decor store whose core promise is "see it in your room before you buy it": augmented-reality preview of sofas, beds, tables, rugs and lighting at true scale on a phone, a 3D/360 viewer, a room-planner, and fabric/finish swatch ordering.',
+      'An online furniture and home-decor store whose core promise is "see it in your room before you buy it": augmented-reality preview of sofas, beds, tables, rugs and lighting at true scale on a phone, a 3D/360 viewer, a room-planner, and fabric/finish swatch ordering.',
     features: [
       'AR + dimension checks (door/lift fit warnings)',
       'Installation-included checkout',
@@ -938,7 +938,7 @@ export const products: Product[] = [
     appName: 'Jumla',
     market: 'Both',
     tagline:
-      'Jumla digitises wholesale buying for retailers (groceries/baqalas, kirana stores, pharmacies, cafés, mobile and apparel shops) and wholesalers/distributors/manufacturers in KSA and India.',
+      'Digitises wholesale buying for retailers (groceries/baqalas, kirana stores, pharmacies, cafés, mobile and apparel shops) and wholesalers/distributors/manufacturers in KSA and India.',
     features: [
       'Distributor-first tools (price lists per customer, rep app, route planning, collections)',
       'Credit scoring with shared ledger',
@@ -957,7 +957,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Safar is a ride-hailing platform connecting riders with licensed taxi and private-car drivers for on-demand, scheduled, airport, rental and (in India) outstation rides.',
+      'A ride-hailing platform connecting riders with licensed taxi and private-car drivers for on-demand, scheduled, airport, rental and (in India) outstation rides.',
     features: [
       'Driver-fair pricing (commission cap or subscription)',
       'Upfront fares with surge cap and explanation',
@@ -975,7 +975,7 @@ export const products: Product[] = [
     appName: 'Raftar',
     market: 'India',
     tagline:
-      'Raftar is a two-wheeler ride-hailing app for fast, low-cost rides in Indian cities where traffic makes bikes the quickest and cheapest way to cover 2–15 km: first/last-mile to metro and bus stations, office commutes, and short intra-city trips.',
+      'A two-wheeler ride-hailing app for fast, low-cost rides in Indian cities where traffic makes bikes the quickest and cheapest way to cover 2–15 km: first/last-mile to metro and bus stations, office commutes, and short intra-city trips.',
     features: [
       'Compliance-first design (state flags, permit/insurance checks)',
       'Verified helmet and safety tooling',
@@ -993,7 +993,7 @@ export const products: Product[] = [
     appName: 'Wasil',
     market: 'Both',
     tagline:
-      'Wasil lets individuals and small shops book a courier pickup in minutes, send parcels within the city (on-demand, same-day, scheduled) or across cities (through integrated carrier partners), track them live and get proof of delivery.',
+      'Lets individuals and small shops book a courier pickup in minutes, send parcels within the city (on-demand, same-day, scheduled) or across cities (through integrated carrier partners), track them live and get proof of delivery.',
     features: [
       'One app for on-demand',
       'Same-day and inter-city (carrier-aggregated)',
@@ -1011,7 +1011,7 @@ export const products: Product[] = [
     appName: 'Shahin',
     market: 'Both',
     tagline:
-      'Shahin is an on-demand and scheduled marketplace for hiring pickup trucks, mini-trucks, flatbeds and heavier trucks for house moves, shop deliveries, construction material and inter-city loads.',
+      'An on-demand and scheduled marketplace for hiring pickup trucks, mini-trucks, flatbeds and heavier trucks for house moves, shop deliveries, construction material and inter-city loads.',
     features: [
       'Household movers and business hauling in one app',
       'Instant price plus optional bids',
@@ -1029,7 +1029,7 @@ export const products: Product[] = [
     appName: 'Rafeeq',
     market: 'Both',
     tagline:
-      'Rafeeq gives parents live visibility of the school bus, automatic alerts when the bus is approaching or the child boards and alights, and gives schools and transport contractors a tool to plan routes, record attendance on the bus and handle changes (absence, route change, substitute bus).',
+      'Gives parents live visibility of the school bus, automatic alerts when the bus is approaching or the child boards and alights, and gives schools and transport contractors a tool to plan routes, record attendance on the bus and handle changes (absence, route change, substitute bus).',
     features: [
       'Parent-first Arabic/Hindi experience',
       'Phone-GPS option for low-cost rollout',
@@ -1047,7 +1047,7 @@ export const products: Product[] = [
     appName: 'Sayyar',
     market: 'Saudi',
     tagline:
-      'Sayyar is a car-rental marketplace for Saudi Arabia that lets residents and tourists compare cars from licensed rental companies, book daily/weekly/monthly rentals with a transparent price and deposit, and receive the car at the airport, branch or home.',
+      'A car-rental marketplace for Saudi Arabia that lets residents and tourists compare cars from licensed rental companies, book daily/weekly/monthly rentals with a transparent price and deposit, and receive the car at the airport, branch or home.',
     features: [
       'Marketplace across many licensed companies',
       'One standard digital contract and inspection flow',
@@ -1064,7 +1064,7 @@ export const products: Product[] = [
     appName: 'Sawwaqi',
     market: 'Both',
     tagline:
-      'Sawwaqi connects families and individuals with verified personal drivers: a few hours for an event or hospital visit, a full day for shopping or travel, or a monthly engagement for school runs and daily commutes.',
+      'Connects families and individuals with verified personal drivers: a few hours for an event or hospital visit, a full day for shopping or travel, or a monthly engagement for school runs and daily commutes.',
     features: [
       'Hourly and monthly in one app',
       'Escrow-protected monthly salary with attendance',
@@ -1081,7 +1081,7 @@ export const products: Product[] = [
     appName: 'Carpal',
     market: 'India',
     tagline:
-      'Carpal matches office commuters who drive to work with colleagues and neighbours travelling on similar routes at similar times, so they share the ride and the running cost.',
+      'Matches office commuters who drive to work with colleagues and neighbours travelling on similar routes at similar times, so they share the ride and the running cost.',
     features: [
       'Verified-colleague trust model',
       'Cost-split that stays within non-commercial limits',
@@ -1099,7 +1099,7 @@ export const products: Product[] = [
     appName: 'Mawqifi',
     market: 'Both',
     tagline:
-      'Mawqifi helps drivers find nearby parking, see price and live availability, pre-book a bay for an hour, a day or a month, and pay in the app — entering and exiting by QR, plate recognition or FASTag.',
+      'Helps drivers find nearby parking, see price and live availability, pre-book a bay for an hour, a day or a month, and pay in the app — entering and exiting by QR, plate recognition or FASTag.',
     features: [
       'One app for pre-book',
       'Street and lot parking',
@@ -1118,7 +1118,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Nadheef lets households book trained, background-verified cleaners for hourly visits, deep-cleaning packages and recurring plans, with upfront prices, time-slot selection, live arrival tracking and ratings.',
+      'Lets households book trained, background-verified cleaners for hourly visits, deep-cleaning packages and recurring plans, with upfront prices, time-slot selection, live arrival tracking and ratings.',
     features: [
       'Lower commission and instant payouts for cleaners',
       'Team/company portal',
@@ -1136,7 +1136,7 @@ export const products: Product[] = [
     appName: 'Tabreed',
     market: 'Saudi',
     tagline:
-      'Tabreed lets households, offices, shops and landlords in Saudi Arabia book AC repair, gas refill, cleaning, installation and relocation from verified technicians, with transparent visit charges, on-site quotes the customer approves in the app, spare-part and workmanship warranty, and live technician tracking.',
+      'Lets households, offices, shops and landlords in Saudi Arabia book AC repair, gas refill, cleaning, installation and relocation from verified technicians, with transparent visit charges, on-site quotes the customer approves in the app, spare-part and workmanship warranty, and live technician tracking.',
     features: [
       'Multi-brand independent service',
       'Digital unit registry with QR and history',
@@ -1154,7 +1154,7 @@ export const products: Product[] = [
     appName: 'Fanni',
     market: 'Both',
     tagline:
-      'Fanni lets households and small businesses book a verified plumber or electrician instantly or for a scheduled slot, get an upfront visit charge and a fixed-price quote approved in the app, pay securely, and receive a warranty on workmanship.',
+      'Lets households and small businesses book a verified plumber or electrician instantly or for a scheduled slot, get an upfront visit charge and a fixed-price quote approved in the app, pay securely, and receive a warranty on workmanship.',
     features: [
       'Instant plus scheduled in one app',
       'Shared quote/approval flow with price-book guardrails',
@@ -1172,7 +1172,7 @@ export const products: Product[] = [
     appName: 'Lamaa',
     market: 'Both',
     tagline:
-      'Lamaa brings a professional car wash to the customer\'s parking spot — apartment basement, office car park, villa driveway — on a booked slot or a recurring monthly plan.',
+      'Brings a professional car wash to the customer\'s parking spot — apartment basement, office car park, villa driveway — on a booked slot or a recurring monthly plan.',
     features: [
       'Recurring plans with fixed slot and parking-spot memory',
       'Photo proof',
@@ -1190,7 +1190,7 @@ export const products: Product[] = [
     appName: 'Mubeed',
     market: 'Both',
     tagline:
-      'Mubeed lets households book licensed pest-control companies and technicians for inspection and treatment (cockroaches, termites, bed bugs, rodents, mosquitoes, ants), with transparent per-area pricing, safe-chemical information, follow-up visit scheduling and annual protection plans with automatic reminders.',
+      'Lets households book licensed pest-control companies and technicians for inspection and treatment (cockroaches, termites, bed bugs, rodents, mosquitoes, ants), with transparent per-area pricing, safe-chemical information, follow-up visit scheduling and annual protection plans with automatic reminders.',
     features: [
       'Marketplace of verified licensed firms with transparent prices',
       'Mandatory chemical disclosure and re-entry time',
@@ -1208,7 +1208,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Nadhif collects dirty laundry from the customer\'s door in a booked slot, processes it at partner laundries (wash & fold, dry clean, steam press, specialty such as thobes, abayas, sarees, bedding), tags each item for tracking, and returns it clean in 24–72 hours.',
+      'Collects dirty laundry from the customer\'s door in a booked slot, processes it at partner laundries (wash & fold, dry clean, steam press, specialty such as thobes, abayas, sarees, bedding), tags each item for tracking, and returns it clean in 24–72 hours.',
     features: [
       'Unified marketplace of vetted laundries',
       'Item-level tagging and tracking',
@@ -1226,7 +1226,7 @@ export const products: Product[] = [
     appName: 'Aoun',
     market: 'Saudi',
     tagline:
-      'Aoun helps Saudi families find, compare and hire domestic workers (housekeepers, cooks, nannies, drivers, private nurses) through MHRSD-licensed recruitment offices and Musaned-linked contracts, and offers monthly or hourly/visit-based housekeeping via vetted partner companies for families who do not want a live-in worker.',
+      'Helps Saudi families find, compare and hire domestic workers (housekeepers, cooks, nannies, drivers, private nurses) through MHRSD-licensed recruitment offices and Musaned-linked contracts, and offers monthly or hourly/visit-based housekeeping via vetted partner companies for families who do not want a live-in worker.',
     features: [
       'One comparison hub across licensed offices',
       'Transparent all-in cost',
@@ -1243,7 +1243,7 @@ export const products: Product[] = [
     appName: 'Naqla',
     market: 'Both',
     tagline:
-      'Naqla is a marketplace where families shifting homes (and small offices) build an inventory list with photos, receive competing fixed quotes from verified movers, book a date, pay a deposit into escrow, and track the move live — packing, loading, transit, unloading and furniture assembly — with damage protection and digital hand-over checklists.',
+      'A marketplace where families shifting homes (and small offices) build an inventory list with photos, receive competing fixed quotes from verified movers, book a date, pay a deposit into escrow, and track the move live — packing, loading, transit, unloading and furniture assembly — with damage protection and digital hand-over checklists.',
     features: [
       'Inventory-driven line-item quotes',
       'Competing bids',
@@ -1262,7 +1262,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Zeena lets women book vetted female beauticians at home — hair, makeup, henna, nails, waxing, facials, spa, bridal and occasion packages — choosing a service menu, a specific beautician, slot and package, with a safety-first model (female-only providers for female customers, ID-verified professionals, SOS, product transparency).',
+      'Lets women book vetted female beauticians at home — hair, makeup, henna, nails, waxing, facials, spa, bridal and occasion packages — choosing a service menu, a specific beautician, slot and package, with a safety-first model (female-only providers for female customers, ID-verified professionals, SOS, product transparency).',
     features: [
       'Choose-your-beautician with portfolios',
       'Bridal/occasion bundle planner',
@@ -1279,7 +1279,7 @@ export const products: Product[] = [
     appName: 'Hadhir',
     market: 'Both',
     tagline:
-      'Hadhir connects households with vetted handymen for small jobs — furniture assembly (IKEA, Home Centre, Pan, local), TV mounting, curtain rods, shelves, door and lock fixes, minor plumbing/electrical, painting touch-ups, AC filter cleaning — through either fixed-price menu services or open task posting with quotes.',
+      'Connects households with vetted handymen for small jobs — furniture assembly (IKEA, Home Centre, Pan, local), TV mounting, curtain rods, shelves, door and lock fixes, minor plumbing/electrical, painting touch-ups, AC filter cleaning — through either fixed-price menu services or open task posting with quotes.',
     features: [
       'Brand-aware assembly pricing',
       'Photo/video quote',
@@ -1298,7 +1298,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Tabeebi lets patients search doctors and clinics by specialty, insurance, language, gender and distance, see real availability, book in-clinic or video slots, get reminders, and keep visit history.',
+      'Lets patients search doctors and clinics by specialty, insurance, language, gender and distance, see real availability, book in-clinic or video slots, get reminders, and keep visit history.',
     features: [
       'Flat clinic subscription (no lead tax)',
       'No-show reduction suite (deposit, WhatsApp confirm, waitlist)',
@@ -1317,7 +1317,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Dawaai delivers prescription and OTC medicines, supplements and personal-care products from licensed pharmacies to the patient\'s door in 30–120 minutes, with prescription upload and pharmacist verification, refill reminders for chronic conditions, generic-substitute suggestions, and cold-chain handling for insulin and biologics.',
+      'Delivers prescription and OTC medicines, supplements and personal-care products from licensed pharmacies to the patient\'s door in 30–120 minutes, with prescription upload and pharmacist verification, refill reminders for chronic conditions, generic-substitute suggestions, and cold-chain handling for insulin and biologics.',
     features: [
       'Stock-aware multi-pharmacy routing',
       'Pharmacist chat on every Rx order',
@@ -1335,7 +1335,7 @@ export const products: Product[] = [
     appName: 'Tahlili',
     market: 'Both',
     tagline:
-      'Tahlili lets patients book blood, urine and other diagnostic tests with a phlebotomist visiting their home or office at a chosen slot, then delivers digital reports with trend charts and plain-language explanations.',
+      'Lets patients book blood, urine and other diagnostic tests with a phlebotomist visiting their home or office at a chosen slot, then delivers digital reports with trend charts and plain-language explanations.',
     features: [
       'Multi-lab marketplace',
       'Chain-of-custody tracking from home to lab',
@@ -1353,7 +1353,7 @@ export const products: Product[] = [
     appName: 'Shifa Live',
     market: 'Both',
     tagline:
-      'Shifa Live connects patients with licensed doctors by secure video, audio or chat — scheduled or instant — with e-prescription, lab-order, sick-leave certificate (where permitted), follow-up scheduling and a longitudinal health record.',
+      'Connects patients with licensed doctors by secure video, audio or chat — scheduled or instant — with e-prescription, lab-order, sick-leave certificate (where permitted), follow-up scheduling and a longitudinal health record.',
     features: [
       'Open marketplace plus doctor/clinic white-label tools',
       'Low-bandwidth-first video',
@@ -1371,7 +1371,7 @@ export const products: Product[] = [
     appName: 'Qowa',
     market: 'Both',
     tagline:
-      'Qowa is an offline-first workout logger and progress tracker for gym-goers, home trainers and personal-training clients.',
+      'An offline-first workout logger and progress tracker for gym-goers, home trainers and personal-training clients.',
     features: [
       'Arabic/Hindi-first logger',
       'Ramadan and women-only/home modes',
@@ -1388,7 +1388,7 @@ export const products: Product[] = [
     appName: 'Wazn',
     market: 'Both',
     tagline:
-      'Wazn is a calorie and nutrition tracker whose food database actually knows what people eat in the Gulf and India: kabsa, mandi, jareesh, ful medames, shawarma, dates and Arabic coffee; roti, dal, idli, biryani, poha, thali and regional dishes.',
+      'A calorie and nutrition tracker whose food database actually knows what people eat in the Gulf and India: kabsa, mandi, jareesh, ful medames, shawarma, dates and Arabic coffee; roti, dal, idli, biryani, poha, thali and regional dishes.',
     features: [
       'Verified Saudi and Indian dish database',
       'Culturally aware units',
@@ -1406,7 +1406,7 @@ export const products: Product[] = [
     appName: 'Dawra',
     market: 'Both',
     tagline:
-      'Dawra is a private, culturally aware cycle tracker with pregnancy mode, built for women in Saudi Arabia and India.',
+      'A private, culturally aware cycle tracker with pregnancy mode, built for women in Saudi Arabia and India.',
     features: [
       'Ramadan/qada tracking',
       'Privacy-first on-device design with discreet mode',
@@ -1423,7 +1423,7 @@ export const products: Product[] = [
     appName: 'Jura',
     market: 'Both',
     tagline:
-      'Jura helps people, especially older adults managing chronic conditions (diabetes, hypertension, heart disease), take the right medicine at the right time, and lets family caregivers know when a dose is missed.',
+      'Helps people, especially older adults managing chronic conditions (diabetes, hypertension, heart disease), take the right medicine at the right time, and lets family caregivers know when a dose is missed.',
     features: [
       'Multi-channel caregiver escalation (push → SMS → WhatsApp → voice call)',
       'Elderly-first UI in Arabic/Hindi with voice',
@@ -1441,7 +1441,7 @@ export const products: Product[] = [
     appName: 'Shifa Clinic',
     market: 'Both',
     tagline:
-      'Shifa Clinic is a cloud clinic management SaaS for independent clinics, polyclinics, dental, dermatology and specialty practices.',
+      'A cloud clinic management SaaS for independent clinics, polyclinics, dental, dermatology and specialty practices.',
     features: [
       'Both-market compliance in one product (NPHIES + ZATCA + ABDM + GST)',
       'Arabic-first and Hindi UI',
@@ -1458,7 +1458,7 @@ export const products: Product[] = [
     appName: 'Sakoon',
     market: 'Both',
     tagline:
-      'Sakoon is a mental-wellness companion for young adults that combines guided meditation and breathing, sleep content, mood and journal tracking, validated self-check questionnaires, and access to licensed therapists, in Arabic, Hindi and English with culturally rooted content.',
+      'A mental-wellness companion for young adults that combines guided meditation and breathing, sleep content, mood and journal tracking, validated self-check questionnaires, and access to licensed therapists, in Arabic, Hindi and English with culturally rooted content.',
     features: [
       'Native-language content and narrators',
       'Faith-compatible and Indian wellness traditions',
@@ -1475,7 +1475,7 @@ export const products: Product[] = [
     appName: 'RaktSetu',
     market: 'India',
     tagline:
-      'RaktSetu connects patients\' families who urgently need blood with willing nearby donors, blood banks, and donation camps.',
+      'Connects patients\' families who urgently need blood with willing nearby donors, blood banks, and donation camps.',
     features: [
       'Verified requests',
       'Masked contact',
@@ -1493,7 +1493,7 @@ export const products: Product[] = [
     appName: 'Tilawa',
     market: 'Saudi',
     tagline:
-      'Tilawa is a structured Quran learning platform for children and adults: reading from zero (Noorani Qaida / Arabic letters), Tajweed rules with practice, memorisation (hifz) with spaced review (muraja\'ah), recitation audio from approved reciters, AI-assisted recitation feedback, and live one-to-one or group lessons with qualified tutors (including female tutors for girls and women).',
+      'A structured Quran learning platform for children and adults: reading from zero (Noorani Qaida / Arabic letters), Tajweed rules with practice, memorisation (hifz) with spaced review (muraja\'ah), recitation audio from approved reciters, AI-assisted recitation feedback, and live one-to-one or group lessons with qualified tutors (including female tutors for girls and women).',
     features: [
       'Complete learning path with AI feedback and human tutors',
       'Parent dashboard and child-safe mode',
@@ -1510,7 +1510,7 @@ export const products: Product[] = [
     appName: 'Lisan',
     market: 'Both',
     tagline:
-      'Lisan teaches practical Arabic to non-native speakers: expatriates living and working in Saudi Arabia (over 13 million, many from India, Pakistan, Bangladesh, Philippines, Indonesia, Egypt), Indians preparing to move to the Gulf for work or study, and Indian students of Arabic (including Kerala, Hyderabad, Lucknow and universities teaching Arabic).',
+      'Teaches practical Arabic to non-native speakers: expatriates living and working in Saudi Arabia (over 13 million, many from India, Pakistan, Bangladesh, Philippines, Indonesia, Egypt), Indians preparing to move to the Gulf for work or study, and Indian students of Arabic (including Kerala, Hyderabad, Lucknow and universities teaching Arabic).',
     features: [
       'Saudi dialect plus MSA',
       'Job-specific tracks',
@@ -1528,7 +1528,7 @@ export const products: Product[] = [
     appName: 'Kalam',
     market: 'Both',
     tagline:
-      'Kalam helps students and job seekers speak English fluently and confidently.',
+      'Helps students and job seekers speak English fluently and confidently.',
     features: [
       'AI speaking practice combined with human tutors and live cohorts in one subscription',
       'Instruction in Arabic and eight Indian languages',
@@ -1545,7 +1545,7 @@ export const products: Product[] = [
     appName: 'Lakshya',
     market: 'India',
     tagline:
-      'Lakshya is an exam-preparation platform for the two largest entrance exams in India: NEET-UG (medical, over 20 lakh candidates a year) and JEE Main/Advanced (engineering, over 12 lakh candidates).',
+      'An exam-preparation platform for the two largest entrance exams in India: NEET-UG (medical, over 20 lakh candidates a year) and JEE Main/Advanced (engineering, over 12 lakh candidates).',
     features: [
       'Diagnosis-first adaptive plans',
       'Remediation loops',
@@ -1563,7 +1563,7 @@ export const products: Product[] = [
     appName: 'Jisr',
     market: 'Both',
     tagline:
-      'Jisr is a SaaS that connects private and international schools with parents through one app: notices, homework, attendance, fee collection, timetable, report cards, leave requests, parent-teacher meetings and two-way chat.',
+      'A SaaS that connects private and international schools with parents through one app: notices, homework, attendance, fee collection, timetable, report cards, leave requests, parent-teacher meetings and two-way chat.',
     features: [
       'Truly bilingual AR/EN (+HI) with auto-translation',
       'One parent account across children and schools',
@@ -1581,7 +1581,7 @@ export const products: Product[] = [
     appName: 'Ustaz',
     market: 'Both',
     tagline:
-      'Ustaz is a marketplace where parents and students find verified private tutors, book trial and recurring lessons (online, at the tutor\'s place or at the student\'s home) and pay safely with money held until the lesson is delivered.',
+      'A marketplace where parents and students find verified private tutors, book trial and recurring lessons (online, at the tutor\'s place or at the student\'s home) and pay safely with money held until the lesson is delivered.',
     features: [
       'Hybrid online / at-home / at-centre in one app',
       'Safety-first (document and background verification, session recording opt-in, parent present controls)',
@@ -1599,7 +1599,7 @@ export const products: Product[] = [
     appName: 'Kodi',
     market: 'Both',
     tagline:
-      'Kodi teaches children aged 8–16 to code through short interactive lessons, block-based and then text-based (Python/JavaScript) exercises, creative projects and live optional classes, ending in shareable certificates.',
+      'Teaches children aged 8–16 to code through short interactive lessons, block-based and then text-based (Python/JavaScript) exercises, creative projects and live optional classes, ending in shareable certificates.',
     features: [
       'Native Arabic/Hindi pedagogy (not translations)',
       'Offline-first lessons',
@@ -1617,7 +1617,7 @@ export const products: Product[] = [
     appName: 'BatchDesk',
     market: 'India',
     tagline:
-      'BatchDesk is an all-in-one SaaS for small and mid-size coaching centres in India (JEE/NEET, board-exam tuition, UPSC/SSC/banking, CA/CS, NEET-PG, spoken English, skill classes).',
+      'An all-in-one SaaS for small and mid-size coaching centres in India (JEE/NEET, board-exam tuition, UPSC/SSC/banking, CA/CS, NEET-PG, spoken English, skill classes).',
     features: [
       'End-to-end from lead to alumni for coaching specifically',
       'Fee engine with instalments/discounts/refund-per-policy',
@@ -1635,7 +1635,7 @@ export const products: Product[] = [
     appName: 'Sarkari Saathi',
     market: 'India',
     tagline:
-      'Sarkari Saathi is a mobile-first preparation app for Indian government job aspirants (SSC CGL/CHSL/MTS/GD, IBPS/SBI banking, RRB NTPC/Group D/ALP, UPSC CSE prelims basics, State PSCs, Police/Constable, Teaching (CTET/TETs), Defence (NDA/CDS/Agniveer), Insurance, and State-level recruitment).',
+      'A mobile-first preparation app for Indian government job aspirants (SSC CGL/CHSL/MTS/GD, IBPS/SBI banking, RRB NTPC/Group D/ALP, UPSC CSE prelims basics, State PSCs, Police/Constable, Teaching (CTET/TETs), Defence (NDA/CDS/Agniveer), Insurance, and State-level recruitment).',
     features: [
       'Verified job alerts with eligibility match and application tracker',
       'One daily "Saathi" plan (alerts + current affairs + 20 questions + one sectional)',
@@ -1652,7 +1652,7 @@ export const products: Product[] = [
     appName: 'Qasasi',
     market: 'Saudi',
     tagline:
-      'Qasasi is a child-safe Arabic-first app for ages 3–10 with illustrated and narrated stories of the Prophets and the Seerah, short moral tales (adab and akhlaq), everyday duas with audio and meaning, simple Quran short surahs for memorisation support, and playful games (matching, memory, drag-and-drop dua sequences, colouring).',
+      'A child-safe Arabic-first app for ages 3–10 with illustrated and narrated stories of the Prophets and the Seerah, short moral tales (adab and akhlaq), everyday duas with audio and meaning, simple Quran short surahs for memorisation support, and playful games (matching, memory, drag-and-drop dua sequences, colouring).',
     features: [
       'Saudi-context Arabic content with scholar-review badges and sources',
       'Offline-first audio',
@@ -1671,7 +1671,7 @@ export const products: Product[] = [
     market: 'Saudi',
     popular: true,
     tagline:
-      'Awqat is a fast, accurate, offline-first prayer-times app for Saudi Arabia and Muslims travelling or living there: prayer times by Umm al-Qura (the official Saudi method) and other recognised methods, reliable Adhan notifications that survive battery optimisation, a Qibla compass that works in the Haramain and anywhere, a Hijri-aware home screen, mosque finder, and home/lock-screen widgets.',
+      'A fast, accurate, offline-first prayer-times app for Saudi Arabia and Muslims travelling or living there: prayer times by Umm al-Qura (the official Saudi method) and other recognised methods, reliable Adhan notifications that survive battery optimisation, a Qibla compass that works in the Haramain and anywhere, a Hijri-aware home screen, mosque finder, and home/lock-screen widgets.',
     features: [
       'Official Umm al-Qura accuracy',
       'Battery-optimisation-proof Adhan',
@@ -1689,7 +1689,7 @@ export const products: Product[] = [
     appName: 'Rafiq',
     market: 'Saudi',
     tagline:
-      'Rafiq ("companion") is an offline-first, step-by-step guide for performing Umrah and Hajj (Tamattu\', Qiran, Ifrad) with confidence: ritual walkthroughs with duas and audio, a Tawaf and Sa\'i counter, miqat and ihram guidance, detailed offline maps of Al-Masjid Al-Haram, Al-Masjid An-Nabawi, Mina, Arafat, Muzdalifah and the Jamarat, a Madinah ziyarat guide, checklists, health and safety tips, group tools to keep families together, and prayer times.',
+      'An offline-first, step-by-step guide for performing Umrah and Hajj (Tamattu\', Qiran, Ifrad) with confidence: ritual walkthroughs with duas and audio, a Tawaf and Sa\'i counter, miqat and ihram guidance, detailed offline maps of Al-Masjid Al-Haram, Al-Masjid An-Nabawi, Mina, Arafat, Muzdalifah and the Jamarat, a Madinah ziyarat guide, checklists, health and safety tips, group tools to keep families together, and prayer times.',
     features: [
       'Truly offline',
       'Ritual-aware (knows which step you\'re at)',
@@ -1707,7 +1707,7 @@ export const products: Product[] = [
     appName: 'Ramadani',
     market: 'Both',
     tagline:
-      'Ramadani is a seasonal companion that helps Muslims make the most of every day of Ramadan: accurate Suhoor and Iftar times with reminders, a 30-day planner (fasting, prayers, Taraweeh, Qur\'an khatm goals, dhikr, good deeds), a Qur\'an reading tracker with a personal khatm plan, a charity and Zakat/Fitrah toolkit with links to authorised giving platforms, daily duas and reflection, family and kids\' modes, Eid countdown and Laylat al-Qadr guidance.',
+      'A seasonal companion that helps Muslims make the most of every day of Ramadan: accurate Suhoor and Iftar times with reminders, a 30-day planner (fasting, prayers, Taraweeh, Qur\'an khatm goals, dhikr, good deeds), a Qur\'an reading tracker with a personal khatm plan, a charity and Zakat/Fitrah toolkit with links to authorised giving platforms, daily duas and reflection, family and kids\' modes, Eid countdown and Laylat al-Qadr guidance.',
     features: [
       'A true day-by-day planner (not just timetable)',
       'Region-aware times (Umm al-Qura for KSA; Indian city methods with local announcement overrides)',
@@ -1725,7 +1725,7 @@ export const products: Product[] = [
     appName: 'Taqwim',
     market: 'Saudi',
     tagline:
-      'Taqwim is a lightweight, beautiful dual-calendar app for Saudi Arabia that shows the Hijri (Umm al-Qura) and Gregorian dates side by side, lists Islamic occasions (Ramadan, Eid al-Fitr, Eid al-Adha, Islamic New Year, Ashura, Isra\' and Mi\'raj, Laylat al-Qadr nights, Day of Arafah, White Days, Saudi National Day and Founding Day, school/work holidays), converts dates both ways, and sends reminders for events and personal occasions (birthdays, anniversaries, Zakat due date, instalment due dates) using either calendar.',
+      'A lightweight, beautiful dual-calendar app for Saudi Arabia that shows the Hijri (Umm al-Qura) and Gregorian dates side by side, lists Islamic occasions (Ramadan, Eid al-Fitr, Eid al-Adha, Islamic New Year, Ashura, Isra\' and Mi\'raj, Laylat al-Qadr nights, Day of Arafah, White Days, Saudi National Day and Founding Day, school/work holidays), converts dates both ways, and sends reminders for events and personal occasions (birthdays, anniversaries, Zakat due date, instalment due dates) using either calendar.',
     features: [
       'Official-first accuracy with a visible "official / calculated" label',
       'Hijri-recurring personal events (birthday, Zakat anniversary)',
@@ -1743,7 +1743,7 @@ export const products: Product[] = [
     appName: 'Darshanam',
     market: 'India',
     tagline:
-      'Darshanam lets devotees book darshan slots and pujas at temples across India (Kashi, Ujjain, Tirupati, Shirdi, Vaishno Devi, Puri, Rameswaram, Dwarka, Siddhivinayak, Sabarimala and regional temples), watch live aarti/darshan, offer chadhava (offerings) and e-donations, receive prasad at home, and hire verified pandits for home pujas (Griha Pravesh, Satyanarayan Katha, Navgraha Shanti, Rudrabhishek) online or in person.',
+      'Lets devotees book darshan slots and pujas at temples across India (Kashi, Ujjain, Tirupati, Shirdi, Vaishno Devi, Puri, Rameswaram, Dwarka, Siddhivinayak, Sabarimala and regional temples), watch live aarti/darshan, offer chadhava (offerings) and e-donations, receive prasad at home, and hire verified pandits for home pujas (Griha Pravesh, Satyanarayan Katha, Navgraha Shanti, Rudrabhishek) online or in person.',
     features: [
       'Unified darshan + puja + prasad + pandit in one app; temple-authorised offerings only (visible authorisation badge); verified pandits; recurring-puja subscriptions tied to panchang; transparent price breakdown (puja cost, dakshina, platform fee, delivery); temple dashboard with real-time settlement; regional-language voice support for elders',
     ],
@@ -1756,7 +1756,7 @@ export const products: Product[] = [
     appName: 'Tithi',
     market: 'India',
     tagline:
-      'Tithi is an offline-first Hindu calendar and panchang app.',
+      'An offline-first Hindu calendar and panchang app.',
     features: [
       'Fully offline computation with regional presets',
       'Clean accessible UI with large-text mode',
@@ -1773,7 +1773,7 @@ export const products: Product[] = [
     appName: 'Nasib',
     market: 'Both',
     tagline:
-      'Nasib is a trust-first matrimony platform where singles and families find compatible partners using community, sect, education, profession and lifestyle filters, with strong identity verification and family-controlled privacy.',
+      'A trust-first matrimony platform where singles and families find compatible partners using community, sect, education, profession and lifestyle filters, with strong identity verification and family-controlled privacy.',
     features: [
       'One engine for both Indian community matchmaking and Saudi family-led norms',
       'Nafath/Aadhaar-based verification',
@@ -1791,7 +1791,7 @@ export const products: Product[] = [
     appName: 'Dawam',
     market: 'Both',
     tagline:
-      'Dawam helps SMEs track who worked where and when, manage leave and shifts, and produce payroll-ready numbers that meet local rules: Mudad/WPS salary files, GOSI contributions and end-of-service benefit in Saudi Arabia; EPF, ESI, Professional Tax, TDS and gratuity in India.',
+      'Helps SMEs track who worked where and when, manage leave and shifts, and produce payroll-ready numbers that meet local rules: Mudad/WPS salary files, GOSI contributions and end-of-service benefit in Saudi Arabia; EPF, ESI, Professional Tax, TDS and gratuity in India.',
     features: [
       'SME pricing per employee',
       'Same product for KSA and India with country rule packs',
@@ -1808,7 +1808,7 @@ export const products: Product[] = [
     appName: 'Hajzi',
     market: 'Both',
     tagline:
-      'Hajzi is a SaaS appointment and front-desk system for salons, barbershops, spas, beauty clinics, dental/dermatology clinics and small polyclinics.',
+      'A SaaS appointment and front-desk system for salons, barbershops, spas, beauty clinics, dental/dermatology clinics and small polyclinics.',
     features: [
       'Salon + clinic in one product with vertical modes',
       'Culturally aware (gender-specific, privacy)',
@@ -1825,7 +1825,7 @@ export const products: Product[] = [
     appName: 'Tawla',
     market: 'Both',
     tagline:
-      'Tawla lets restaurants, cafes and lounges take table reservations online, manage walk-in waitlists, and serve a QR-code digital menu, without paying per-diner commissions.',
+      'Lets restaurants, cafes and lounges take table reservations online, manage walk-in waitlists, and serve a QR-code digital menu, without paying per-diner commissions.',
     features: [
       'Zero per-diner commission',
       'QR menu + reservation + waitlist in one low-cost app',
@@ -1842,7 +1842,7 @@ export const products: Product[] = [
     appName: 'Jawla',
     market: 'Both',
     tagline:
-      'Jawla equips distributors, wholesalers and FMCG/food/beverage suppliers with a mobile app for field sales representatives to follow beat plans, check in at outlets with GPS, take orders offline (pre-sell) or sell and invoice from the van (van sales), collect payments, and report market activity.',
+      'Equips distributors, wholesalers and FMCG/food/beverage suppliers with a mobile app for field sales representatives to follow beat plans, check in at outlets with GPS, take orders offline (pre-sell) or sell and invoice from the van (van sales), collect payments, and report market activity.',
     features: [
       'Distributor-friendly pricing',
       'Offline-first van sales with Bluetooth printing and ZATCA/GST-compliant invoices',
@@ -1859,7 +1859,7 @@ export const products: Product[] = [
     appName: 'Ziyara',
     market: 'Both',
     tagline:
-      'Ziyara replaces paper visitor registers at offices, factories, residential compounds, schools and clinics.',
+      'Replaces paper visitor registers at offices, factories, residential compounds, schools and clinics.',
     features: [
       'One product for offices',
       'Compounds',
@@ -1874,7 +1874,7 @@ export const products: Product[] = [
     appName: 'Wafa',
     market: 'Both',
     tagline:
-      'Wafa gives cafes, salons, bakeries, pharmacies, small retailers and restaurant chains a no-hardware loyalty programme: digital stamp cards ("buy 9 coffees, get the 10th free"), points per spend, tiers, referral rewards, birthday offers and win-back campaigns.',
+      'Gives cafes, salons, bakeries, pharmacies, small retailers and restaurant chains a no-hardware loyalty programme: digital stamp cards ("buy 9 coffees, get the 10th free"), points per spend, tiers, referral rewards, birthday offers and win-back campaigns.',
     features: [
       'Works with or without a POS',
       'One wallet for multiple merchants',
@@ -1892,7 +1892,7 @@ export const products: Product[] = [
     appName: 'Maskan',
     market: 'Both',
     tagline:
-      'Maskan is a verified property portal for renting and buying homes, apartments, villas, land and commercial units.',
+      'A verified property portal for renting and buying homes, apartments, villas, land and commercial units.',
     features: [
       'Fresh-or-gone listings (auto-expiry + owner confirmation)',
       'Verification badges by market (REGA/Ejar in KSA, RERA/ownership proof in India)',
@@ -1910,7 +1910,7 @@ export const products: Product[] = [
     appName: 'Sakan',
     market: 'Saudi',
     tagline:
-      'Sakan is a B2B directory where companies, contractors and manpower suppliers find bed spaces, rooms, buildings and labour camps for their workers in Saudi cities, and where compound owners and housing operators list inventory and receive qualified enquiries.',
+      'A B2B directory where companies, contractors and manpower suppliers find bed spaces, rooms, buildings and labour camps for their workers in Saudi cities, and where compound owners and housing operators list inventory and receive qualified enquiries.',
     features: [
       'Capacity-first data model (beds, rooms, bathrooms per head)',
       'Compliance badges',
@@ -1927,7 +1927,7 @@ export const products: Product[] = [
     appName: 'Basera',
     market: 'India',
     tagline:
-      'Basera helps students and young working professionals in Indian cities find, compare and book paying-guest (PG) accommodation, hostels and co-living beds near their college or office, and gives PG owners a free-to-start listing and booking channel with digital rent collection.',
+      'Helps students and young working professionals in Indian cities find, compare and book paying-guest (PG) accommodation, hostels and co-living beds near their college or office, and gives PG owners a free-to-start listing and booking channel with digital rent collection.',
     features: [
       'Independent-PG coverage with branded-level transparency',
       'Safety-first filters and badges',
@@ -1944,7 +1944,7 @@ export const products: Product[] = [
     appName: 'Istiraha',
     market: 'Saudi',
     tagline:
-      'Istiraha is a Saudi-first booking app for short stays: hotels, apart-hotels, chalets, istirahat (private leisure compounds with pool and majlis), farms and resorts.',
+      'A Saudi-first booking app for short stays: hotels, apart-hotels, chalets, istirahat (private leisure compounds with pool and majlis), farms and resorts.',
     features: [
       'Domestic-leisure-first',
       'Per-night and day-use in one engine',
@@ -1962,7 +1962,7 @@ export const products: Product[] = [
     appName: 'Rihla',
     market: 'Both',
     tagline:
-      'Rihla is a marketplace for bookable tours, attraction tickets, day trips, desert and adventure experiences, cultural walks and licensed guides.',
+      'A marketplace for bookable tours, attraction tickets, day trips, desert and adventure experiences, cultural walks and licensed guides.',
     features: [
       'Local-operator-first with low commission',
       'Licensed-guide verification',
@@ -1980,7 +1980,7 @@ export const products: Product[] = [
     appName: 'Tazkara',
     market: 'Both',
     tagline:
-      'Tazkara is a ticketing platform for concerts, festivals, comedy, sports, exhibitions, workshops, theatre and community events.',
+      'A ticketing platform for concerts, festivals, comedy, sports, exhibitions, workshops, theatre and community events.',
     features: [
       'All-in transparent pricing',
       'Self-serve organiser onboarding with fast payouts',
@@ -1998,7 +1998,7 @@ export const products: Product[] = [
     appName: 'Farah',
     market: 'Both',
     tagline:
-      'Farah is a wedding and family-event marketplace where families find, compare, request quotes from and book wedding halls (qaat al-afrah), banquet venues, caterers, photographers and videographers, decorators/kosha designers, makeup artists, mehendi artists, bands and zaffa troupes, wedding cards and cakes, plus ready-made packages.',
+      'A wedding and family-event marketplace where families find, compare, request quotes from and book wedding halls (qaat al-afrah), banquet venues, caterers, photographers and videographers, decorators/kosha designers, makeup artists, mehendi artists, bands and zaffa troupes, wedding cards and cakes, plus ready-made packages.',
     features: [
       'Bookable (not just lead-gen) halls and vendors with real calendars',
       'Milestone deposits with protection',
@@ -2016,7 +2016,7 @@ export const products: Product[] = [
     appName: 'Malaab',
     market: 'Both',
     tagline:
-      'Malaab lets players find and book padel courts, football/cricket turfs, tennis and badminton courts, basketball and futsal pitches, swimming lanes and other sports slots by hour, and lets them split the cost with teammates through payment links.',
+      'Lets players find and book padel courts, football/cricket turfs, tennis and badminton courts, basketball and futsal pitches, swimming lanes and other sports slots by hour, and lets them split the cost with teammates through payment links.',
     features: [
       'Multi-sport single app for KSA and India',
       'Split-payment by link with auto-release of unpaid shares',
@@ -2035,7 +2035,7 @@ export const products: Product[] = [
     market: 'Both',
     popular: true,
     tagline:
-      'Amal connects blue-collar and skilled-trade workers (drivers, electricians, plumbers, welders, helpers, cleaners, security guards, delivery riders, retail and warehouse staff, cooks, technicians) with employers, contractors and staffing agencies.',
+      'Connects blue-collar and skilled-trade workers (drivers, electricians, plumbers, welders, helpers, cleaners, security guards, delivery riders, retail and warehouse staff, cooks, technicians) with employers, contractors and staffing agencies.',
     features: [
       'Voice-first onboarding in 10+ languages',
       'Verified employer and fair-recruitment guarantees (no fees to workers)',
