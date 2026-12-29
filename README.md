@@ -53,11 +53,11 @@ variants: `LogoMark` (CSS-cropped to just the NBS monogram, used in the header) 
 app/
   layout.tsx              Root shell, fonts, SEO metadata, Organization JSON-LD
   page.tsx                Home — hero (the two halves of the business), pillars, about,
-                          6 services, 17 products, why NBS, process, engagement models, FAQ
+                          6 services, popular apps, why NBS, process, engagement models, FAQ
   services/               Catalogue grouped into the profile's 3 service families
   services/[slug]/        6 statically generated service pages + Service JSON-LD
   products/               Product range with a category filter
-  products/[slug]/        17 statically generated platform pages + SoftwareApplication JSON-LD
+  products/[slug]/        111 statically generated platform pages + SoftwareApplication JSON-LD
   about/                  Who we are, mission/vision, pillars, why NBS, how we work, engagement
   contact/                Enquiry form + office, phone, email
   legal/[slug]/           Privacy, Terms
@@ -67,7 +67,8 @@ components/               Header (services + products mega menus), Footer, PageH
                           ProductsExplorer, CtaBand, Faq, Reveal, Logo, Icon, ui primitives
 lib/site.ts               Company name, phones, email, address, nav, headline figures, pillars
 lib/services.ts           6 IT service families (single source of truth)
-lib/products.ts           17 product platforms (single source of truth); exports productCount so the
+lib/products.ts           111 product platforms (single source of truth); exports productCount and
+                          popularProducts so counts and highlights never go stale
                           number quoted across the site can never go stale
 lib/content.ts            Why NBS, process, engagement models, buying/deployment models, FAQs
 lib/icons.ts              IconKey union
@@ -81,13 +82,16 @@ lib/icons.ts              IconKey union
 - *Software, Data and AI* — Software & Applications · Data, AI & Automation
 - *Infrastructure and Security* — Infrastructure & Networking · Cybersecurity & Compliance
 
-**17 product platforms**:
+**111 product platforms** across 17 categories.
 
-- *Business Operations* — CRM · HRMS · POS + Inventory · Warehouse Management · Fleet Management ·
-  Performance Management · Tender Management
-- *Industry Platforms* — Construction ERP · Building & Tenant Management · School ERP ·
-  Hospital Management · Restaurant Management · Complete Dental Lab Management · HIS Management
-- *Digital Platforms* — Multi-Vendor Delivery · Learning Management · Matrimonial
+The original 17 enterprise platforms (Business Operations, Industry Platforms,
+Digital Platforms) plus 94 ready-made app templates imported from the
+`100 Products` brief folder, grouped by vertical (Food & Grocery, Fintech,
+E-commerce, Transport, Home Services, Health, Education, Religious, Lifestyle,
+Business Tools, Real Estate, Travel, Events, Jobs).
+
+Twelve are flagged `popular: true` and are the ones shown on the home page,
+in the mega menu, the footer and the 404 page
 
 Adding a service to `lib/services.ts` or a product to `lib/products.ts` automatically creates its
 detail page, its mega-menu and footer entries, its sitemap row and its contact-form option.

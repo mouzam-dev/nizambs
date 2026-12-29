@@ -26,7 +26,7 @@ export function ProductsExplorer({ compact = false }: { compact?: boolean }) {
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div
-          className="flex gap-1.5 overflow-x-auto rounded-full border border-line bg-white p-1.5 shadow-soft"
+          className="flex flex-wrap gap-1.5 rounded-2xl border border-line bg-white p-1.5 shadow-soft"
           role="tablist"
           aria-label="Filter platforms by category"
         >

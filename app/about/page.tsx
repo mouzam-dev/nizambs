@@ -9,7 +9,7 @@ import { ArrowRight, Check, Icon } from '@/components/Icon';
 import { site, stats, mission, pillars } from '@/lib/site';
 import { aboutUs, endToEnd, whyNbs, process, engagementModels, deploymentModels } from '@/lib/content';
 import { services } from '@/lib/services';
-import { productCount, products } from '@/lib/products';
+import { popularProducts, productCount } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -174,7 +174,7 @@ export default function AboutPage() {
                   <span className="text-xs text-white/40">{productCount} platforms</span>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {products.map((p) => (
+                  {popularProducts.map((p) => (
                     <Link
                       key={p.slug}
                       href={`/products/${p.slug}`}

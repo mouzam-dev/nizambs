@@ -21,10 +21,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: 'Product not found' };
+  // Briefs supply full paragraphs; search engines cut around 160 characters.
+  const description =
+    product.tagline.length > 160 ? `${product.tagline.slice(0, 157).trimEnd()}…` : product.tagline;
   return {
     title: product.name,
-    description: product.tagline,
-    openGraph: { title: `${product.name} | ${site.legalName}`, description: product.tagline },
+    description,
+    openGraph: { title: `${product.name} | ${site.legalName}`, description },
   };
 }
 

@@ -6,7 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { Button } from '@/components/ui';
 import { deploymentModels, whyNbs } from '@/lib/content';
-import { ProductCountWord, productCategories, products } from '@/lib/products';
+import { ProductCountWord } from '@/lib/products';
 import { Check } from '@/components/Icon';
 
 export const metadata: Metadata = {
@@ -31,23 +31,9 @@ export default function ProductsPage() {
 
       <Section className="bg-white pt-0 md:pt-0">
         <Container>
-          <div className="grid gap-4 border-t border-line pt-14 md:grid-cols-3">
-            {productCategories.map((cat, i) => (
-              <Reveal key={cat.key} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-line bg-canvas/60 p-6">
-                  <div className="flex items-baseline gap-3">
-                    <h2 className="font-display text-lg font-semibold">{cat.label}</h2>
-                    <span className="text-xs font-medium text-ink-400">
-                      {products.filter((p) => p.category === cat.key).length} platforms
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-500">{cat.blurb}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="pt-12">
+          {/* The filter pills already name every category and show its blurb
+              on selection, so a card per category would just repeat them. */}
+          <div className="border-t border-line pt-14">
             <ProductsExplorer />
           </div>
         </Container>

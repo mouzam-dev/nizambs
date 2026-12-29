@@ -5,4 +5,6 @@ export type IconKey =
   | 'crm' | 'hrms' | 'pos' | 'warehouse' | 'fleet'
   | 'construction' | 'building' | 'school' | 'hospital' | 'restaurant'
   | 'delivery' | 'lms' | 'matrimony'
-  | 'dental' | 'his' | 'performance' | 'tender';
+  | 'dental' | 'his' | 'performance' | 'tender'
+  // app verticals
+  | 'wallet' | 'cart' | 'tools' | 'mosque' | 'ticket' | 'plane' | 'sparkle' | 'briefcase';

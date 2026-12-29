@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '@/lib/site';
 import { serviceFamilies, services } from '@/lib/services';
-import { ProductCountWord, productCategories, products } from '@/lib/products';
+import { ProductCountWord, popularProducts, productCategories, productCount } from '@/lib/products';
 import { Icon, ArrowRight } from './Icon';
 import { LogoLockup } from './Logo';
 
@@ -214,30 +214,36 @@ export function Header() {
                               All products <ArrowRight />
                             </Link>
                           </div>
-                          <div className="col-span-9 grid grid-cols-3 gap-x-6">
-                            {productCategories.map((cat) => (
-                              <div key={cat.key}>
-                                <p className="mb-2 px-3 text-[0.7rem] font-semibold tracking-[0.14em] text-ink-400 uppercase">
+                          {/* Too many platforms to list in a menu — show the
+                              popular ones, then the categories as labels. */}
+                          <div className="col-span-9">
+                            <div className="grid grid-cols-3 gap-x-6">
+                              {popularProducts.map((p) => (
+                                <Link
+                                  key={p.slug}
+                                  href={`/products/${p.slug}`}
+                                  className="group flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-brand-50"
+                                >
+                                  <span className="text-brand-500">
+                                    <Icon name={p.icon} className="h-4 w-4" />
+                                  </span>
+                                  <span className="text-sm leading-snug font-medium text-ink-800 group-hover:text-brand-800">
+                                    {p.name}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+
+                            <div className="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-5">
+                              {productCategories.map((cat) => (
+                                <span
+                                  key={cat.key}
+                                  className="rounded-full bg-canvas px-3 py-1 text-[0.72rem] font-medium text-ink-500"
+                                >
                                   {cat.label}
-                                </p>
-                                {products
-                                  .filter((p) => p.category === cat.key)
-                                  .map((p) => (
-                                    <Link
-                                      key={p.slug}
-                                      href={`/products/${p.slug}`}
-                                      className="group flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors hover:bg-brand-50"
-                                    >
-                                      <span className="text-brand-500">
-                                        <Icon name={p.icon} className="h-4 w-4" />
-                                      </span>
-                                      <span className="text-sm leading-snug font-medium text-ink-800 group-hover:text-brand-800">
-                                        {p.name}
-                                      </span>
-                                    </Link>
-                                  ))}
-                              </div>
-                            ))}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       )}
@@ -340,10 +346,10 @@ export function Header() {
           </div>
 
           <p className="mt-7 mb-3 text-[0.7rem] font-semibold tracking-[0.14em] text-ink-400 uppercase">
-            Product platforms
+            Popular platforms
           </p>
           <div className="grid gap-1">
-            {products.map((p) => (
+            {popularProducts.map((p) => (
               <Link
                 key={p.slug}
                 href={`/products/${p.slug}`}
@@ -356,6 +362,13 @@ export function Header() {
               </Link>
             ))}
           </div>
+
+          <Link
+            href="/products"
+            className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-line px-2 py-2.5 text-sm font-medium text-brand-700"
+          >
+            All {productCount} platforms <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
 
           <Link
             href="/contact"

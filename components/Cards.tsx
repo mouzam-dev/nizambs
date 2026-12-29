@@ -75,7 +75,9 @@ export function ProductCard({ product, compact = false }: { product: Product; co
       <h3 className="relative mt-6 text-lg leading-snug font-semibold text-ink-900 transition-colors group-hover:text-brand-800">
         {product.name}
       </h3>
-      <p className="relative mt-3 text-sm leading-relaxed text-ink-500">{product.tagline}</p>
+      <p className="relative mt-3 line-clamp-3 text-sm leading-relaxed text-ink-500">
+        {product.tagline}
+      </p>
 
       {!compact ? (
         <ul className="relative mt-5 space-y-1.5 border-t border-line pt-5">

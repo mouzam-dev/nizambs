@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import { services } from '@/lib/services';
-import { products } from '@/lib/products';
+import { popularProducts, productCount } from '@/lib/products';
 import { LogoFull } from './Logo';
 import { ArrowRight, Phone, Mail, Pin } from './Icon';
 
@@ -98,7 +98,7 @@ export function Footer() {
                 Product Platforms
               </h3>
               <ul className="mt-5 space-y-2.5 text-sm">
-                {products.map((p) => (
+                {popularProducts.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={`/products/${p.slug}`}
@@ -108,6 +108,14 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/products"
+                    className="inline-flex items-center gap-1.5 font-medium text-accent-400 transition-all hover:gap-2.5"
+                  >
+                    All {productCount} platforms <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

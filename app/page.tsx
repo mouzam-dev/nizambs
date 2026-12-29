@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { Button, Container, Section, SectionHeading, Stat } from '@/components/ui';
-import { ProductsExplorer } from '@/components/ProductsExplorer';
-import { ServiceCard } from '@/components/Cards';
+import { ServiceCard, ProductCard } from '@/components/Cards';
 import { CtaBand } from '@/components/CtaBand';
 import { Faq } from '@/components/Faq';
 import { Reveal } from '@/components/Reveal';
 import { Icon, ArrowRight, Check } from '@/components/Icon';
 import { stats, pillars, mission, site } from '@/lib/site';
 import { services } from '@/lib/services';
-import { ProductCountWord, productCount, products } from '@/lib/products';
+import { popularProducts, productCount, products } from '@/lib/products';
 import { aboutUs, whyNbs, process, engagementModels, buyingModels, deploymentModels, faqs } from '@/lib/content';
 
 export default function HomePage() {
@@ -121,7 +120,7 @@ export default function HomePage() {
                         <span className="text-xs text-white/40">{productCount} platforms</span>
                       </div>
                       <div className="mt-5 flex flex-wrap gap-1.5">
-                        {products.map((p) => (
+                        {popularProducts.map((p) => (
                           <span
                             key={p.slug}
                             className="rounded-lg bg-white/8 px-2.5 py-1.5 text-[0.7rem] font-medium text-white/70 ring-1 ring-white/10 ring-inset"
@@ -269,20 +268,26 @@ export default function HomePage() {
         <Container>
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              eyebrow="Product range"
-              title={`${ProductCountWord} platforms, ready to deploy.`}
-              lead="Each product is a working system on day one, not a blank framework. We configure it to your process, migrate your existing data, train your team and then support it — on our cloud, in your server room, or a hybrid of both."
+              eyebrow="Popular apps"
+              title="The apps people ask us for most."
+              lead={`A dozen of the ${productCount} platforms we ship — the everyday consumer and business apps, each a working system on day one rather than a blank framework. Configured to your process and launched in weeks.`}
             />
             <Link
               href="/products"
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-700"
             >
-              Full product range
+              All {productCount} platforms
               <ArrowRight className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <ProductsExplorer />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {popularProducts.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 4) * 60}>
+                <ProductCard product={p} compact />
+              </Reveal>
+            ))}
+          </div>
 
           <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-line bg-white p-7 md:flex-row md:items-center md:justify-between md:p-9">
             <div>

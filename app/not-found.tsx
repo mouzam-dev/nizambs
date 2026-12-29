@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { services } from '@/lib/services';
-import { products } from '@/lib/products';
+import { popularProducts } from '@/lib/products';
 import { ArrowRight } from '@/components/Icon';
 
 export default function NotFound() {
@@ -57,7 +57,7 @@ export default function NotFound() {
               Product platforms
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {products.map((p) => (
+              {popularProducts.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/products/${p.slug}`}
