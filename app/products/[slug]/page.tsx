@@ -8,6 +8,7 @@ import { Reveal } from '@/components/Reveal';
 import { ProductCard } from '@/components/Cards';
 import { Icon, Check, ArrowRight } from '@/components/Icon';
 import { getProduct, products } from '@/lib/products';
+import { getProductDetail } from '@/lib/product-details';
 import { process, deploymentModels } from '@/lib/content';
 import { site } from '@/lib/site';
 import { breadcrumbLd, clamp } from '@/lib/seo';
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = getProduct(slug);
   if (!product) return { title: 'Product not found' };
   // Briefs supply full paragraphs; search engines cut around 160 characters.
-  const description = clamp(product.tagline);
+  const detail = getProductDetail(slug);
+  const description = clamp(detail?.overview[0] ?? product.tagline);
   return {
     title: product.name,
     alternates: { canonical: `/products/${product.slug}` },
@@ -37,6 +39,8 @@ export default async function ProductDetailPage({ params }: Params) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
+
+  const detail = getProductDetail(slug);
 
   const sameCategory = products.filter((p) => p.slug !== product.slug && p.category === product.category);
   const others = products.filter((p) => p.slug !== product.slug && p.category !== product.category);
@@ -95,7 +99,38 @@ export default async function ProductDetailPage({ params }: Params) {
                 </div>
               </div>
 
-              <h2 className="mt-10 text-2xl leading-tight font-semibold md:text-3xl">
+              {detail?.overview.length ? (
+                <div className="mt-8 space-y-4">
+                  {detail.overview.map((p) => (
+                    <p
+                      key={p.slice(0, 32)}
+                      className="text-base leading-relaxed text-ink-600 md:text-[1.05rem]"
+                    >
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
+
+              {detail?.audience.length ? (
+                <>
+                  <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
+                    Who it is for
+                  </h2>
+                  <dl className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
+                    {detail.audience.map((a) => (
+                      <div key={a.role} className="flex flex-col gap-1 p-5 sm:flex-row sm:gap-6">
+                        <dt className="shrink-0 text-sm font-semibold text-ink-900 sm:w-56">
+                          {a.role}
+                        </dt>
+                        <dd className="text-sm leading-relaxed text-ink-500">{a.goal}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : null}
+
+              <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
                 What the platform does
               </h2>
               <div className="mt-6 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2">
@@ -110,6 +145,37 @@ export default async function ProductDetailPage({ params }: Params) {
                   </Reveal>
                 ))}
               </div>
+
+              {detail?.modules.length ? (
+                <>
+                  <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
+                    What you get, module by module
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-500">
+                    The apps and portals that make up {product.name}, and the core capability in
+                    each. Everything here is in the base build — not a paid add-on.
+                  </p>
+                  <div className="mt-6 space-y-4">
+                    {detail.modules.map((m, i) => (
+                      <Reveal key={m.label} delay={(i % 3) * 60}>
+                        <div className="glass rounded-2xl p-6">
+                          <h3 className="font-display text-base font-semibold text-ink-900">
+                            {m.label}
+                          </h3>
+                          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                            {m.items.map((it) => (
+                              <li key={it} className="flex items-start gap-2.5">
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+                                <span className="text-sm leading-relaxed text-ink-600">{it}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </Reveal>
+                    ))}
+                  </div>
+                </>
+              ) : null}
 
               <h2 className="mt-12 text-2xl leading-tight font-semibold md:text-3xl">
                 Run it where it suits you
